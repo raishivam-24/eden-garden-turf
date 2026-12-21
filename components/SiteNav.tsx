@@ -1,0 +1,10 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+
+export function SiteNav() {
+  const [open, setOpen] = useState(false);
+  const links = [{href:'/#sports',label:'Sports'},{href:'/#facilities',label:'Facilities'},{href:'/#location',label:'Location'}];
+  return <header className="site-nav"><Link href="/" className="brand-lockup" aria-label="Eden Garden Turf home"><span className="brand-mark">EG</span><span><b>EDEN GARDEN</b><small>THE MULTI SPORTS CLUB</small></span></Link><nav className="desktop-links">{links.map(l=><Link key={l.href} href={l.href}>{l.label}</Link>)}</nav><Link className="nav-cta" href="/book">Book a ground <ArrowUpRight size={16}/></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>{open&&<nav className="mobile-links">{links.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label}</Link>)}<Link href="/book" onClick={()=>setOpen(false)}>Book a ground ↗</Link></nav>}</header>;
+}
