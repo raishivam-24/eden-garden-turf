@@ -1,0 +1,1 @@
+Place approved Eden Garden Turf photographs in this folder when supplied by the client. The homepage currently reserves three gallery slots for: (1) wide turf view, (2) sports in action, and (3) TMC Cafe / facilities. Do not add stock photos as real business photographs.
