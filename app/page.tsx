@@ -8,6 +8,7 @@ import { Turf3DView } from '@/components/Turf3DView';
 import { BookingForm } from '@/components/BookingForm';
 import { GallerySection } from '@/components/GallerySection';
 import { LocationContactSection } from '@/components/LocationContactSection';
+import { EventsBookingSection } from '@/components/EventsBookingSection';
 
 const sports=[['01','Cricket','🏏','Power every shot.'],['02','Football','⚽','Own every moment.'],['03','Basketball','🏀','Rise above the rim.'],['04','Lawn Tennis','🎾','Find your winning angle.'],['05','Hockey','🏑','Fast feet. Sharp play.'],['06','Volleyball','🏐','Make every point count.'],['07','Archery','🎯','Focus. Aim. Achieve.'],['08','Karate','🥋','Strength with discipline.'],['09','Kabaddi','🤼','Go all in.']];
 
@@ -25,11 +26,13 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
     </div>
   </div>
 </section>
+<div className="eden-feature-strip" aria-label="Eden Garden Turf highlights"><div className="eden-feature-track"><div className="eden-feature-group">{[['12,000 SQ FT','Spacious turf'],['9 SPORTS','One destination'],['2 TURF GROUNDS','More game time'],['06 AM – 11 PM','Daily play hours'],['TMC CAFE','Refresh & relax'],['EVENT LAWN','Celebrate together'],['STADIUM LIGHTS','Play after sunset']].map(([title,desc])=><div className="eden-feature-item" key={title}><span>{title}</span><small>{desc}</small><i>✦</i></div>)}</div><div className="eden-feature-group" aria-hidden="true">{[['12,000 SQ FT','Spacious turf'],['9 SPORTS','One destination'],['2 TURF GROUNDS','More game time'],['06 AM – 11 PM','Daily play hours'],['TMC CAFE','Refresh & relax'],['EVENT LAWN','Celebrate together'],['STADIUM LIGHTS','Play after sunset']].map(([title,desc])=><div className="eden-feature-item" key={title}><span>{title}</span><small>{desc}</small><i>✦</i></div>)}</div></div></div>
 <section id="sports" className="sports-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">FIND YOUR GAME</div><h2>ALL PLAY.<br/><em>NO LIMITS.</em></h2></div><p>Nine ways to move, compete, learn and enjoy. Pick your sport and make the space yours.</p></div><div className="sports-grid" ref={sportsTrack}>{sports.map(([n,name,emoji,tag])=><motion.article whileHover={{y:-8,scale:1.015}} className="sport-card reveal" data-number={n} key={name}><span className="sport-num">{n}</span><span className="sport-emoji">{emoji}</span><h3>{name}</h3><p>{tag}</p><Link href="/book" aria-label={`Book ${name}`}>Book this sport <ArrowUpRight size={15}/></Link></motion.article>)}</div></section>
 <Turf3DView/>
 <section id="booking" className="inline-booking-section"><div className="inline-booking-heading"><div className="section-kicker">2 TURFS · 1 EXTRA GROUND · BILASPUR</div><h2>BOOK YOUR <em>ARENA.</em></h2><p>Choose your ground, game and time. Check live availability and send your booking request.</p><div className="inline-booking-meta"><span>06:00 AM – 11:00 PM</span><a href="tel:+918889500007">+91 8889500007</a></div></div><BookingForm/></section>
 <GallerySection/>
 <LocationContactSection/>
+<EventsBookingSection/>
 <footer className="eden-site-footer">
   <div className="eden-footer-main">
     <div className="eden-footer-brand">
