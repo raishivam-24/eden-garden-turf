@@ -115,3 +115,74 @@ body{background:#fff;color:#102018}
  .hero-scene .stadium-canvas,.stadium-hero-frame{height:620px;min-height:0}
  .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.02) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,.6) 75%,rgba(255,255,255,.92) 100%)}
 }
+
+
+/* Final Eden Garden light theme */
+:root{
+  --bg:#F8FAF9;
+  --panel:#FFFFFF;
+  --panel2:#E8F4EB;
+  --lime:#096B2D;
+  --mint:#55A96C;
+  --white:#102018;
+  --muted:#617268;
+  --line:rgba(16,48,28,.14);
+}
+html,body{background:#F8FAF9!important;color:#102018}
+.site-nav{background:rgba(255,255,255,.96)!important;color:#102018;border-bottom:1px solid #e3ece5}
+.desktop-links,.brand-lockup small{color:#617268}
+.nav-cta,.button-lime,.contact-panel .button,.full-button{background:#096B2D!important;color:#fff!important}
+.nav-cta:hover,.button-lime:hover,.contact-panel .button:hover,.full-button:hover{background:#075524!important;color:#fff!important}
+.button-outline{background:#fff!important;color:#096B2D!important;border:1px solid #096B2D!important}
+.button-outline:hover{background:#E8F4EB!important;color:#075524!important}
+.hero{background:#F8FAF9!important;color:#102018}
+.hero-shade{background:transparent!important}
+.hero-copy>p{color:#102018!important;text-shadow:0 1px 8px rgba(255,255,255,.25)}
+.intro,.facilities-section,.location-section{background:#E8F4EB!important;color:#102018}
+.sports-section,.gallery-section{background:#FFFFFF!important;color:#102018}
+.final-cta{background:#F1F8F3!important;color:#102018}
+.intro-grid p,.section-head>p,.facility-card p,.sport-card p,.location-copy p{color:#617268!important}
+.intro-grid .lead{color:#173B25!important}
+.sport-card,.facility-card,.contact-panel{background:#FFFFFF!important;color:#102018;border:1px solid #DFEAE2}
+.sport-card{background:linear-gradient(145deg,#FFFFFF,#F5FAF6)!important}
+.facility-large{background:linear-gradient(145deg,#DDEFE2,#F5FAF6)!important}
+.gallery-image{background:#F5FAF6!important;border-color:#DFEAE2}
+.image-placeholder{border-color:rgba(9,107,45,.3);color:#096B2D}
+.image-placeholder small{color:#617268}
+.final-orbit{border-color:rgba(9,107,45,.12)}
+.site-footer{background:#FFFFFF!important;color:#102018;border-top:1px solid #E3ECE5}
+.site-footer>span,.site-footer>a:last-child{color:#617268}
+
+/* Booking flow follows the same light palette */
+.booking-page{background:linear-gradient(180deg,#E8F4EB 0%,#F8FAF9 55%,#FFFFFF 100%)!important;color:#102018}
+.booking-card,.contact-panel{background:#FFFFFF!important;color:#102018;border:1px solid #DFEAE2}
+.booking-intro>p,.booking-help,.form-heading p,.ground-option small,.field-label,.form-disclaimer,.slots-loading,.no-slots{color:#617268!important}
+.back-link{color:#096B2D!important}
+.booking-trust,.form-heading>span,.field-label small,.input-wrap svg,.booking-summary b{color:#096B2D!important}
+.form-section{border-color:#E1EAE3}
+.ground-option,.sport-choice,.time-slot{background:#F8FAF9!important;color:#102018!important;border:1px solid #DCE7DF}
+.ground-option.selected,.sport-choice.active{background:#E8F4EB!important;border-color:#096B2D!important;color:#075524!important}
+.ground-visual{background:#E8F4EB!important;border-color:#8AB99A}
+.ground-lines{border-color:#397A4C}
+.ground-lines:before{border-color:#397A4C}
+.ground-lines:after{border-color:#397A4C}
+.radio-dot{border-color:#829589}
+.selected .radio-dot{border-color:#096B2D}
+.input-wrap,.text-input{background:#FFFFFF!important;color:#102018!important;border:1px solid #DCE7DF}
+.input-wrap input{color:#102018!important;color-scheme:light}
+.text-input:focus,.input-wrap:focus-within{border-color:#096B2D}
+.time-slot.chosen{background:#096B2D!important;color:#FFFFFF!important;border-color:#096B2D}
+.time-slot.is-booked{background:#E9EEEA!important;color:#929D95!important;border-color:#E0E6E1}
+.availability-key{color:#617268}
+.availability-key i{background:#096B2D}
+.availability-key .key-booked{background:#A8B2AA}
+.booking-summary,.confirmation-ticket{background:#E8F4EB!important;color:#102018;border:1px solid #D5E7D9}
+.booking-summary span,.booking-summary small,.confirmation-ticket span{color:#617268}
+.form-error{background:#FCEDEC;color:#A52D26}
+.success-card{color:#102018}
+.success-card>p{color:#617268}
+.booking-page .button-outline{background:#fff!important;color:#096B2D!important}
+@media(max-width:640px){
+ .hero-shade{background:transparent!important}
+ .mobile-links{background:#FFFFFF!important;color:#102018;border-color:#E3ECE5}
+}
