@@ -1,15 +1,77 @@
 'use client';
+
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, PerspectiveCamera, Sparkles } from '@react-three/drei';
+import { PerspectiveCamera } from '@react-three/drei';
 import { Suspense, useRef } from 'react';
 import * as THREE from 'three';
 
-function Player({position,color,phase=0}:{position:[number,number,number];color:string;phase?:number}) {
-  const group=useRef<THREE.Group>(null);
-  useFrame(({clock})=>{if(group.current){const t=clock.elapsedTime+phase;group.current.position.y=position[1]+Math.abs(Math.sin(t*3))*.07;group.current.rotation.z=Math.sin(t*2)*.08;}});
-  return <group ref={group} position={position}><mesh position={[0,.62,0]}><capsuleGeometry args={[.18,.48,4,8]}/><meshStandardMaterial color={color} roughness={.6}/></mesh><mesh position={[0,1.02,0]}><sphereGeometry args={[.16,16,16]}/><meshStandardMaterial color="#d99b70"/></mesh><mesh position={[-.16,.23,0]} rotation={[0,0,.12]}><capsuleGeometry args={[.07,.42,3,6]}/><meshStandardMaterial color="#d99b70"/></mesh><mesh position={[.16,.23,0]} rotation={[0,0,-.12]}><capsuleGeometry args={[.07,.42,3,6]}/><meshStandardMaterial color="#d99b70"/></mesh></group>;
+function Player({ x, z, color, phase = 0 }: { x:number; z:number; color:string; phase?:number }) {
+  const group = useRef<THREE.Group>(null);
+  useFrame(({clock}) => {
+    if (!group.current) return;
+    const t = clock.elapsedTime * 0.75 + phase;
+    group.current.position.set(x + Math.sin(t) * 1.45, Math.abs(Math.sin(t * 2.6)) * .13, z + Math.cos(t * .72) * 1.1);
+    group.current.rotation.y = Math.atan2(Math.cos(t) * 1.45, -Math.sin(t * .72) * .8);
+  });
+  return <group ref={group}>
+    <mesh position={[0,.82,0]}><capsuleGeometry args={[.27,.72,5,10]}/><meshStandardMaterial color={color} roughness={.5}/></mesh>
+    <mesh position={[0,1.52,0]}><sphereGeometry args={[.2,16,16]}/><meshStandardMaterial color="#b87955"/></mesh>
+    <mesh position={[-.18,.22,0]} rotation={[0,0,.1]}><capsuleGeometry args={[.085,.42,4,8]}/><meshStandardMaterial color="#273b30"/></mesh>
+    <mesh position={[.18,.22,0]} rotation={[0,0,-.1]}><capsuleGeometry args={[.085,.42,4,8]}/><meshStandardMaterial color="#273b30"/></mesh>
+  </group>;
 }
-function Ball(){const ref=useRef<THREE.Mesh>(null);useFrame(({clock})=>{if(ref.current){const t=clock.elapsedTime;ref.current.position.set(Math.sin(t*1.2)*3,.22+Math.abs(Math.sin(t*2.2))*.38,Math.cos(t*.7)*2);ref.current.rotation.x+=.025;ref.current.rotation.z+=.018;}});return <mesh ref={ref}><sphereGeometry args={[.22,24,24]}/><meshStandardMaterial color="#f7f7ed" roughness={.45}/></mesh>}
-function Pitch(){return <group rotation={[-Math.PI/2,0,0]}><mesh><planeGeometry args={[24,16]}/><meshStandardMaterial color="#123d22" roughness={.94}/></mesh><gridHelper args={[24,24,'#9be56b','#245b33']} rotation={[Math.PI/2,0,0]} position={[0,0,.02]}/><mesh position={[0,0,.025]}><ringGeometry args={[3.96,4,.01,96]}/><meshBasicMaterial color="#d5f6b3"/></mesh></group>}
-function Scene(){const camera=useRef<THREE.PerspectiveCamera>(null);useFrame(({pointer,clock})=>{if(camera.current){camera.current.position.x=THREE.MathUtils.lerp(camera.current.position.x,pointer.x*2,.025);camera.current.position.y=THREE.MathUtils.lerp(camera.current.position.y,10+pointer.y*1.2,.025);camera.current.lookAt(0,0,0);camera.current.position.z=19+Math.sin(clock.elapsedTime*.16)*1.4;}});return <><PerspectiveCamera ref={camera} makeDefault position={[0,10,19]} fov={44}/><ambientLight intensity={1.5}/><directionalLight position={[8,14,7]} intensity={3} color="#c8ffb3"/><pointLight position={[-7,7,-5]} intensity={45} color="#84ff9a"/><Pitch/><Player position={[-3.4,0,.8]} color="#d8f0dd"/><Player position={[2.8,0,-1.4]} color="#b8d88c" phase={1.3}/><Player position={[.2,0,3.2]} color="#e5e7eb" phase={2.2}/><Ball/><Sparkles count={85} scale={[25,9,20]} size={2.2} speed={.25} color="#c5ff9d"/><Float speed={1.2} rotationIntensity={.25} floatIntensity={.2}><mesh position={[8,3,-3]}><torusGeometry args={[1,.025,8,80]}/><meshBasicMaterial color="#a8ff72"/></mesh></Float></>}
-export function StadiumScene(){return <div className="stadium-canvas"><Canvas dpr={[1,1.6]} gl={{antialias:true,alpha:true}} camera={{position:[0,10,19],fov:44}}><Suspense fallback={null}><Scene/></Suspense></Canvas></div>}
+function Ball() {
+  const ref=useRef<THREE.Mesh>(null);
+  useFrame(({clock})=>{
+    if(!ref.current)return;
+    const t=clock.elapsedTime;
+    ref.current.position.set(Math.sin(t*.85)*5,.38+Math.abs(Math.sin(t*2.1))*1.1,Math.cos(t*.58)*3);
+    ref.current.rotation.x+=.045; ref.current.rotation.z+=.035;
+  });
+  return <mesh ref={ref}><icosahedronGeometry args={[.36,1]}/><meshStandardMaterial color="#ffffff" roughness={.28} metalness={.08}/></mesh>;
+}
+function Pitch() {
+ return <group>
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.18,0]}><planeGeometry args={[36,24]}/><meshStandardMaterial color="#168343" roughness={.9}/></mesh>
+  {Array.from({length:12},(_,i)=><mesh key={i} rotation={[-Math.PI/2,0,0]} position={[-16.5+i*3, -.165, 0]}><planeGeometry args={[1.5,23.8]}/><meshStandardMaterial color={i%2===0?"#168343":"#1b914b"}/></mesh>)}
+  <gridHelper args={[36,36,"#eaffef","#b8edc7"]} position={[0,-.12,0]}/>
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.1,0]}><ringGeometry args={[4.25,4.34,80]}/><meshBasicMaterial color="#f3fff5" side={THREE.DoubleSide}/></mesh>
+  {[-17,17].map(x=><group key={x} position={[x,0,0]}>
+    <mesh position={[0,1.35,-3]}><boxGeometry args={[.16,2.7,.16]}/><meshStandardMaterial color="#f8fff9" metalness={.4}/></mesh>
+    <mesh position={[0,1.35,3]}><boxGeometry args={[.16,2.7,.16]}/><meshStandardMaterial color="#f8fff9" metalness={.4}/></mesh>
+    <mesh position={[0,2.7,0]}><boxGeometry args={[.16,.16,6]}/><meshStandardMaterial color="#f8fff9" metalness={.4}/></mesh>
+  </group>)}
+ </group>;
+}
+function Scene(){
+ const camera=useRef<THREE.PerspectiveCamera>(null);
+ useFrame(({pointer,clock})=>{
+  if(!camera.current)return;
+  const t=clock.elapsedTime;
+  const targetX=Math.sin(t*.13)*2.8+pointer.x*1.5;
+  const targetY=12+pointer.y*1.1+Math.sin(t*.17)*.5;
+  const targetZ=25+Math.sin(t*.12)*2;
+  camera.current.position.x=THREE.MathUtils.lerp(camera.current.position.x,targetX,.025);
+  camera.current.position.y=THREE.MathUtils.lerp(camera.current.position.y,targetY,.025);
+  camera.current.position.z=THREE.MathUtils.lerp(camera.current.position.z,targetZ,.025);
+  camera.current.lookAt(0,0,0);
+ });
+ return <>
+  <PerspectiveCamera ref={camera} makeDefault position={[0,12,25]} fov={43}/>
+  <ambientLight intensity={1.6}/>
+  <directionalLight position={[10,20,8]} intensity={2.8} color="#ffffff"/>
+  <pointLight position={[-12,9,-8]} intensity={35} color="#9cffb6"/>
+  <Pitch/>
+  <Player x={-10} z={-5} color="#f5fff7"/>
+  <Player x={-5} z={4} color="#0d542c" phase={1.1}/>
+  <Player x={1} z={-4} color="#f5fff7" phase={2.2}/>
+  <Player x={7} z={4} color="#0d542c" phase={3.1}/>
+  <Player x={11} z={-3} color="#f5fff7" phase={4.2}/>
+  <Player x={3} z={6} color="#0d542c" phase={5.1}/>
+  <Ball/>
+  <fog attach="fog" args={["#f5faf6",.025,65]}/>
+ </>
+}
+export function StadiumScene(){
+ return <div className="stadium-canvas" aria-hidden="true"><Canvas dpr={[1,1.6]} gl={{antialias:true,alpha:true}}><Suspense fallback={null}><Scene/></Suspense></Canvas></div>;
+}
