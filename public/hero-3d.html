@@ -229,6 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!canvas || typeof THREE === 'undefined') return;
 
       let camMode = 'flyin';
+      let mobileTopView = window.matchMedia('(max-width: 640px)').matches;
       let pointerX = 0, pointerY = 0;
       let dragging = false, lastX = 0, lastY = 0;
       let dragYaw = 0, dragPitch = 0.42;
@@ -443,6 +444,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       scene.add(pCloud);
 
       window.addEventListener('resize', () => {
+        mobileTopView = window.matchMedia('(max-width: 640px)').matches;
         const w = canvas.offsetWidth;
         const h = Math.max(canvas.offsetHeight, 1);
         camera.aspect = w / h;
@@ -462,7 +464,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const easeFly = 1 - Math.pow(1 - flyProgress, 4);
 
         let targetX = 0, targetY = 9, targetZ = 20;
-        if (camMode === 'orbit') {
+        if (mobileTopView) {
+          // Mobile uses a stable overhead camera, framed to include the complete pitch.
+          targetX = 0;
+          targetY = 53;
+          targetZ = 0.01;
+        } else if (camMode === 'orbit') {
           targetX = Math.sin(t * 0.34) * 25 + pointerX * 2;
           targetZ = Math.cos(t * 0.34) * 25;
           targetY = 12 + pointerY * 1.5;
@@ -488,7 +495,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         camera.position.x += (targetX - camera.position.x) * 0.045;
         camera.position.y += (targetY - camera.position.y) * 0.045;
         camera.position.z += (targetZ - camera.position.z) * 0.045;
-        camera.lookAt(Math.sin(t * 0.12) * 0.8, 0.9, 0);
+        camera.lookAt(mobileTopView ? 0 : Math.sin(t * 0.12) * 0.8, 0, 0);
 
         coneMat.opacity = 0.05 + Math.sin(t * 1.1) * 0.015;
 
