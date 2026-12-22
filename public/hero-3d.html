@@ -466,8 +466,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         let targetX = 0, targetY = 9, targetZ = 20;
         if (mobileTopView) {
           // Mobile uses a stable overhead camera, framed to include the complete pitch.
-          targetX = 0;
-          targetY = 53;
+          targetX = 12;
+          targetY = 50;
           targetZ = 0.01;
         } else if (camMode === 'orbit') {
           targetX = Math.sin(t * 0.34) * 25 + pointerX * 2;
