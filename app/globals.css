@@ -264,3 +264,36 @@ html,body{background:#F8FAF9!important;color:#102018}
   .turf-marquee-track{animation:none}
   .turf-marquee{overflow-x:auto}
 }
+
+
+/* Sports strip: one horizontal card step every two seconds */
+.sports-ticker-section{padding:27px 0 22px;background:#E8F4EB!important;overflow:hidden}
+.sports-ticker-section .turf-highlights-label{margin-bottom:16px}
+.sports-ticker-viewport{width:100%;overflow:hidden}
+.sports-ticker-track{display:flex;width:max-content;gap:18px}
+.sports-ticker-set{display:flex;flex:none;gap:14px;padding:0 7px}
+.sports-ticker-card{
+  width:250px;min-height:88px;flex:none;display:flex;align-items:center;gap:13px;
+  padding:13px 15px;background:#fff;border:1px solid #d8e8dc;border-radius:8px;
+  box-shadow:0 5px 18px rgba(16,48,28,.045)
+}
+.sports-ticker-number{font-size:10px;color:#7b9181;align-self:flex-start}
+.sports-ticker-emoji{font-size:29px;line-height:1}
+.sports-ticker-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.sports-ticker-info strong{font-family:'Barlow Condensed',sans-serif;font-size:22px;line-height:1;color:#102018}
+.sports-ticker-info small{font-size:10px;color:#718076;white-space:nowrap}
+.sports-ticker-card>a{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#E8F4EB;color:#096B2D}
+.sports-ticker-hint{padding:15px clamp(22px,5vw,76px) 0;text-align:right;color:#718076;font-size:9px;letter-spacing:.15em}
+.sports-ticker-hint span{color:#096B2D;font-size:15px;margin-left:6px}
+@media(max-width:640px){
+ .sports-ticker-section{padding:23px 0 17px}
+ .sports-ticker-card{width:205px;min-height:78px;padding:10px 12px;gap:10px}
+ .sports-ticker-emoji{font-size:25px}
+ .sports-ticker-info strong{font-size:20px}
+ .sports-ticker-info small{font-size:9px}
+ .sports-ticker-set{gap:10px}
+ .sports-ticker-hint{font-size:8px;padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sports-ticker-viewport{overflow-x:auto}
+}
