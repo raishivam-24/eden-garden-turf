@@ -596,3 +596,54 @@ html,body{background:#F8FAF9!important;color:#102018}
 .arena-lightbox-image>button.prev{left:14px}.arena-lightbox-image>button.next{right:14px}
 @media(max-width:900px){.arena-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.arena-gallery-section{padding:48px 14px 64px}.arena-gallery-head{grid-template-columns:1fr;gap:12px;padding-bottom:20px}.arena-gallery-head h2{font-size:48px}.arena-gallery-head>p{font-size:13px}.arena-gallery-filters{gap:7px;margin:18px 0}.arena-gallery-filters button{padding:9px 12px;font-size:10px}.arena-gallery-grid{grid-template-columns:1fr;gap:13px}.arena-gallery-caption{padding:13px}.arena-gallery-photo>span{opacity:1;transform:none}.arena-lightbox{padding:10px}.arena-lightbox-image{aspect-ratio:4/3}.arena-lightbox-head{padding:12px 14px}}
+
+
+/* Location and contact section */
+.eden-contact-section{background:#EAF4ED;color:#102018;padding-top:clamp(58px,7vw,96px);padding-bottom:clamp(64px,8vw,104px)}
+.eden-contact-wrap{max-width:1440px;margin:0 auto}
+.eden-contact-heading{max-width:760px;margin-bottom:34px}
+.eden-contact-heading .section-kicker{color:#096B2D}
+.eden-contact-heading h2{margin:13px 0 10px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(46px,6vw,76px);font-weight:900;line-height:.94;letter-spacing:-.04em;color:#102018}
+.eden-contact-heading h2 em{font-style:normal;color:#096B2D}
+.eden-contact-heading>p{margin:0;color:#64766A;font-size:14px;line-height:1.8}
+.eden-contact-grid{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:22px;align-items:stretch}
+.eden-contact-card{display:flex;flex-direction:column;gap:22px;padding:clamp(22px,3vw,36px);border:1px solid #D6E5DA;border-radius:15px;background:#fff;box-shadow:0 14px 36px rgba(20,57,33,.055)}
+.eden-contact-item{display:flex;flex-direction:column;gap:9px;padding-bottom:19px;border-bottom:1px solid #E5EDE7}
+.eden-contact-item>span,.eden-footer-column h3{color:#096B2D;font-size:9px;font-weight:850;letter-spacing:.16em}
+.eden-contact-phone{color:#102018;font-family:'Barlow Condensed',sans-serif;font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:.01em}
+.eden-contact-item p,.eden-contact-item>a:not(.eden-contact-phone){display:flex;align-items:flex-start;gap:10px;margin:0;color:#344B3B;font-size:13px;line-height:1.75}
+.eden-contact-item p svg,.eden-contact-item>a svg{flex:none;color:#096B2D;margin-top:2px}
+.eden-contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.eden-contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border-radius:30px;font-size:11px;font-weight:800;transition:transform .2s,background .2s}
+.eden-contact-actions a:hover{transform:translateY(-2px)}
+.eden-contact-whatsapp{background:#096B2D;color:#fff}
+.eden-contact-whatsapp:hover{background:#075524}
+.eden-contact-call{border:1px solid #BFD3C5;background:#F7FAF8;color:#17462A}
+.eden-map-card{display:flex;flex-direction:column;min-height:440px;overflow:hidden;border:1px solid #D6E5DA;border-radius:15px;background:#fff;box-shadow:0 14px 36px rgba(20,57,33,.055)}
+.eden-map-card iframe{width:100%;flex:1;min-height:340px;border:0}
+.eden-map-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 19px;border-top:1px solid #E2ECE5;background:#fff}
+.eden-map-caption>span{color:#63766A;font-size:9px;font-weight:800;letter-spacing:.1em}
+.eden-map-caption>a,.eden-footer-map-link{display:inline-flex;align-items:center;gap:7px;color:#096B2D;font-size:9px;font-weight:850;letter-spacing:.1em}
+/* Detailed Eden Garden footer */
+.eden-site-footer{background:#fff;color:#102018;border-top:1px solid #DCE7DF}
+.eden-footer-main{display:grid;grid-template-columns:1.35fr 1fr .85fr 1.15fr;gap:34px;max-width:1440px;margin:0 auto;padding:clamp(42px,6vw,70px) clamp(22px,5vw,76px)}
+.eden-footer-brand .brand-lockup{width:max-content}
+.eden-footer-brand .brand-mark{border-color:#096B2D;background:#096B2D;color:#fff}
+.eden-footer-brand .brand-lockup b{color:#102018}
+.eden-footer-brand .brand-lockup small{color:#64766A}
+.eden-footer-brand>p{max-width:270px;margin:20px 0;color:#64766A;font-size:12px;line-height:1.8}
+.eden-footer-socials{display:flex;gap:9px}
+.eden-footer-socials a{display:grid;place-items:center;width:36px;height:36px;border:1px solid #D6E3DA;border-radius:50%;background:#F2F7F3;color:#096B2D;font-size:19px;font-weight:800;transition:all .2s}
+.eden-footer-socials a:hover{border-color:#096B2D;background:#096B2D;color:#fff}
+.eden-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.eden-footer-column h3{margin:3px 0 5px}
+.eden-footer-column>a,.eden-footer-column>p{margin:0;color:#52665A;font-size:12px;line-height:1.8}
+.eden-footer-column>a:hover{color:#096B2D}
+.eden-footer-sports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;width:100%}
+.eden-footer-sports a{color:#52665A;font-size:12px}
+.eden-footer-sports a:hover{color:#096B2D}
+.eden-footer-location>p{max-width:260px}
+.eden-footer-column .eden-footer-map-link{margin-top:3px;color:#096B2D;font-size:9px;font-weight:850;letter-spacing:.1em}
+.eden-footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px clamp(22px,5vw,76px);border-top:1px solid #E5EDE7;color:#77867C;font-size:9px;font-weight:750;letter-spacing:.14em}
+@media(max-width:900px){.eden-contact-grid{grid-template-columns:1fr}.eden-map-card{min-height:390px}.eden-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}}
+@media(max-width:600px){.eden-contact-section{padding:48px 14px 58px}.eden-contact-heading{margin-bottom:23px}.eden-contact-heading h2{font-size:48px}.eden-contact-heading>p{font-size:13px}.eden-contact-grid{gap:14px}.eden-contact-card{padding:21px;gap:19px}.eden-contact-actions{display:grid;grid-template-columns:1fr 1fr}.eden-contact-actions a{padding:0 10px}.eden-map-card{min-height:350px}.eden-map-card iframe{min-height:285px}.eden-map-caption{padding:13px}.eden-map-caption>span{font-size:8px}.eden-footer-main{grid-template-columns:1fr;gap:30px;padding:40px 20px}.eden-footer-brand>p{margin:14px 0}.eden-footer-sports{grid-template-columns:repeat(3,minmax(0,1fr))}.eden-footer-bottom{padding:16px 20px;font-size:8px}}
