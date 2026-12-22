@@ -40,3 +40,36 @@ body{background:#fff;color:#102018}
 .site-footer{border-top:1px solid #e4ece6}
 @media(max-width:900px){.hero-shade{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.4)),linear-gradient(0deg,rgba(255,255,255,.25),transparent 35%)}}
 @media(max-width:640px){.hero{min-height:720px;padding:130px 23px 90px}.hero-scene{inset:0 -25% 0 -25%;opacity:.8}.stadium-canvas{min-height:560px}.hero-shade{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.35)),linear-gradient(0deg,rgba(255,255,255,.35),transparent 45%)}.hero-copy>p{font-size:clamp(25px,7vw,34px)}}
+
+
+/* Responsive hero scene framing */
+.hero{isolation:isolate;min-height:clamp(680px,92svh,900px);height:auto;overflow:hidden}
+.hero-scene{inset:0;overflow:hidden;pointer-events:none}
+.hero-scene .stadium-canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.hero-scene canvas{display:block;width:100%!important;height:100%!important}
+.hero-shade{z-index:1;pointer-events:none}
+.hero-copy{z-index:2}
+@media(min-width:1200px){
+  .hero-scene{inset:0}
+  .hero-shade{background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.88) 29%,rgba(255,255,255,.22) 62%,rgba(255,255,255,.02) 100%),linear-gradient(0deg,rgba(255,255,255,.28),transparent 30%)}
+}
+@media(min-width:641px) and (max-width:1199px){
+  .hero{min-height:760px}
+  .hero-scene{inset:0}
+  .hero-shade{background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.78) 38%,rgba(255,255,255,.18) 100%),linear-gradient(0deg,rgba(255,255,255,.3),transparent 35%)}
+}
+@media(max-width:640px){
+  .hero{min-height:760px;height:88svh;max-height:900px;padding:120px 22px 72px;align-items:flex-end}
+  .hero-scene{inset:0;opacity:1}
+  .hero-scene .stadium-canvas{min-height:0}
+  .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.2) 36%,rgba(255,255,255,.88) 66%,#fff 100%)}
+  .hero-copy{width:100%;max-width:520px;padding-bottom:12px}
+  .hero-copy>p{font-size:clamp(25px,7vw,34px);line-height:1.2;max-width:440px}
+  .hero-actions{gap:10px;margin-top:22px}
+  .hero-actions .button{min-height:48px;padding:13px 15px;font-size:11px}
+}
+@media(max-width:380px){
+  .hero{min-height:700px;padding-left:17px;padding-right:17px}
+  .hero-actions{flex-wrap:nowrap}
+  .hero-actions .button{flex:1;gap:7px;padding:12px 9px;font-size:10px}
+}
