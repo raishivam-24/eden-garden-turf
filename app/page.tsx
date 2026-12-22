@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Instagram, MessageCircle, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { StadiumScene } from '@/components/StadiumScene';
 import { Turf3DView } from '@/components/Turf3DView';
@@ -36,9 +36,9 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
       <Link href="/" className="brand-lockup"><span className="brand-mark">EG</span><span><b>EDEN GARDEN TURF</b><small>THE MULTI SPORTS CLUB</small></span></Link>
       <p>Chhattisgarh’s Biggest Turf. A place to play, compete and make every game count.</p>
       <div className="eden-footer-socials">
-        <a href="https://www.instagram.com/eden_garden_turf/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>◎</span></a>
-        <a href="https://wa.me/918889500007" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span>◉</span></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Beside+Hotel+Red+Diamond+Deorikurd+Torwa+Bilaspur+Chhattisgarh+495001" target="_blank" rel="noopener noreferrer" aria-label="Google Maps"><span>⌖</span></a>
+        <a href="https://www.instagram.com/eden_garden_turf/" target="_blank" rel="noopener noreferrer" aria-label="Follow Eden Garden Turf on Instagram"><Instagram size={19}/><span className="eden-social-tooltip">Instagram</span></a>
+        <a href="https://wa.me/918889500007" target="_blank" rel="noopener noreferrer" aria-label="Chat with Eden Garden Turf on WhatsApp"><MessageCircle size={19}/><span className="eden-social-tooltip">WhatsApp</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Beside+Hotel+Red+Diamond+Deorikurd+Torwa+Bilaspur+Chhattisgarh+495001" target="_blank" rel="noopener noreferrer" aria-label="Find Eden Garden Turf on Google Maps"><MapPin size={19}/><span className="eden-social-tooltip">Location</span></a>
       </div>
     </div>
     <div className="eden-footer-column">
