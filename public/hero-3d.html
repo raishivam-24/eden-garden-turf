@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eden Garden Turf — 3D Hero Animation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f97f6a7f40b002b===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22FF66',
+        'on-primary': '#002106',
+        'primary-container': '#00531A',
+        'on-primary-container': '#C7FFC4',
+        'secondary': '#79DC80',
+        'on-secondary': '#003910',
+        'secondary-container': '#04792B',
+        'on-secondary-container': '#9AFF9F',
+        'tertiary': '#E6C183',
+        'on-tertiary': '#271900',
+        'tertiary-container': '#5C4210',
+        'on-tertiary-container': '#FFEED8',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0C160C',
+        'on-background': '#DAE6D5',
+        'surface': '#0C160C',
+        'surface-dim': '#071007',
+        'surface-bright': '#323C30',
+        'surface-container-lowest': '#071007',
+        'surface-container-low': '#141E14',
+        'surface-container': '#182218',
+        'surface-container-high': '#222D22',
+        'surface-container-highest': '#2D372C',
+        'on-surface': '#DAE6D5',
+        'surface-variant': '#3B4B3A',
+        'on-surface-variant': '#BACBB5',
+        'outline': '#849581',
+        'outline-variant': '#3B4B3A',
+        'inverse-surface': '#DAE6D5',
+        'inverse-on-surface': '#293328',
+        'inverse-primary': '#006E25',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '300ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    if (globalThis.tailwind && globalThis.tailwind.config && globalThis.tailwind.config.theme && globalThis.tailwind.config.theme.extend) {
+      Object.assign(globalThis.tailwind.config.theme.extend.colors, {
+        'primary': '#096B2D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#064E23',
+        'surface': '#F8FAF9',
+        'surface-dim': '#EEF3F0',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface': '#0F1A14',
+        'on-surface-variant': '#425449',
+        'outline-variant': '#CBD8D0'
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .hero-zoom {
+      animation: heroCameraFly 22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+      will-change: transform;
+    }
+    @keyframes heroCameraFly {
+      0% { transform: scale(1.06) translate3d(-10px, -6px, 0); }
+      100% { transform: scale(1.0) translate3d(10px, 5px, 0); }
+    }
+    .floodlight-sweep {
+      animation: floodlightSweep 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+      transform-origin: top center;
+      will-change: transform, opacity;
+    }
+    @keyframes floodlightSweep {
+      0% { transform: rotate(-6deg) scaleY(1); opacity: 0.32; }
+      100% { transform: rotate(6deg) scaleY(1.08); opacity: 0.58; }
+    }
+    .beacon-ping { position: relative; }
+    .beacon-ping::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 1.5px solid currentColor;
+      opacity: 0;
+      animation: beaconPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes beaconPing {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="m-0 bg-surface text-on-surface font-body antialiased overflow-hidden">
+  <div id="hero-3d-stage" class="relative w-full h-[620px] overflow-hidden bg-surface-dim rounded-xl border border-outline-variant/80">
+    <!-- Aerial Stadium Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYeJmP5ByfR2wv6zpbCEUxEAn_KQvmADbFZiQ-uRd6B9lywj515-LVotspLNdWvueuKBNHLdfJB8350JIqGjhWtpGhugewhMNUGwW9FsUKYeqEzrTS3mZcUGWUhL6XVRbNuXVuMZpE3JZvHkXBff0_3FZ4r8kNOV6YytNwTgpeCjqd126yq5RZ8Pjzh_bzHxZ4Gxw_8YcD7oDWi4SmChevTg0iXOUFtnbcSjR5EvhG_eb1Z5LPfmZ1sJKE6A" alt="Eden Garden Turf 3D Stadium" class="absolute inset-0 w-full h-full object-cover hero-zoom opacity-20 pointer-events-none" data-stitch-original-src="26228432fb0d85e9===../assets/images/hero_stadium_aerial.jpg">
+    <!-- Sweeping Floodlights -->
+    <div class="floodlight-sweep absolute -top-24 left-1/4 w-60 h-[120%] bg-gradient-to-b from-primary/15 via-primary/5 to-transparent blur-2xl pointer-events-none"></div>
+    <div class="floodlight-sweep absolute -top-24 right-1/4 w-60 h-[120%] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent blur-2xl pointer-events-none" style="animation-delay: -4.5s;"></div>
+
+    <!-- Real-Time Three.js 3D Stadium Canvas -->
+    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+    <!-- Lightweight Contrast Scrim -->
+    <div class="absolute inset-0 bg-gradient-to-t from-surface/75 via-transparent to-surface-dim/35 pointer-events-none"></div>
+
+    <!-- Minimal Live HUD -->
+    <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-primary/30 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-primary text-primary beacon-ping" aria-hidden="true"></span>
+        <span class="font-mono text-xs font-semibold text-primary tracking-wide">EDEN GARDEN TURF · 3D LIVE</span>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/80 shadow-sm">
+        <span class="font-mono text-xs font-semibold text-on-surface">12,000 SQ FT · 9 SPORTS</span>
+      </div>
+    </div>
+
+    <!-- Interactive Camera Mode Switcher -->
+    <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Hero 3D Camera Modes">
+        <button type="button" data-mode="flyin" class="hero-cam-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-mono text-xs font-semibold shadow-sm transition-colors">Fly-In</button>
+        <button type="button" data-mode="orbit" class="hero-cam-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-xs font-semibold hover:border-primary transition-colors">360° Orbit</button>
+        <button type="button" data-mode="touchline" class="hero-cam-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-xs font-semibold hover:border-primary transition-colors">Touchline</button>
+        <button type="button" data-mode="top" class="hero-cam-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-xs font-semibold hover:border-primary transition-colors">Aerial Top</button>
+      </div>
+      <span class="font-mono text-xs text-on-surface-variant bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-outline-variant/80">DRAG OR MOVE CURSOR</span>
+    </div>
+  </div>
+
+  <script>
+    (function initStandaloneHero3D() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      let camMode = 'flyin';
+      let pointerX = 0, pointerY = 0;
+      let dragging = false, lastX = 0, lastY = 0;
+      let dragYaw = 0, dragPitch = 0.42;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        camMode = 'manual';
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+        pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (dragging) {
+          dragYaw -= (e.clientX - lastX) * 0.006;
+          dragPitch = Math.min(Math.max(dragPitch + (e.clientY - lastY) * 0.004, 0.18), 1.32);
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('.hero-cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          camMode = btn.dataset.mode;
+          document.querySelectorAll('.hero-cam-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'hero-cam-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-mono text-xs font-semibold shadow-sm transition-colors'
+              : 'hero-cam-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-xs font-semibold hover:border-primary transition-colors';
+          });
+        });
+      });
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(canvas.offsetWidth, canvas.offsetHeight, false);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0xf8faf9, 0.01);
+
+      const camera = new THREE.PerspectiveCamera(44, canvas.offsetWidth / Math.max(canvas.offsetHeight, 1), 0.1, 220);
+      camera.position.set(0, 22, 34);
+
+      scene.add(new THREE.AmbientLight(0xdcfce7, 1.9));
+      const mainLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      mainLight.position.set(14, 28, 12);
+      scene.add(mainLight);
+      const rimLight = new THREE.DirectionalLight(0x22ff66, 1.15);
+      rimLight.position.set(-16, 20, -14);
+      scene.add(rimLight);
+
+      // Procedural Striped Turf Texture
+      const turfCanvas = document.createElement('canvas');
+      turfCanvas.width = 1024;
+      turfCanvas.height = 512;
+      const tCtx = turfCanvas.getContext('2d');
+      for (let i = 0; i < 12; i++) {
+        tCtx.fillStyle = i % 2 === 0 ? '#16a34a' : '#15803d';
+        tCtx.fillRect((i * 1024) / 12, 0, 1024 / 12 + 1, 512);
+      }
+      const turfTex = new THREE.CanvasTexture(turfCanvas);
+      turfTex.anisotropy = 4;
+
+      // 3D Turf Pitch Deck with raised base
+      const pitchBase = new THREE.Mesh(
+        new THREE.BoxGeometry(34.6, 0.5, 22.6),
+        new THREE.MeshStandardMaterial({ color: 0x0f1a14, roughness: 0.7 })
+      );
+      pitchBase.position.y = -0.26;
+      scene.add(pitchBase);
+
+      const pitch = new THREE.Mesh(
+        new THREE.PlaneGeometry(34, 22),
+        new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.82, metalness: 0.04 })
+      );
+      pitch.rotation.x = -Math.PI / 2;
+      scene.add(pitch);
+
+      // Crisp White Pitch Markings + Penalty Boxes
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
+      function addLine(pts) {
+        scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+      }
+      addLine([
+        new THREE.Vector3(-15, 0.03, -9.5), new THREE.Vector3(15, 0.03, -9.5),
+        new THREE.Vector3(15, 0.03, 9.5), new THREE.Vector3(-15, 0.03, 9.5),
+        new THREE.Vector3(-15, 0.03, -9.5)
+      ]);
+      addLine([new THREE.Vector3(0, 0.03, -9.5), new THREE.Vector3(0, 0.03, 9.5)]);
+      // Left & Right Penalty Boxes
+      addLine([
+        new THREE.Vector3(-15, 0.03, -5.2), new THREE.Vector3(-10.5, 0.03, -5.2),
+        new THREE.Vector3(-10.5, 0.03, 5.2), new THREE.Vector3(-15, 0.03, 5.2)
+      ]);
+      addLine([
+        new THREE.Vector3(15, 0.03, -5.2), new THREE.Vector3(10.5, 0.03, -5.2),
+        new THREE.Vector3(10.5, 0.03, 5.2), new THREE.Vector3(15, 0.03, 5.2)
+      ]);
+      const circle = new THREE.Mesh(
+        new THREE.RingGeometry(2.8, 2.95, 56),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+      );
+      circle.rotation.x = -Math.PI / 2;
+      circle.position.y = 0.03;
+      scene.add(circle);
+
+      // Perimeter Safety Mesh Fencing
+      const meshMat = new THREE.MeshBasicMaterial({ color: 0x096b2d, wireframe: true, transparent: true, opacity: 0.14 });
+      const backFence = new THREE.Mesh(new THREE.PlaneGeometry(34, 3.2, 24, 4), meshMat);
+      backFence.position.set(0, 1.6, -11);
+      const frontFence = new THREE.Mesh(new THREE.PlaneGeometry(34, 3.2, 24, 4), meshMat);
+      frontFence.position.set(0, 1.6, 11);
+      scene.add(backFence, frontFence);
+
+      // 3D Goalposts with Netted Frames
+      const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x096b2d, emissiveIntensity: 0.12 });
+      const netMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 });
+      [-15, 15].forEach((gx) => {
+        const dir = gx < 0 ? -1 : 1;
+        const gGroup = new THREE.Group();
+        const postGeo = new THREE.CylinderGeometry(0.1, 0.1, 2.4, 8);
+        const barGeo = new THREE.CylinderGeometry(0.1, 0.1, 5.2, 8);
+        const p1 = new THREE.Mesh(postGeo, postMat); p1.position.set(gx, 1.2, -2.6);
+        const p2 = new THREE.Mesh(postGeo, postMat); p2.position.set(gx, 1.2, 2.6);
+        const bar = new THREE.Mesh(barGeo, postMat); bar.rotation.x = Math.PI / 2; bar.position.set(gx, 2.4, 0);
+        const netBack = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.4, 5.2, 3, 4, 8), netMat);
+        netBack.position.set(gx + dir * 0.65, 1.2, 0);
+        gGroup.add(p1, p2, bar, netBack);
+        scene.add(gGroup);
+      });
+
+      // 4 Corner Floodlight Towers
+      const towerMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.55, roughness: 0.35 });
+      const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const coneMat = new THREE.MeshBasicMaterial({ color: 0x16a34a, transparent: true, opacity: 0.055, depthWrite: false, side: THREE.DoubleSide });
+      [[-17, -11], [17, -11], [-17, 11], [17, 11]].forEach(([tx, tz]) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 14, 8), towerMat);
+        pole.position.set(tx, 7, tz);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.75, 0.5), headMat);
+        head.position.set(tx, 14, tz);
+        head.lookAt(0, 0, 0);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(8.0, 22, 20, 1, true), coneMat);
+        cone.position.set(tx * 0.55, 5.5, tz * 0.55);
+        cone.lookAt(0, -4, 0);
+        cone.rotateX(Math.PI / 2);
+        scene.add(pole, head, cone);
+      });
+
+      // 8 Animated Players across the Turf
+      const players = [];
+      const playerSpecs = [
+        { x: -8.2, z: -3.8, color: 0x096b2d, speed: 0.95, phase: 0 },
+        { x: 5.8, z: 3.4, color: 0xffffff, speed: 1.05, phase: 1.1 },
+        { x: -3.4, z: 5.0, color: 0x096b2d, speed: 0.88, phase: 2.2 },
+        { x: 8.2, z: -4.0, color: 0xffffff, speed: 1.02, phase: 3.3 },
+        { x: 0.5, z: -5.4, color: 0x096b2d, speed: 1.1, phase: 4.4 },
+        { x: -9.0, z: 2.4, color: 0xffffff, speed: 0.92, phase: 5.1 },
+        { x: 3.6, z: -1.8, color: 0x096b2d, speed: 0.98, phase: 1.8 },
+        { x: -4.5, z: -1.6, color: 0xffffff, speed: 1.04, phase: 3.9 }
+      ];
+      playerSpecs.forEach((spec) => {
+        const pGroup = new THREE.Group();
+        const body = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.32, 0.85, 6, 12),
+          new THREE.MeshStandardMaterial({ color: spec.color, emissive: spec.color, emissiveIntensity: 0.14 })
+        );
+        body.position.y = 0.85;
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.24, 12, 12),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        head.position.y = 1.65;
+        pGroup.add(body, head);
+        pGroup.position.set(spec.x, 0, spec.z);
+        scene.add(pGroup);
+        players.push({ mesh: pGroup, base: spec, prevX: spec.x, prevZ: spec.z });
+      });
+
+      // 2 Physics-Animated Footballs + Glowing Trail Spheres
+      const ball = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.38, 1),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x096b2d, emissiveIntensity: 0.25, roughness: 0.3 })
+      );
+      const ball2 = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.3, 1),
+        new THREE.MeshStandardMaterial({ color: 0x0f1a14, emissive: 0x096b2d, emissiveIntensity: 0.28, roughness: 0.3 })
+      );
+      scene.add(ball, ball2);
+
+      const trail = Array.from({ length: 10 }, (_, idx) => {
+        const s = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16 * (1 - idx / 11), 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0x096b2d, transparent: true, opacity: 0.45 * (1 - idx / 11) })
+        );
+        scene.add(s);
+        return s;
+      });
+      const ballHistory = [];
+
+      // 320 Atmospheric Light Motes
+      const pCount = 320;
+      const pGeo = new THREE.BufferGeometry();
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 46;
+        pPos[i * 3 + 1] = 0.5 + Math.random() * 16;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 32;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pCloud = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x096b2d, size: 0.14, transparent: true, opacity: 0.55 }));
+      scene.add(pCloud);
+
+      window.addEventListener('resize', () => {
+        const w = canvas.offsetWidth;
+        const h = Math.max(canvas.offsetHeight, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      });
+
+      let lastTime = performance.now();
+      let t = 0, flyProgress = 0, passIndex = 0, passT = 0, prevBallX = 0, prevBallZ = 0;
+
+      function animate3D(now) {
+        requestAnimationFrame(animate3D);
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        t += dt;
+        flyProgress = Math.min(flyProgress + dt * 0.42, 1);
+        const easeFly = 1 - Math.pow(1 - flyProgress, 4);
+
+        let targetX = 0, targetY = 9, targetZ = 20;
+        if (camMode === 'orbit') {
+          targetX = Math.sin(t * 0.34) * 25 + pointerX * 2;
+          targetZ = Math.cos(t * 0.34) * 25;
+          targetY = 12 + pointerY * 1.5;
+        } else if (camMode === 'touchline') {
+          targetX = Math.sin(t * 0.22) * 5 + pointerX * 2;
+          targetY = 4.2 + pointerY * 0.8;
+          targetZ = 16.5;
+        } else if (camMode === 'top') {
+          targetX = pointerX * 2.5;
+          targetY = 30;
+          targetZ = 4 + pointerY * 2;
+        } else if (camMode === 'manual') {
+          const dist = 24;
+          targetX = Math.sin(dragYaw) * Math.cos(dragPitch) * dist;
+          targetY = Math.sin(dragPitch) * dist;
+          targetZ = Math.cos(dragYaw) * Math.cos(dragPitch) * dist;
+        } else {
+          targetY = 20 - easeFly * 11.2 + pointerY * 0.9;
+          targetZ = 32 - easeFly * 11.8;
+          targetX = Math.sin(t * 0.18) * 3.0 + pointerX * 2.4;
+        }
+
+        camera.position.x += (targetX - camera.position.x) * 0.045;
+        camera.position.y += (targetY - camera.position.y) * 0.045;
+        camera.position.z += (targetZ - camera.position.z) * 0.045;
+        camera.lookAt(Math.sin(t * 0.12) * 0.8, 0.9, 0);
+
+        coneMat.opacity = 0.05 + Math.sin(t * 1.1) * 0.015;
+
+        players.forEach((p) => {
+          const a = t * p.base.speed + p.base.phase;
+          const nx = p.base.x + Math.sin(a) * 2.6;
+          const nz = p.base.z + Math.cos(a * 0.75) * 2.0;
+          const vx = nx - p.prevX;
+          const vz = nz - p.prevZ;
+          p.mesh.position.x = nx;
+          p.mesh.position.z = nz;
+          p.mesh.position.y = Math.abs(Math.sin(a * 2.6)) * 0.12;
+          if (Math.hypot(vx, vz) > 0.001) p.mesh.rotation.y = Math.atan2(vx, vz);
+          p.prevX = nx;
+          p.prevZ = nz;
+        });
+
+        passT += dt * 0.58;
+        if (passT >= 1) { passT -= 1; passIndex = (passIndex + 1) % players.length; }
+        const fromP = players[passIndex].mesh.position;
+        const toP = players[(passIndex + 1) % players.length].mesh.position;
+        const easePass = passT < 0.5 ? 2 * passT * passT : 1 - Math.pow(-2 * passT + 2, 2) / 2;
+        const bx = fromP.x + (toP.x - fromP.x) * easePass;
+        const bz = fromP.z + (toP.z - fromP.z) * easePass;
+        const bounceY = passT < 0.78 ? Math.sin((passT / 0.78) * Math.PI) * 2.3 : Math.sin(((passT - 0.78) / 0.22) * Math.PI) * 0.45;
+        ball.position.set(bx, 0.38 + bounceY, bz);
+
+        ballHistory.unshift(ball.position.clone());
+        if (ballHistory.length > trail.length) ballHistory.pop();
+        trail.forEach((s, idx) => {
+          if (ballHistory[idx]) {
+            s.position.copy(ballHistory[idx]);
+            s.visible = true;
+          } else {
+            s.visible = false;
+          }
+        });
+
+        const pA = players[(passIndex + 2) % players.length].mesh.position;
+        const pB = players[(passIndex + 5) % players.length].mesh.position;
+        const u2 = (passT + 0.5) % 1;
+        ball2.position.set(pA.x + (pB.x - pA.x) * u2, 0.3 + Math.abs(Math.sin(t * 3.4)) * 0.85, pA.z + (pB.z - pA.z) * u2);
+        ball2.rotation.x += dt * 4.5;
+        ball2.rotation.y += dt * 3.0;
+
+        ball.rotation.x += (bz - prevBallZ) * 2.6;
+        ball.rotation.z -= (bx - prevBallX) * 2.6;
+        ball.rotation.y += dt * 0.8;
+        prevBallX = bx;
+        prevBallZ = bz;
+
+        pCloud.rotation.y = t * 0.032;
+        pCloud.position.y = Math.sin(t * 0.45) * 0.3;
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate3D);
+    })();
+  </script>
+
+
+</body></html>
