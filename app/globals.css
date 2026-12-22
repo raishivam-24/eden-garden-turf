@@ -297,3 +297,31 @@ html,body{background:#F8FAF9!important;color:#102018}
 @media(prefers-reduced-motion:reduce){
  .sports-ticker-viewport{overflow-x:auto}
 }
+
+
+/* The original FIND YOUR GAME cards become the auto-advancing carousel */
+.sports-grid{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:14px!important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding:4px 2px 18px;
+}
+.sports-grid::-webkit-scrollbar{display:none}
+.sports-grid .sport-card{
+  flex:0 0 calc((100% - 28px)/3);
+  min-width:0;
+  scroll-snap-align:start;
+}
+@media(min-width:641px) and (max-width:1000px){
+  .sports-grid .sport-card{flex-basis:calc((100% - 14px)/2)}
+}
+@media(max-width:640px){
+  .sports-grid{gap:10px!important;padding-bottom:15px}
+  .sports-grid .sport-card{flex:0 0 82%;min-height:210px}
+}
