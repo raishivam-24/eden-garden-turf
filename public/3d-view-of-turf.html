@@ -1,0 +1,698 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eden Garden Turf — 3D View of Turf</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f97f6a7f40b002b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22FF66',
+        'on-primary': '#002106',
+        'primary-container': '#00531A',
+        'on-primary-container': '#C7FFC4',
+        'secondary': '#79DC80',
+        'on-secondary': '#003910',
+        'secondary-container': '#04792B',
+        'on-secondary-container': '#9AFF9F',
+        'tertiary': '#E6C183',
+        'on-tertiary': '#271900',
+        'tertiary-container': '#5C4210',
+        'on-tertiary-container': '#FFEED8',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0C160C',
+        'on-background': '#DAE6D5',
+        'surface': '#0C160C',
+        'surface-dim': '#071007',
+        'surface-bright': '#323C30',
+        'surface-container-lowest': '#071007',
+        'surface-container-low': '#141E14',
+        'surface-container': '#182218',
+        'surface-container-high': '#222D22',
+        'surface-container-highest': '#2D372C',
+        'on-surface': '#DAE6D5',
+        'surface-variant': '#3B4B3A',
+        'on-surface-variant': '#BACBB5',
+        'outline': '#849581',
+        'outline-variant': '#3B4B3A',
+        'inverse-surface': '#DAE6D5',
+        'inverse-on-surface': '#293328',
+        'inverse-primary': '#006E25',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '300ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    if (globalThis.tailwind && globalThis.tailwind.config && globalThis.tailwind.config.theme && globalThis.tailwind.config.theme.extend) {
+      Object.assign(globalThis.tailwind.config.theme.extend.colors, {
+        'primary': '#096B2D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#064E23',
+        'secondary': '#0B5D56',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#115E59',
+        'tertiary': '#B45309',
+        'on-tertiary': '#FFFFFF',
+        'background': '#F8FAF9',
+        'on-background': '#0F1A14',
+        'surface': '#F8FAF9',
+        'surface-dim': '#EEF3F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F2F6F3',
+        'surface-container-high': '#E6EEE9',
+        'surface-container-highest': '#DAE5DE',
+        'on-surface': '#0F1A14',
+        'surface-variant': '#E2EAE5',
+        'on-surface-variant': '#425449',
+        'outline': '#64786B',
+        'outline-variant': '#CBD8D0',
+        'inverse-surface': '#0F1A14',
+        'inverse-on-surface': '#F8FAF9',
+        'inverse-primary': '#22FF66'
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .beacon-ping { position: relative; }
+    .beacon-ping::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 1.5px solid currentColor;
+      opacity: 0;
+      animation: beaconPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes beaconPing {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Sticky Navigation -->
+  <main id="pitch-studio" class="min-h-[1024px] py-8 sm:py-14 bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-7 sm:gap-10">
+
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">THE MULTI SPORTS CLUB · 12,000 SQ FT</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">3D View of Turf</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">TORWA, BILASPUR</span>
+          <a href="tel:+918889500007" class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary/30 font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">+91 8889500007</a>
+        </div>
+      </div>
+
+      <!-- Main Configurator Grid: 3D Viewport (Left) + Controls (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+        <!-- Left: Live 3D Pitch Viewport + Camera Controls -->
+        <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          <div class="relative rounded-xl overflow-hidden border border-outline-variant/80 bg-surface-container shadow-sm min-h-[340px] sm:min-h-[480px] md:min-h-[560px]">
+            <canvas id="configurator-3d-canvas" class="w-full h-[340px] sm:h-[480px] md:h-[560px] block cursor-grab active:cursor-grabbing"></canvas>
+
+            <!-- Top-Left Live Spec Pill -->
+            <div class="absolute top-3 left-3 right-3 sm:right-auto sm:top-4 sm:left-4 px-3.5 py-2 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-primary/40 flex items-center gap-2 pointer-events-none">
+              <span class="w-2 h-2 rounded-full bg-primary text-primary beacon-ping shrink-0" aria-hidden="true"></span>
+              <span id="cfg-hud-spec" class="font-mono text-label-sm text-on-surface tabular-nums truncate" data-design-text-token="label-sm">FOOTBALL · 12,000 SQ FT · STADIUM BRIGHT</span>
+            </div>
+
+            <!-- Bottom Camera Angle Preset Bar -->
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="3D Camera Presets">
+                <button type="button" data-cam="orbit" class="cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm">Auto-Orbit</button>
+                <button type="button" data-cam="aerial" class="cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-label-sm hover:border-primary">Aerial</button>
+                <button type="button" data-cam="goalline" class="cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-label-sm hover:border-primary">Goal-Line</button>
+                <button type="button" data-cam="touchline" class="cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-label-sm hover:border-primary">Touchline</button>
+              </div>
+              <span class="hidden sm:inline-flex font-mono text-label-sm text-on-surface-variant bg-surface-container-lowest/90 px-3 py-1.5 rounded-full border border-outline-variant/80" data-design-text-token="label-sm">DRAG TO ROTATE 3D</span>
+            </div>
+          </div>
+
+          <!-- Live Readout Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-3.5 sm:p-4 rounded-lg bg-surface-container-low border border-outline-variant/70 flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SPORT SETUP</span>
+              <span id="stat-format" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Football</span>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-lg bg-surface-container-low border border-outline-variant/70 flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TURF SURFACE</span>
+              <span id="stat-turf" class="font-title text-title-md text-primary" data-design-text-token="title-md">Emerald Turf</span>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-lg bg-surface-container-low border border-outline-variant/70 flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">LIGHTING</span>
+              <span id="stat-light" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Stadium Bright</span>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-lg bg-surface-container-low border border-outline-variant/70 flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PERIMETER</span>
+              <span id="stat-net" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pro Mesh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Customization Panel -->
+        <div class="lg:col-span-5 p-5 sm:p-6 md:p-7 rounded-xl bg-surface-container-low border border-outline-variant/80 shadow-sm flex flex-col gap-5 sm:gap-6">
+
+          <!-- 1. Sport Layout -->
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">1. Turf Sport Layout</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-format="cricket" data-label="Cricket" data-dims="12,000 SQ FT" class="cfg-format-btn p-3 rounded-lg bg-surface-container-high border border-outline-variant text-left flex flex-col gap-0.5 hover:border-primary">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cricket</span>
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Box &amp; Turf Pitch</span>
+              </button>
+              <button type="button" data-format="7v7" data-label="Football" data-dims="12,000 SQ FT" class="cfg-format-btn p-3 rounded-lg bg-surface-container-high border border-primary text-left flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Football</span>
+                <span class="font-mono text-label-sm text-primary" data-design-text-token="label-sm">Main Turf Pitch</span>
+              </button>
+              <button type="button" data-format="11v11" data-label="Hockey" data-dims="12,000 SQ FT" class="cfg-format-btn p-3 rounded-lg bg-surface-container-high border border-outline-variant text-left flex flex-col gap-0.5 hover:border-primary">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hockey</span>
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Full Turf Arena</span>
+              </button>
+              <button type="button" data-format="5v5" data-label="Kabaddi" data-dims="12,000 SQ FT" class="cfg-format-btn p-3 rounded-lg bg-surface-container-high border border-outline-variant text-left flex flex-col gap-0.5 hover:border-primary">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kabaddi</span>
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Compact Zone</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Turf Visual Theme -->
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">2. Turf Visual Theme</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-turf="emerald" data-label="Emerald Turf" class="cfg-turf-btn px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg text-left">Emerald Turf</button>
+              <button type="button" data-turf="midnight" data-label="Midnight Carbon" class="cfg-turf-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg text-left hover:border-primary">Midnight Carbon</button>
+              <button type="button" data-turf="neon" data-label="Electric Lime" class="cfg-turf-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg text-left hover:border-primary">Electric Lime</button>
+              <button type="button" data-turf="cork" data-label="Hybrid Cork" class="cfg-turf-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg text-left hover:border-primary">Hybrid Cork</button>
+            </div>
+          </div>
+
+          <!-- 3. Stadium Lighting -->
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">3. Stadium Lighting</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-light="broadcast" data-label="Stadium Bright" data-lux="STADIUM BRIGHT" class="cfg-light-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Stadium Bright</button>
+              <button type="button" data-light="neon" data-label="Neon Rim" data-lux="NEON RIM" class="cfg-light-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary">Neon Night Rim</button>
+              <button type="button" data-light="twilight" data-label="Twilight" data-lux="TWILIGHT" class="cfg-light-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary">Twilight</button>
+            </div>
+          </div>
+
+          <!-- 4. Boundary & Netting -->
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">4. Boundary &amp; Netting</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-net="mesh" data-label="Pro Mesh" class="cfg-net-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Pro Mesh</button>
+              <button type="button" data-net="glass" data-label="Glass Wall" class="cfg-net-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary">Tempered Glass</button>
+              <button type="button" data-net="open" data-label="Open Touchline" class="cfg-net-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary">Open Touchline</button>
+            </div>
+          </div>
+
+          <!-- 5. Club Facilities -->
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">5. Club Facilities</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-addon="dugouts" class="cfg-addon-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-body text-body-md flex items-center justify-between gap-2 hover:border-primary">
+                <span>TMC Cafe Lounge</span>
+                <span class="font-mono text-label-sm text-primary">INCLUDE</span>
+              </button>
+              <button type="button" data-addon="scoreboard" class="cfg-addon-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-body text-body-md flex items-center justify-between gap-2 hover:border-primary">
+                <span>Match Scoreboard</span>
+                <span class="font-mono text-label-sm text-primary">INCLUDE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Booking CTA -->
+          <div id="quote-summary" class="border-t border-outline-variant/60 pt-5 flex flex-col gap-4">
+            <div class="flex items-baseline justify-between">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Turf Area</span>
+              <span id="cfg-total-price" class="font-display text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">12,000 SQ FT</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a id="cfg-whatsapp-btn" href="https://wa.me/918889500007?text=Hi%20Eden%20Garden%20Turf%2C%20I%20would%20like%20to%20book%20Football%20(Emerald%20Turf%2C%20Stadium%20Bright)." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Book on WhatsApp</span>
+              </a>
+              <a href="tel:+918889500007" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">Call</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+// Real-Time Three.js 3D Pitch Configurator Studio
+    const cfgState = {
+      format: '7v7',
+      formatLabel: 'Football',
+      dims: '12,000 SQ FT',
+      turf: 'emerald',
+      turfLabel: 'Emerald Turf',
+      light: 'broadcast',
+      lightLabel: 'Stadium Bright',
+      luxTag: 'STADIUM BRIGHT',
+      net: 'mesh',
+      netLabel: 'Pro Mesh',
+      addons: new Set(),
+      camPreset: 'orbit'
+    };
+
+    const turfPalettes = {
+      emerald: { ground: 0x0b3819, line: 0x22ff66 },
+      midnight: { ground: 0x101c18, line: 0x79dc80 },
+      neon: { ground: 0x0f4d22, line: 0xefffea },
+      cork: { ground: 0x16331b, line: 0xe6c183 }
+    };
+
+    const formatSizes = {
+      '5v5': { w: 14, d: 9, cricket: false },
+      '7v7': { w: 20, d: 13, cricket: false },
+      '11v11': { w: 28, d: 18, cricket: false },
+      'cricket': { w: 18, d: 14, cricket: true }
+    };
+
+    let rebuildPitchMesh = () => {};
+    (function initConfigurator3D() {
+      const canvas = document.getElementById('configurator-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(canvas.offsetWidth, canvas.offsetHeight, false);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0xf2f6f3, 0.011);
+
+      const camera = new THREE.PerspectiveCamera(46, canvas.offsetWidth / Math.max(canvas.offsetHeight, 1), 0.1, 150);
+      camera.position.set(16, 13, 18);
+      camera.lookAt(0, 0, 0);
+
+      const ambient = new THREE.AmbientLight(0xdcfce7, 1.8);
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.2);
+      dirLight1.position.set(14, 22, 10);
+      const dirLight2 = new THREE.DirectionalLight(0x22ff66, 1.1);
+      dirLight2.position.set(-14, 18, -10);
+      scene.add(ambient, dirLight1, dirLight2);
+
+      const pitchGroup = new THREE.Group();
+      scene.add(pitchGroup);
+
+      const cfgBall = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.35, 1),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x096b2d, emissiveIntensity: 0.25, roughness: 0.3 })
+      );
+      scene.add(cfgBall);
+
+      const cfgMoteCount = 90;
+      const cfgMoteGeo = new THREE.BufferGeometry();
+      const cfgMotePos = new Float32Array(cfgMoteCount * 3);
+      for (let i = 0; i < cfgMoteCount; i++) {
+        cfgMotePos[i * 3] = (Math.random() - 0.5) * 32;
+        cfgMotePos[i * 3 + 1] = 0.8 + Math.random() * 10;
+        cfgMotePos[i * 3 + 2] = (Math.random() - 0.5) * 22;
+      }
+      cfgMoteGeo.setAttribute('position', new THREE.BufferAttribute(cfgMotePos, 3));
+      const cfgMotes = new THREE.Points(cfgMoteGeo, new THREE.PointsMaterial({ color: 0x096b2d, size: 0.12, transparent: true, opacity: 0.5 }));
+      scene.add(cfgMotes);
+
+      rebuildPitchMesh = function() {
+        while (pitchGroup.children.length) pitchGroup.remove(pitchGroup.children[0]);
+
+        const sz = formatSizes[cfgState.format];
+        const pal = turfPalettes[cfgState.turf];
+
+        const turf = new THREE.Mesh(
+          new THREE.BoxGeometry(sz.w, 0.25, sz.d),
+          new THREE.MeshStandardMaterial({ color: pal.ground, roughness: 0.8, metalness: 0.05 })
+        );
+        turf.position.y = -0.125;
+        pitchGroup.add(turf);
+
+        const lineMat = new THREE.LineBasicMaterial({ color: pal.line });
+        const hw = sz.w * 0.45, hd = sz.d * 0.44;
+        const border = [
+          new THREE.Vector3(-hw, 0.02, -hd), new THREE.Vector3(hw, 0.02, -hd),
+          new THREE.Vector3(hw, 0.02, hd), new THREE.Vector3(-hw, 0.02, hd),
+          new THREE.Vector3(-hw, 0.02, -hd)
+        ];
+        pitchGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(border), lineMat));
+        pitchGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.02, -hd), new THREE.Vector3(0, 0.02, hd)]), lineMat));
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(sz.d * 0.14, sz.d * 0.155, 48),
+          new THREE.MeshBasicMaterial({ color: pal.line, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.02;
+        pitchGroup.add(ring);
+
+        const postMat = new THREE.MeshStandardMaterial({ color: 0xefffea, emissive: pal.line, emissiveIntensity: 0.25 });
+        if (sz.cricket) {
+          [-2.2, 2.2].forEach((cx) => {
+            for (let s = -1; s <= 1; s++) {
+              const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 8), postMat);
+              stump.position.set(cx, 0.55, s * 0.22);
+              pitchGroup.add(stump);
+            }
+          });
+        } else {
+          [-hw, hw].forEach((gx) => {
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.0, 8), postMat); p1.position.set(gx, 1.0, -2.0);
+            const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.0, 8), postMat); p2.position.set(gx, 1.0, 2.0);
+            const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.1, 8), postMat); bar.rotation.x = Math.PI / 2; bar.position.set(gx, 2.0, 0);
+            pitchGroup.add(p1, p2, bar);
+          });
+        }
+
+        const lightColor = cfgState.light === 'neon' ? 0x22ff66 : (cfgState.light === 'twilight' ? 0xe6c183 : 0xefffea);
+        dirLight1.color.setHex(lightColor);
+        dirLight1.intensity = cfgState.light === 'twilight' ? 1.2 : 2.4;
+        const towerMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+        const headMat = new THREE.MeshBasicMaterial({ color: lightColor });
+        const coneMat = new THREE.MeshBasicMaterial({ color: lightColor, transparent: true, opacity: cfgState.light === 'twilight' ? 0.03 : 0.07, depthWrite: false, side: THREE.DoubleSide });
+        [[-hw - 0.8, -hd - 0.8], [hw + 0.8, -hd - 0.8], [-hw - 0.8, hd + 0.8], [hw + 0.8, hd + 0.8]].forEach(([tx, tz]) => {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 7.5, 8), towerMat);
+          pole.position.set(tx, 3.75, tz);
+          const head = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.45, 0.3), headMat);
+          head.position.set(tx, 7.5, tz);
+          head.lookAt(0, 0, 0);
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(4.5, 11, 16, 1, true), coneMat);
+          cone.position.set(tx * 0.55, 3.2, tz * 0.55);
+          cone.lookAt(0, -2, 0);
+          cone.rotateX(Math.PI / 2);
+          pitchGroup.add(pole, head, cone);
+        });
+
+        if (cfgState.net !== 'open') {
+          const wallMat = cfgState.net === 'glass'
+            ? new THREE.MeshBasicMaterial({ color: 0x79dc80, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
+            : new THREE.MeshBasicMaterial({ color: 0x096b2d, wireframe: true, transparent: true, opacity: 0.25 });
+          const hWall = cfgState.net === 'glass' ? 1.8 : 3.2;
+          const backWall = new THREE.Mesh(new THREE.PlaneGeometry(sz.w, hWall), wallMat);
+          backWall.position.set(0, hWall / 2, -sz.d / 2);
+          const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(sz.w, hWall), wallMat);
+          frontWall.position.set(0, hWall / 2, sz.d / 2);
+          pitchGroup.add(backWall, frontWall);
+        }
+
+        if (cfgState.addons.has('dugouts')) {
+          const dug = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.4, 1.2), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+          dug.position.set(0, 0.7, sz.d / 2 + 1.2);
+          pitchGroup.add(dug);
+        }
+        if (cfgState.addons.has('scoreboard')) {
+          const sb = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.8, 0.3), new THREE.MeshBasicMaterial({ color: 0x096b2d }));
+          sb.position.set(0, 5.0, -sz.d / 2 - 1.2);
+          pitchGroup.add(sb);
+        }
+      };
+
+      rebuildPitchMesh();
+
+      let dragging = false, lastX = 0, lastY = 0;
+      let targetYaw = 0.65, targetPitch = 0.55, targetDist = 28;
+      let curYaw = 0.65, curPitch = 0.55, curDist = 28;
+      let velYaw = 0, velPitch = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velYaw = 0;
+        velPitch = 0;
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        velYaw = -dx * 0.0065;
+        velPitch = dy * 0.005;
+        targetYaw += velYaw;
+        targetPitch = Math.min(Math.max(targetPitch + velPitch, 0.2), 1.35);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        cfgState.camPreset = 'manual';
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        const w = canvas.offsetWidth;
+        const h = Math.max(canvas.offsetHeight, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      });
+
+      let lastCfgTime = performance.now();
+      let cfgT = 0;
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min((now - lastCfgTime) / 1000, 0.05);
+        lastCfgTime = now;
+        cfgT += dt;
+
+        if (cfgState.camPreset === 'orbit') {
+          targetYaw += dt * 0.32;
+          targetPitch = 0.55;
+          targetDist = 28;
+        } else if (cfgState.camPreset === 'aerial') {
+          targetPitch = 1.24;
+          targetDist = 31;
+        } else if (cfgState.camPreset === 'goalline') {
+          targetYaw = Math.PI / 2;
+          targetPitch = 0.25;
+          targetDist = 24;
+        } else if (cfgState.camPreset === 'touchline') {
+          targetYaw = 0;
+          targetPitch = 0.32;
+          targetDist = 22;
+        } else if (!dragging) {
+          targetYaw += velYaw;
+          targetPitch = Math.min(Math.max(targetPitch + velPitch, 0.2), 1.35);
+          velYaw *= 0.92;
+          velPitch *= 0.92;
+        }
+
+        curYaw += (targetYaw - curYaw) * 0.07;
+        curPitch += (targetPitch - curPitch) * 0.07;
+        curDist += (targetDist - curDist) * 0.07;
+
+        camera.position.x = Math.sin(curYaw) * Math.cos(curPitch) * curDist;
+        camera.position.y = Math.sin(curPitch) * curDist;
+        camera.position.z = Math.cos(curYaw) * Math.cos(curPitch) * curDist;
+        camera.lookAt(0, 0.5, 0);
+
+        const sz = formatSizes[cfgState.format] || formatSizes['7v7'];
+        cfgBall.position.set(
+          Math.sin(cfgT * 1.15) * (sz.w * 0.34),
+          0.35 + Math.abs(Math.sin(cfgT * 2.6)) * 1.1,
+          Math.cos(cfgT * 0.85) * (sz.d * 0.3)
+        );
+        cfgBall.rotation.x += dt * 4.2;
+        cfgBall.rotation.z -= dt * 3.1;
+        cfgMotes.rotation.y = cfgT * 0.035;
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    function syncCfgUI() {
+      document.getElementById('cfg-hud-spec').textContent = `${cfgState.formatLabel.toUpperCase()} · ${cfgState.dims} · ${cfgState.luxTag}`;
+      document.getElementById('stat-format').textContent = cfgState.formatLabel;
+      document.getElementById('stat-turf').textContent = cfgState.turfLabel;
+      document.getElementById('stat-light').textContent = cfgState.lightLabel;
+      document.getElementById('stat-net').textContent = cfgState.netLabel;
+      document.getElementById('cfg-total-price').textContent = cfgState.dims;
+
+      const addonsList = cfgState.addons.size ? ` + ${Array.from(cfgState.addons).join(', ')}` : '';
+      const waText = `Hi Eden Garden Turf, I would like to book ${cfgState.formatLabel} (${cfgState.turfLabel}, ${cfgState.lightLabel}, ${cfgState.netLabel}${addonsList}).`;
+      const waBtn = document.getElementById('cfg-whatsapp-btn');
+      if (waBtn) waBtn.href = `https://wa.me/918889500007?text=${encodeURIComponent(waText)}`;
+
+      rebuildPitchMesh();
+    }
+
+    document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfgState.camPreset = btn.dataset.cam;
+        document.querySelectorAll('.cam-preset-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm'
+            : 'cam-preset-btn px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-label-sm hover:border-primary';
+        });
+      });
+    });
+
+    document.querySelectorAll('.cfg-format-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfgState.format = btn.dataset.format;
+        cfgState.formatLabel = btn.dataset.label;
+        cfgState.dims = btn.dataset.dims || '12,000 SQ FT';
+        document.querySelectorAll('.cfg-format-btn').forEach((b) => {
+          b.classList.toggle('border-primary', b === btn);
+          b.classList.toggle('border-outline-variant', b !== btn);
+        });
+        syncCfgUI();
+      });
+    });
+
+    document.querySelectorAll('.cfg-turf-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfgState.turf = btn.dataset.turf;
+        cfgState.turfLabel = btn.dataset.label;
+        document.querySelectorAll('.cfg-turf-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'cfg-turf-btn px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg text-left'
+            : 'cfg-turf-btn px-3.5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg text-left hover:border-primary';
+        });
+        syncCfgUI();
+      });
+    });
+
+    document.querySelectorAll('.cfg-light-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfgState.light = btn.dataset.light;
+        cfgState.lightLabel = btn.dataset.label;
+        cfgState.luxTag = btn.dataset.lux;
+        document.querySelectorAll('.cfg-light-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'cfg-light-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg'
+            : 'cfg-light-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary';
+        });
+        syncCfgUI();
+      });
+    });
+
+    document.querySelectorAll('.cfg-net-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfgState.net = btn.dataset.net;
+        cfgState.netLabel = btn.dataset.label;
+        document.querySelectorAll('.cfg-net-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'cfg-net-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg'
+            : 'cfg-net-btn px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary';
+        });
+        syncCfgUI();
+      });
+    });
+
+    document.querySelectorAll('.cfg-addon-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.addon;
+        if (cfgState.addons.has(key)) {
+          cfgState.addons.delete(key);
+          btn.classList.remove('border-primary');
+          btn.classList.add('border-outline-variant');
+        } else {
+          cfgState.addons.add(key);
+          btn.classList.remove('border-outline-variant');
+          btn.classList.add('border-primary');
+        }
+        syncCfgUI();
+      });
+    });
+  </script>
+
+
+<script>
+(function reportPitchStudioHeight(){
+ const report=()=>parent.postMessage({type:'eden-3d-pitch-height',height:document.documentElement.scrollHeight},'*');
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(report).observe(document.body);
+ window.addEventListener('load',report);window.addEventListener('resize',report);
+ setTimeout(report,250);setTimeout(report,1000);
+})();
+</script></body></html>
