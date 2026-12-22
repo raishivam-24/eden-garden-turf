@@ -751,3 +751,28 @@ html,body{background:#F8FAF9!important;color:#102018}
     height:680px!important;
   }
 }
+
+
+/* Refined circular social action buttons in the footer */
+.eden-footer-socials{display:flex;align-items:center;gap:12px;margin-top:22px}
+.eden-footer-socials a{
+  position:relative;display:grid;place-items:center;width:46px;height:46px;
+  border:1px solid #D7E5DB;border-radius:14px;
+  background:linear-gradient(145deg,#FFFFFF,#F0F7F2);
+  color:#096B2D;box-shadow:0 5px 14px rgba(9,107,45,.07);
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.eden-footer-socials a:hover{
+  transform:translateY(-4px);border-color:#096B2D;background:#096B2D;color:#fff;
+  box-shadow:0 10px 22px rgba(9,107,45,.2);
+}
+.eden-footer-socials a:focus-visible{outline:3px solid rgba(9,107,45,.25);outline-offset:3px}
+.eden-social-tooltip{
+  position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);
+  padding:5px 8px;border-radius:5px;background:#102018;color:#fff;
+  font-size:9px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;
+}
+.eden-footer-socials a:hover .eden-social-tooltip,
+.eden-footer-socials a:focus-visible .eden-social-tooltip{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.eden-footer-socials{gap:10px;margin-top:17px}.eden-footer-socials a{width:44px;height:44px;border-radius:13px}}
