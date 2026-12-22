@@ -325,3 +325,92 @@ html,body{background:#F8FAF9!important;color:#102018}
   .sports-grid{gap:10px!important;padding-bottom:15px}
   .sports-grid .sport-card{flex:0 0 82%;min-height:210px}
 }
+
+
+/* Premium sports carousel cards — light, energetic and sport-led */
+.sports-section{background:#F8FAF9!important;position:relative;overflow:hidden}
+.sports-section:before{
+ content:"";position:absolute;top:110px;right:-150px;width:430px;height:430px;
+ border:1px solid rgba(9,107,45,.07);border-radius:50%;
+ box-shadow:0 0 0 35px rgba(9,107,45,.025),0 0 0 75px rgba(9,107,45,.018);
+ pointer-events:none
+}
+.sports-section .section-head{position:relative;z-index:1;align-items:end;margin-bottom:42px}
+.sports-section .section-kicker{color:#096B2D}
+.sports-section .section-head h2{letter-spacing:-.045em}
+.sports-section .section-head>p{max-width:360px;line-height:1.9;color:#65766b}
+.sports-grid{
+ position:relative;z-index:1;
+ padding:10px 2px 24px!important;
+ gap:18px!important;
+}
+.sports-grid .sport-card{
+ position:relative;isolation:isolate;
+ min-height:300px!important;
+ flex:0 0 calc((100% - 36px)/3)!important;
+ padding:25px 26px 23px!important;
+ overflow:hidden;
+ border:1px solid #DCE9DF!important;
+ border-radius:5px 28px 5px 5px;
+ background:linear-gradient(145deg,#FFFFFF 0%,#F7FBF8 60%,#EAF5ED 100%)!important;
+ color:#102018!important;
+ box-shadow:0 12px 34px rgba(20,65,35,.055);
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.sports-grid .sport-card:before{
+ content:"";position:absolute;z-index:-1;right:-38px;top:28px;
+ width:190px;height:190px;border-radius:50%;
+ background:radial-gradient(circle,rgba(90,174,111,.17),rgba(90,174,111,.045) 58%,transparent 70%);
+ transition:transform .45s ease;
+}
+.sports-grid .sport-card:after{
+ content:attr(data-number);position:absolute;z-index:-1;right:14px;bottom:-30px;
+ width:auto;height:auto;border:0;border-radius:0;box-shadow:none;
+ color:rgba(9,107,45,.055);font-family:'Barlow Condensed',sans-serif;
+ font-size:180px;font-weight:900;line-height:1;
+}
+.sports-grid .sport-card:hover{
+ transform:translateY(-7px)!important;
+ border-color:#8FBE9B!important;
+ box-shadow:0 22px 46px rgba(20,65,35,.12);
+}
+.sports-grid .sport-card:hover:before{transform:scale(1.2)}
+.sports-grid .sport-num{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:34px;height:25px;padding:0 8px;border-radius:20px;
+ background:#E5F2E8;color:#096B2D;font-size:10px;font-weight:800;letter-spacing:.12em
+}
+.sports-grid .sport-emoji{
+ width:76px;height:76px;margin-top:25px;margin-bottom:18px;
+ display:grid;place-items:center;border-radius:23px 23px 23px 7px;
+ background:linear-gradient(145deg,#EAF6ED,#D8EEDD);
+ border:1px solid rgba(9,107,45,.09);
+ font-size:39px;filter:none;
+ box-shadow:0 9px 22px rgba(9,107,45,.09);
+}
+.sports-grid .sport-card h3{
+ position:relative;margin:0 0 5px;color:#102018;
+ font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em
+}
+.sports-grid .sport-card p{position:relative;margin:0;color:#718076;font-size:12px;line-height:1.6}
+.sports-grid .sport-card a{
+ position:relative;display:inline-flex;align-items:center;gap:9px;
+ margin-top:19px;padding:10px 13px;border-radius:4px;
+ background:#096B2D;color:#fff!important;font-size:10px;font-weight:700;
+ letter-spacing:.035em;transition:background .2s ease,transform .2s ease
+}
+.sports-grid .sport-card a:hover{background:#075524;transform:translateX(3px)}
+@media(min-width:1001px){
+ .sports-grid .sport-card{flex-basis:calc((100% - 36px)/3)!important}
+}
+@media(min-width:641px) and (max-width:1000px){
+ .sports-grid .sport-card{flex-basis:calc((100% - 18px)/2)!important}
+}
+@media(max-width:640px){
+ .sports-section .section-head{margin-bottom:26px}
+ .sports-grid{gap:13px!important}
+ .sports-grid .sport-card{flex:0 0 84%!important;min-height:275px!important;padding:21px!important}
+ .sports-grid .sport-emoji{width:67px;height:67px;margin-top:20px;margin-bottom:15px;font-size:34px}
+ .sports-grid .sport-card h3{font-size:30px}
+ .sports-grid .sport-card:after{font-size:145px;right:10px;bottom:-24px}
+}
