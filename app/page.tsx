@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, MapPin, Phone, Instagram, Zap, ShieldCheck, Trophy, Coffee } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Phone, Instagram, Zap, ShieldCheck, Trophy, Coffee } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { StadiumScene } from '@/components/StadiumScene';
 const sports=[['01','Cricket','🏏','Power every shot.'],['02','Football','⚽','Own every moment.'],['03','Basketball','🏀','Rise above the rim.'],['04','Lawn Tennis','🎾','Find your winning angle.'],['05','Hockey','🏑','Fast feet. Sharp play.'],['06','Volleyball','🏐','Make every point count.'],['07','Archery','🎯','Focus. Aim. Achieve.'],['08','Karate','🥋','Strength with discipline.'],['09','Kabaddi','🤼','Go all in.']];
