@@ -123,7 +123,7 @@ function Scene(){
  });
  return <>
   <PerspectiveCamera ref={camera} makeDefault position={[0,mobile?26:22,mobile?43:34]} fov={mobile?48:46}/>
-  <color attach="background" args={["#071007"]}/><fog attach="fog" args={["#071007",.017]}/>
+  <fog attach="fog" args={["#f7fbf8",.009]}/>
   <ambientLight color="#1f3a24" intensity={1.35}/>
   <directionalLight position={[14,28,12]} color="#22ff66" intensity={2.1}/>
   <directionalLight position={[-16,20,-14]} color="#79dc80" intensity={1.45}/>
