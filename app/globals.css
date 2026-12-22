@@ -706,3 +706,28 @@ html,body{background:#F8FAF9!important;color:#102018}
   .hero{padding-left:15px!important;padding-right:15px!important}
   .hero-actions .button{padding:11px 9px!important;font-size:9px!important}
 }
+
+
+/* Mobile sports cards: show one complete card per viewport, never a cropped preview. */
+@media(max-width:640px){
+  .sports-section{overflow:hidden;padding-left:18px!important;padding-right:18px!important}
+  .sports-grid{
+    width:100%!important;
+    max-width:100%!important;
+    gap:12px!important;
+    padding:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .sports-grid .sport-card{
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    scroll-snap-align:start;
+    min-height:260px!important;
+  }
+}
