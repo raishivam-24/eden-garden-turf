@@ -104,3 +104,14 @@ body{background:#fff;color:#102018}
  .hero-actions{flex-wrap:nowrap}
  .hero-actions .button{flex:1;padding:12px 9px;gap:7px;font-size:10px}
 }
+
+/* The supplied standalone hero is embedded unchanged; keep its own scene, HUD and camera controls intact. */
+.hero-scene{inset:0;display:flex;align-items:center;justify-content:center;opacity:1;pointer-events:none;overflow:hidden}
+.hero-scene .stadium-canvas{position:relative;width:100%;height:620px;min-height:0;pointer-events:auto;flex:none}
+.stadium-hero-frame{display:block;width:100%;height:620px;border:0;background:transparent;pointer-events:auto}
+.hero-shade{background:linear-gradient(90deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.48) 27%,rgba(255,255,255,.04) 62%,transparent 100%);pointer-events:none}
+@media(max-width:640px){
+ .hero-scene{inset:0;align-items:center}
+ .hero-scene .stadium-canvas,.stadium-hero-frame{height:620px;min-height:0}
+ .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.02) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,.6) 75%,rgba(255,255,255,.92) 100%)}
+}
