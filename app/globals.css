@@ -186,3 +186,81 @@ html,body{background:#F8FAF9!important;color:#102018}
  .hero-shade{background:transparent!important}
  .mobile-links{background:#FFFFFF!important;color:#102018;border-color:#E3ECE5}
 }
+
+
+/* Compact horizontally auto-scrolling highlights strip replaces the old intro panel */
+.turf-highlights{
+  position:relative;
+  overflow:hidden;
+  padding:34px 0 38px;
+  background:#E8F4EB;
+  color:#102018;
+  border-top:1px solid #d9eadd;
+  border-bottom:1px solid #d9eadd;
+}
+.turf-highlights-label{
+  padding:0 clamp(22px,5vw,76px);
+  margin-bottom:22px;
+  color:#096B2D;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2em;
+}
+.turf-marquee{width:100%;overflow:hidden}
+.turf-marquee-track{
+  display:flex;
+  width:max-content;
+  animation:turf-marquee-scroll 42s linear infinite;
+  will-change:transform;
+}
+.turf-marquee:hover .turf-marquee-track{animation-play-state:paused}
+.turf-marquee-group{
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:clamp(28px,4vw,64px);
+  padding:0 clamp(24px,3vw,48px);
+}
+.turf-marquee-group span{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  white-space:nowrap;
+  color:#52685a;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.13em;
+}
+.turf-marquee-group strong{
+  color:#096B2D;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(27px,3vw,38px);
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.turf-marquee-group i{
+  display:block;
+  flex:none;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#55A96C;
+  box-shadow:0 0 0 5px rgba(9,107,45,.08);
+}
+@keyframes turf-marquee-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:640px){
+  .turf-highlights{padding:25px 0 28px}
+  .turf-highlights-label{margin-bottom:16px;font-size:9px}
+  .turf-marquee-track{animation-duration:32s}
+  .turf-marquee-group{gap:24px;padding:0 18px}
+  .turf-marquee-group span{gap:7px;font-size:9px;letter-spacing:.09em}
+  .turf-marquee-group strong{font-size:27px}
+  .turf-marquee-group i{width:6px;height:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .turf-marquee-track{animation:none}
+  .turf-marquee{overflow-x:auto}
+}
