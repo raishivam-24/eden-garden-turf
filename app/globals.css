@@ -731,3 +731,23 @@ html,body{background:#F8FAF9!important;color:#102018}
     min-height:260px!important;
   }
 }
+
+
+/* Mobile overhead turf framing: full pitch visible inside the hero viewport. */
+@media(max-width:640px){
+  .hero-scene .stadium-canvas,
+  .stadium-hero-frame{
+    height:430px!important;
+    min-height:430px!important;
+    max-height:430px!important;
+  }
+  #hero-3d-stage{
+    height:430px!important;
+    min-height:430px!important;
+    border-radius:0!important;
+  }
+  .hero{
+    min-height:680px!important;
+    height:680px!important;
+  }
+}
