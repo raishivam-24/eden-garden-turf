@@ -310,23 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Booking CTA -->
-          <div id="quote-summary" class="border-t border-outline-variant/60 pt-5 flex flex-col gap-4">
-            <div class="flex items-baseline justify-between">
-              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Turf Area</span>
-              <span id="cfg-total-price" class="font-display text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">12,000 SQ FT</span>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <a id="cfg-whatsapp-btn" href="https://wa.me/918889500007?text=Hi%20Eden%20Garden%20Turf%2C%20I%20would%20like%20to%20book%20Football%20(Emerald%20Turf%2C%20Stadium%20Bright)." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-95">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span data-design-text-token="label-lg">Book on WhatsApp</span>
-              </a>
-              <a href="tel:+918889500007" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-                <span data-design-text-token="label-lg">Call</span>
-              </a>
-            </div>
-          </div>
+>
         </div>
       </div>
     </div>
@@ -599,8 +583,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const addonsList = cfgState.addons.size ? ` + ${Array.from(cfgState.addons).join(', ')}` : '';
       const waText = `Hi Eden Garden Turf, I would like to book ${cfgState.formatLabel} (${cfgState.turfLabel}, ${cfgState.lightLabel}, ${cfgState.netLabel}${addonsList}).`;
-      const waBtn = document.getElementById('cfg-whatsapp-btn');
-      if (waBtn) waBtn.href = `https://wa.me/918889500007?text=${encodeURIComponent(waText)}`;
 
       rebuildPitchMesh();
     }
