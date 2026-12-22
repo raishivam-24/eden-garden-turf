@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Phone, Instagram, Zap, ShieldCheck, Trophy, Coffee } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { StadiumScene } from '@/components/StadiumScene';
+import { SportsTicker } from '@/components/SportsTicker';
 const sports=[['01','Cricket','🏏','Power every shot.'],['02','Football','⚽','Own every moment.'],['03','Basketball','🏀','Rise above the rim.'],['04','Lawn Tennis','🎾','Find your winning angle.'],['05','Hockey','🏑','Fast feet. Sharp play.'],['06','Volleyball','🏐','Make every point count.'],['07','Archery','🎯','Focus. Aim. Achieve.'],['08','Karate','🥋','Strength with discipline.'],['09','Kabaddi','🤼','Go all in.']];
 const images=['/images/turf-main.jpg','/images/sports-action.jpg','/images/tmc-cafe.jpg'];
 export default function Home(){const root=useRef<HTMLElement>(null);useEffect(()=>{let ctx: { revert: () => void } | undefined;import('gsap').then(({gsap})=>{import('gsap/ScrollTrigger').then(({ScrollTrigger})=>{gsap.registerPlugin(ScrollTrigger);ctx=gsap.context(()=>{gsap.utils.toArray<HTMLElement>('.reveal').forEach(el=>gsap.fromTo(el,{y:42,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}}));},root);});});return()=>ctx?.revert()},[]);return <main ref={root}>
@@ -20,29 +21,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);useEffect(()
     </div>
   </div>
 </section>
-<section className="turf-highlights" aria-label="Eden Garden Turf highlights">
-  <div className="turf-highlights-label">THE EDEN GARDEN EXPERIENCE</div>
-  <div className="turf-marquee" role="region" aria-label="Turf highlights scrolling horizontally">
-    <div className="turf-marquee-track">
-      <div className="turf-marquee-group">
-        <span><strong>12,000</strong> SQ FT OF SPORT</span><i/>
-        <span><strong>09</strong> SPORTS TO PLAY</span><i/>
-        <span><strong>02</strong> INDEPENDENT GROUNDS</span><i/>
-        <span><strong>TMC</strong> CAFE & REFRESHMENTS</span><i/>
-        <span><strong>ONLINE</strong> SLOT BOOKING</span><i/>
-        <span><strong>BILASPUR</strong> CHHATTISGARH</span><i/>
-      </div>
-      <div className="turf-marquee-group" aria-hidden="true">
-        <span><strong>12,000</strong> SQ FT OF SPORT</span><i/>
-        <span><strong>09</strong> SPORTS TO PLAY</span><i/>
-        <span><strong>02</strong> INDEPENDENT GROUNDS</span><i/>
-        <span><strong>TMC</strong> CAFE & REFRESHMENTS</span><i/>
-        <span><strong>ONLINE</strong> SLOT BOOKING</span><i/>
-        <span><strong>BILASPUR</strong> CHHATTISGARH</span><i/>
-      </div>
-    </div>
-  </div>
-</section>
+<SportsTicker/>
 <section id="sports" className="sports-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">FIND YOUR GAME</div><h2>ALL PLAY.<br/><em>NO LIMITS.</em></h2></div><p>Nine ways to move, compete, learn and enjoy. Pick your sport and make the space yours.</p></div><div className="sports-grid">{sports.map(([n,name,emoji,tag])=><motion.article whileHover={{y:-8,scale:1.015}} className="sport-card reveal" key={name}><span className="sport-num">{n}</span><span className="sport-emoji">{emoji}</span><h3>{name}</h3><p>{tag}</p><Link href="/book" aria-label={`Book ${name}`}>Book this sport <ArrowUpRight size={15}/></Link></motion.article>)}</div></section>
 <section id="facilities" className="facilities-section section-pad"><div className="section-kicker reveal">MADE FOR THE MOMENT</div><h2 className="reveal">PLAY HARD.<br/><em>FEEL AT HOME.</em></h2><div className="facility-grid"><article className="facility-card facility-large reveal"><div className="facility-art">12K<span>SQ FT</span></div><div><b>Room to play</b><p>A 12,000 SQ FT multi-sports destination built for movement and memories.</p></div></article><article className="facility-card reveal"><Trophy/><b>Multiple sports</b><p>Your favourite games, together in one destination.</p></article><article className="facility-card reveal"><Coffee/><b>TMC Cafe</b><p>Take a break, recharge and enjoy time off the field.</p></article><article className="facility-card reveal"><ShieldCheck/><b>Built for play</b><p>A dedicated sports environment for friends, teams and families.</p></article><article className="facility-card reveal"><Zap/><b>Easy booking</b><p>Choose your ground, date and available time slot online.</p></article></div></section>
 <section className="gallery-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">INSIDE EDEN GARDEN</div><h2>THE PLACE.<br/><em>THE ENERGY.</em></h2></div><p>Real moments from the club. Add your approved turf and facility photographs to the image slots.</p></div><div className="gallery-grid">{images.map((src,i)=><div className={`gallery-image gallery-${i+1}`} key={src}><div className="image-placeholder"><span>IMAGE SLOT 0{i+1}</span><small>{['Main turf view','Sports in action','TMC Cafe & facilities'][i]}</small></div></div>)}</div></section>
