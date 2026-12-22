@@ -1,6 +1,6 @@
 'use client';
 
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera } from '@react-three/drei';
 import { Suspense, useRef } from 'react';
 import * as THREE from 'three';
@@ -45,33 +45,37 @@ function Pitch() {
 }
 function Scene(){
  const camera=useRef<THREE.PerspectiveCamera>(null);
+ const { size } = useThree();
+ const isMobile = size.width < 700;
  useFrame(({pointer,clock})=>{
   if(!camera.current)return;
   const t=clock.elapsedTime;
-  const targetX=Math.sin(t*.13)*2.8+pointer.x*1.5;
-  const targetY=12+pointer.y*1.1+Math.sin(t*.17)*.5;
-  const targetZ=25+Math.sin(t*.12)*2;
+  const targetX=Math.sin(t*.13)*(isMobile?1.1:2.2)+pointer.x*(isMobile?.35:1.1);
+  const targetY=(isMobile?20:15)+pointer.y*(isMobile?.35:.8)+Math.sin(t*.17)*.35;
+  const targetZ=(isMobile?47:31)+Math.sin(t*.12)*(isMobile?1.2:1.8);
   camera.current.position.x=THREE.MathUtils.lerp(camera.current.position.x,targetX,.025);
   camera.current.position.y=THREE.MathUtils.lerp(camera.current.position.y,targetY,.025);
   camera.current.position.z=THREE.MathUtils.lerp(camera.current.position.z,targetZ,.025);
   camera.current.lookAt(0,0,0);
  });
  return <>
-  <PerspectiveCamera ref={camera} makeDefault position={[0,12,25]} fov={43}/>
+  <PerspectiveCamera ref={camera} makeDefault position={[0,isMobile?20:15,isMobile?47:31]} fov={43}/>
   <ambientLight intensity={1.6}/>
   <directionalLight position={[10,20,8]} intensity={2.8} color="#ffffff"/>
   <pointLight position={[-12,9,-8]} intensity={35} color="#9cffb6"/>
-  <Pitch/>
-  <Player x={-10} z={-5} color="#f5fff7"/>
-  <Player x={-5} z={4} color="#0d542c" phase={1.1}/>
-  <Player x={1} z={-4} color="#f5fff7" phase={2.2}/>
-  <Player x={7} z={4} color="#0d542c" phase={3.1}/>
-  <Player x={11} z={-3} color="#f5fff7" phase={4.2}/>
-  <Player x={3} z={6} color="#0d542c" phase={5.1}/>
-  <Ball/>
-  <fog attach="fog" args={["#f5faf6",.025,65]}/>
+  <group scale={isMobile?[.48,1,.9]:[1,1,1]}>
+    <Pitch/>
+    <Player x={-10} z={-5} color="#f5fff7"/>
+    <Player x={-5} z={4} color="#0d542c" phase={1.1}/>
+    <Player x={1} z={-4} color="#f5fff7" phase={2.2}/>
+    <Player x={7} z={4} color="#0d542c" phase={3.1}/>
+    <Player x={11} z={-3} color="#f5fff7" phase={4.2}/>
+    <Player x={3} z={6} color="#0d542c" phase={5.1}/>
+    <Ball/>
+  </group>
+  <fog attach="fog" args={["#f5faf6",.025,85]}/>
  </>
 }
 export function StadiumScene(){
- return <div className="stadium-canvas" aria-hidden="true"><Canvas dpr={[1,1.6]} gl={{antialias:true,alpha:true}}><Suspense fallback={null}><Scene/></Suspense></Canvas></div>;
+ return <div className="stadium-canvas" aria-hidden="true"><Canvas dpr={[1,1.5]} gl={{antialias:true,alpha:true}} camera={{position:[0,15,31],fov:43}}><Suspense fallback={null}><Scene/></Suspense></Canvas></div>;
 }
