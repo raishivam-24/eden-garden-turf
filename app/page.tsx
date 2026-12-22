@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Phone, Instagram, Zap, ShieldCheck, Trophy, Coffee } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Phone, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { StadiumScene } from '@/components/StadiumScene';
 import { Turf3DView } from '@/components/Turf3DView';
