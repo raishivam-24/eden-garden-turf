@@ -1,0 +1,12 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import { cookies } from 'next/headers';
+import { Pool } from 'pg';
+
+let pool: Pool | undefined;
+export function adminDb(){if(!process.env.DATABASE_URL)throw new Error('DATABASE_URL is not configured.');if(!pool)pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes('localhost')?undefined:{rejectUnauthorized:false},max:5});return pool;}
+const secret=()=>process.env.ADMIN_SESSION_SECRET||'';
+export function validAdminCredentials(username:string,password:string){return !!process.env.ADMIN_USERNAME&&!!process.env.ADMIN_PASSWORD&&username===process.env.ADMIN_USERNAME&&password===process.env.ADMIN_PASSWORD;}
+export function createAdminToken(){const s=secret();if(s.length<32)throw new Error('Set ADMIN_SESSION_SECRET to a random value of at least 32 characters.');const payload=Buffer.from(JSON.stringify({u:process.env.ADMIN_USERNAME,exp:Date.now()+8*60*60*1000})).toString('base64url');const sig=createHmac('sha256',s).update(payload).digest('base64url');return payload+'.'+sig;}
+export function verifyAdminToken(token:string){try{const [payload,sig]=token.split('.');if(!payload||!sig||!secret())return false;const expected=createHmac('sha256',secret()).update(payload).digest();const actual=Buffer.from(sig,'base64url');if(actual.length!==expected.length||!timingSafeEqual(actual,expected))return false;const data=JSON.parse(Buffer.from(payload,'base64url').toString());return data.u===process.env.ADMIN_USERNAME&&data.exp>Date.now();}catch{return false;}}
+export async function isAdmin(){const jar=await cookies();return verifyAdminToken(jar.get('eden_admin')?.value||'');}
+export async function ensureAdminTables(){const db=adminDb();await db.query(`CREATE TABLE IF NOT EXISTS turf_settings (key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);await db.query(`CREATE TABLE IF NOT EXISTS turf_gallery_images (id UUID PRIMARY KEY, title TEXT NOT NULL, image_url TEXT NOT NULL, category TEXT NOT NULL DEFAULT 'Facilities', sort_order INTEGER NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);const defaults={ 'Ground 1':1200,'Ground 2':1000,'Extra Ground':800 };for(const [key,value] of Object.entries(defaults))await db.query('INSERT INTO turf_settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO NOTHING',[key,JSON.stringify(value)]);}
