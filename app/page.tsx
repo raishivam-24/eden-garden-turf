@@ -20,7 +20,29 @@ export default function Home(){const root=useRef<HTMLElement>(null);useEffect(()
     </div>
   </div>
 </section>
-<section className="intro section-pad reveal"><div className="section-kicker">WELCOME TO EDEN GARDEN</div><div className="intro-grid"><h2>MAKE ROOM<br/>FOR <em>MORE.</em></h2><div><p className="lead">More games. More friends. More unforgettable moments.</p><p>Eden Garden Turf — The Multi Sports Club is your destination for sport and recreation in Bilaspur, Chhattisgarh. Step onto 12,000 square feet of energy and explore the game you love.</p><div className="stats"><div><b>12,000</b><span>SQ FT OF SPORT</span></div><div><b>09</b><span>SPORTS TO PLAY</span></div><div><b>02</b><span>SEPARATE GROUNDS</span></div></div></div></div></section>
+<section className="turf-highlights" aria-label="Eden Garden Turf highlights">
+  <div className="turf-highlights-label">THE EDEN GARDEN EXPERIENCE</div>
+  <div className="turf-marquee" role="region" aria-label="Turf highlights scrolling horizontally">
+    <div className="turf-marquee-track">
+      <div className="turf-marquee-group">
+        <span><strong>12,000</strong> SQ FT OF SPORT</span><i/>
+        <span><strong>09</strong> SPORTS TO PLAY</span><i/>
+        <span><strong>02</strong> INDEPENDENT GROUNDS</span><i/>
+        <span><strong>TMC</strong> CAFE & REFRESHMENTS</span><i/>
+        <span><strong>ONLINE</strong> SLOT BOOKING</span><i/>
+        <span><strong>BILASPUR</strong> CHHATTISGARH</span><i/>
+      </div>
+      <div className="turf-marquee-group" aria-hidden="true">
+        <span><strong>12,000</strong> SQ FT OF SPORT</span><i/>
+        <span><strong>09</strong> SPORTS TO PLAY</span><i/>
+        <span><strong>02</strong> INDEPENDENT GROUNDS</span><i/>
+        <span><strong>TMC</strong> CAFE & REFRESHMENTS</span><i/>
+        <span><strong>ONLINE</strong> SLOT BOOKING</span><i/>
+        <span><strong>BILASPUR</strong> CHHATTISGARH</span><i/>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="sports" className="sports-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">FIND YOUR GAME</div><h2>ALL PLAY.<br/><em>NO LIMITS.</em></h2></div><p>Nine ways to move, compete, learn and enjoy. Pick your sport and make the space yours.</p></div><div className="sports-grid">{sports.map(([n,name,emoji,tag])=><motion.article whileHover={{y:-8,scale:1.015}} className="sport-card reveal" key={name}><span className="sport-num">{n}</span><span className="sport-emoji">{emoji}</span><h3>{name}</h3><p>{tag}</p><Link href="/book" aria-label={`Book ${name}`}>Book this sport <ArrowUpRight size={15}/></Link></motion.article>)}</div></section>
 <section id="facilities" className="facilities-section section-pad"><div className="section-kicker reveal">MADE FOR THE MOMENT</div><h2 className="reveal">PLAY HARD.<br/><em>FEEL AT HOME.</em></h2><div className="facility-grid"><article className="facility-card facility-large reveal"><div className="facility-art">12K<span>SQ FT</span></div><div><b>Room to play</b><p>A 12,000 SQ FT multi-sports destination built for movement and memories.</p></div></article><article className="facility-card reveal"><Trophy/><b>Multiple sports</b><p>Your favourite games, together in one destination.</p></article><article className="facility-card reveal"><Coffee/><b>TMC Cafe</b><p>Take a break, recharge and enjoy time off the field.</p></article><article className="facility-card reveal"><ShieldCheck/><b>Built for play</b><p>A dedicated sports environment for friends, teams and families.</p></article><article className="facility-card reveal"><Zap/><b>Easy booking</b><p>Choose your ground, date and available time slot online.</p></article></div></section>
 <section className="gallery-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">INSIDE EDEN GARDEN</div><h2>THE PLACE.<br/><em>THE ENERGY.</em></h2></div><p>Real moments from the club. Add your approved turf and facility photographs to the image slots.</p></div><div className="gallery-grid">{images.map((src,i)=><div className={`gallery-image gallery-${i+1}`} key={src}><div className="image-placeholder"><span>IMAGE SLOT 0{i+1}</span><small>{['Main turf view','Sports in action','TMC Cafe & facilities'][i]}</small></div></div>)}</div></section>
