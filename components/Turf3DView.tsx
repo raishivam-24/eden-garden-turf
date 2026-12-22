@@ -7,7 +7,7 @@ export function Turf3DView(){
   const receive=(event:MessageEvent)=>{
    if(event.source!==frame.current?.contentWindow||event.data?.type!=='eden-3d-pitch-height')return;
    const value=Number(event.data.height);
-   if(Number.isFinite(value))setHeight(Math.max(760,Math.min(value,2400)));
+   if(Number.isFinite(value)){const mobile=window.matchMedia('(max-width: 640px)').matches;setHeight(Math.max(mobile?420:760,Math.min(value,2400)));}
   };
   window.addEventListener('message',receive);
   return()=>window.removeEventListener('message',receive);
