@@ -437,15 +437,11 @@ html,body{background:#F8FAF9!important;color:#102018}
 }
 .turf-3d-heading h2 em{color:#096B2D;font-style:normal}
 .turf-3d-heading p{margin:0 0 4px;color:#617268;font-size:14px;line-height:1.8;max-width:420px}
-.turf-3d-frame{
-  display:block;width:100%;max-width:100%;border:0;background:#F8FAF9;
-  overflow:hidden;transition:height .15s ease;
-}
+.turf-3d-frame{display:block;width:100%;max-width:100%;border:0;background:#F8FAF9;overflow:hidden;transition:height .15s ease}
 @media(max-width:700px){
  .turf-3d-heading{grid-template-columns:1fr;row-gap:14px;padding-bottom:16px!important}
  .turf-3d-heading h2{font-size:48px}
  .turf-3d-heading p{font-size:13px}
- .turf-3d-frame{min-height:1800px}
 }
 
 
@@ -548,4 +544,15 @@ html,body{background:#F8FAF9!important;color:#102018}
  .booking-slot{padding:12px 5px;font-size:10px}
  .booking-detail-grid{grid-template-columns:1fr}
  .booking-ticket{grid-template-columns:1fr}
+}
+
+
+/* Tighten the transition from the 3D studio into the booking form */
+.turf-3d-section{margin-bottom:0!important;padding-bottom:0!important}
+.inline-booking-section{padding-top:28px!important}
+.inline-booking-heading{margin-bottom:22px!important}
+.booking-card{gap:23px!important}
+@media(max-width:760px){
+ .inline-booking-section{padding-top:22px!important}
+ .inline-booking-heading{margin-bottom:17px!important}
 }
