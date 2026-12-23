@@ -586,12 +586,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
 
     function syncCfgUI() {
-      document.getElementById('cfg-hud-spec').textContent = `${cfgState.formatLabel.toUpperCase()} · ${cfgState.dims} · ${cfgState.luxTag}`;
-      document.getElementById('stat-format').textContent = cfgState.formatLabel;
-      document.getElementById('stat-turf').textContent = cfgState.turfLabel;
-      document.getElementById('stat-light').textContent = cfgState.lightLabel;
-      document.getElementById('stat-net').textContent = cfgState.netLabel;
-      document.getElementById('cfg-total-price').textContent = cfgState.dims;
+      const setText=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value;};
+      setText('cfg-hud-spec',`${cfgState.formatLabel.toUpperCase()} · ${cfgState.dims} · ${cfgState.luxTag}`);
+      setText('stat-format',cfgState.formatLabel);
+      setText('stat-turf',cfgState.turfLabel);
+      setText('stat-light',cfgState.lightLabel);
+      setText('stat-net',cfgState.netLabel);
+      const totalPrice=document.getElementById('cfg-total-price'); if(totalPrice) totalPrice.textContent = cfgState.dims;
 
       const addonsList = cfgState.addons.size ? ` + ${Array.from(cfgState.addons).join(', ')}` : '';
       const waText = `Hi Eden Garden Turf, I would like to book ${cfgState.formatLabel} (${cfgState.turfLabel}, ${cfgState.lightLabel}, ${cfgState.netLabel}${addonsList}).`;
