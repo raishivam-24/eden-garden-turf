@@ -995,3 +995,26 @@ html,body{background:#F8FAF9!important;color:#102018}
   .admin-brand{font-size:9px}
   .admin-nav button{font-size:8px}
 }
+
+
+/* Early-page continuous gallery ribbon */
+.arena-gallery-section{padding:42px 0 54px;background:#092015;color:#f4f6ef;overflow:hidden}
+.arena-gallery-wrap{max-width:none;width:100%}
+.arena-gallery-head{display:flex;align-items:end;justify-content:space-between;gap:28px;padding:0 clamp(22px,5vw,76px);margin:0 0 25px}
+.arena-gallery-head h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5vw,64px);line-height:.95;letter-spacing:-.02em;margin:12px 0 0;color:#f4f6ef}
+.arena-gallery-head h2 em{font-style:normal;color:#c6f36b}
+.arena-gallery-head p{max-width:350px;color:#b2c2b5;font-size:13px;line-height:1.7;margin:0}
+.arena-gallery-marquee{overflow:hidden;width:100%;padding:4px 0 12px}
+.arena-gallery-marquee-track{display:flex;align-items:stretch;gap:14px;width:max-content;animation:eden-gallery-scroll 62s linear infinite}
+.arena-gallery-marquee.paused .arena-gallery-marquee-track{animation-play-state:paused}
+.arena-gallery-card{flex:0 0 clamp(230px,25vw,340px);width:clamp(230px,25vw,340px);padding:0;text-align:left;background:#103323;border:1px solid rgba(220,245,222,.14);border-radius:13px;overflow:hidden;color:#f4f6ef;cursor:pointer}
+.arena-gallery-photo{height:clamp(150px,16vw,210px);position:relative;overflow:hidden}
+.arena-gallery-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.arena-gallery-card:hover .arena-gallery-photo img{transform:scale(1.05)}
+.arena-gallery-caption{display:flex;align-items:center;justify-content:space-between;padding:13px 15px}
+.arena-gallery-caption small{display:block;color:#c6f36b;font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+.arena-gallery-caption strong{font-size:12px}
+.arena-gallery-caption>svg{color:#c6f36b;flex:none}
+@keyframes eden-gallery-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.arena-gallery-marquee-track{animation:none}}
+@media(max-width:700px){.arena-gallery-section{padding:34px 0 42px}.arena-gallery-head{display:block;padding:0 18px;margin-bottom:18px}.arena-gallery-head p{margin-top:12px}.arena-gallery-marquee-track{gap:10px;animation-duration:48s}.arena-gallery-card{flex-basis:76vw;width:76vw}.arena-gallery-photo{height:165px}}
