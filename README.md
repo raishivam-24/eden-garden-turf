@@ -8,7 +8,7 @@ A responsive two-page website for Eden Garden Turf, Bilaspur, Chhattisgarh.
 - Dedicated booking page with independently bookable Ground 1 and Ground 2.
 - Server-side PostgreSQL booking persistence and concurrency-safe slot conflict checking.
 - Booked slots appear unavailable for the same ground/date.
-- WhatsApp booking details link for the customer/manager; optional WhatsApp Cloud API template notification.
+- Direct WhatsApp booking message link (opens WhatsApp with a prefilled message; customer sends it manually).
 
 ## Local development
 1. Install Node.js 20.9+.
@@ -21,7 +21,7 @@ The API creates its booking table automatically. Without `DATABASE_URL`, booking
 ## Production configuration
 - Confirm operating hours and slot duration before accepting real bookings. Defaults in `.env.example` are provisional.
 - Configure a production PostgreSQL database for shared availability across visitors and devices.
-- Configure WhatsApp Cloud API credentials and an approved template for automatic notifications. Without these credentials, the app provides a prefilled WhatsApp message link.
+- WhatsApp uses a direct `wa.me` link only. No WhatsApp Cloud API credentials, templates, or automatic sending are used.
 - No prices, payment collection, opening hours, or actual availability have been invented.
 
 ## Deployment
