@@ -1018,3 +1018,69 @@ html,body{background:#F8FAF9!important;color:#102018}
 @keyframes eden-gallery-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.arena-gallery-marquee-track{animation:none}}
 @media(max-width:700px){.arena-gallery-section{padding:34px 0 42px}.arena-gallery-head{display:block;padding:0 18px;margin-bottom:18px}.arena-gallery-head p{margin-top:12px}.arena-gallery-marquee-track{gap:10px;animation-duration:48s}.arena-gallery-card{flex-basis:76vw;width:76vw}.arena-gallery-photo{height:165px}}
+
+
+/* Unified Eden Garden dark forest theme across the entire public site and admin */
+:root{
+  --bg:#06130C;--panel:#0B2115;--panel2:#102B1C;
+  --lime:#C6F36B;--mint:#8BD89B;--white:#F4F7F0;
+  --muted:#A5B5A8;--line:rgba(220,242,222,.14);
+  color-scheme:dark;
+}
+body{background:#06130C!important;color:#F4F7F0!important}
+main{background:#06130C;color:#F4F7F0}
+.intro,.sports-section,.facilities-section,.location-section,.location-contact-section,
+.inline-booking-section,.arena-gallery-section,.eden-events-section,
+.eden-site-footer,.final-cta,.booking-page,.booking-section{
+  background:#071A10!important;color:#F4F7F0!important;
+}
+section:not(.hero){color:#F4F7F0}
+.section-head>p,.intro-grid p,.location-copy p,.eden-events-copy>p,
+.eden-footer-brand>p,.eden-footer-column p{color:#A8B8AA!important}
+.sport-card,.facility-card,.admin-panel-card,.eden-events-contact,
+.arena-gallery-card{background:#102B1C!important;color:#F4F7F0!important;border-color:rgba(220,242,222,.14)!important}
+.sport-card h3,.facility-card h3,.eden-events-copy h2,.eden-events-number,
+.eden-footer-column h3,.eden-footer-column a,.eden-footer-brand p{color:#F4F7F0}
+.eden-events-copy .section-kicker,.eden-events-copy h2 em{color:#C6F36B!important}
+.eden-events-contact>p,.eden-events-eyebrow{color:#A8B8AA!important}
+.eden-event-types span{background:#173A27!important;color:#DCEBDD!important;border-color:#31553D!important}
+.eden-event-whatsapp{background:#173A27!important;color:#C6F36B!important;border-color:#31553D!important}
+.eden-footer-socials a{background:#123321!important;color:#C6F36B!important;border-color:#31553D!important;box-shadow:none!important}
+.eden-footer-socials a:hover{background:#C6F36B!important;color:#071A10!important}
+.eden-footer-bottom{border-color:rgba(220,242,222,.14)!important;color:#A8B8AA!important}
+.eden-feature-strip{background:#123D27!important}
+.inline-booking-section,.booking-form,.booking-card,.success-card{background:#0B2115!important;color:#F4F7F0!important}
+.inline-booking-heading p,.booking-intro p,.booking-form p{color:#A8B8AA!important}
+input,select,textarea{color:#F4F7F0}
+.inline-booking-section input,.inline-booking-section select,.inline-booking-section textarea,
+.booking-form input,.booking-form select,.booking-form textarea{
+  background:#102B1C!important;color:#F4F7F0!important;border-color:#31553D!important;
+}
+input::placeholder,textarea::placeholder{color:#91A596!important}
+.admin-shell,.admin-login-page{background:#06130C!important;color:#F4F7F0!important}
+.admin-sidebar,.admin-login-card,.admin-panel-card,.admin-stats article{background:#0B2115!important;color:#F4F7F0!important;border-color:#244632!important}
+.admin-brand,.admin-login-brand,.admin-login-intro h1,.admin-login-card h2,
+.admin-stats article b,.admin-panel-card h2{color:#F4F7F0!important}
+.admin-nav button{color:#B6C6B8!important}
+.admin-nav button.active,.admin-nav button:hover{background:#173A27!important;color:#C6F36B!important}
+.admin-login-intro>p,.admin-login-card>p,.admin-panel-card>p,
+.admin-stats article span,.admin-table td,.admin-toolbar>span{color:#A8B8AA!important}
+.admin-login-card input,.admin-search,.admin-toolbar select,.admin-table select,
+.admin-pricing label,.admin-pricing input,.admin-image-form input,.admin-image-form select{
+  background:#102B1C!important;color:#F4F7F0!important;border-color:#31553D!important;
+}
+.admin-table th{background:#123321!important;color:#B6C6B8!important}
+.admin-table td{border-color:#244632!important}
+.admin-table tr{background:#0B2115!important}
+.admin-quick button{background:#173A27!important;color:#C6F36B!important;border-color:#31553D!important}
+.admin-image-grid article{background:#102B1C!important;border-color:#31553D!important}
+.admin-image-grid b{color:#F4F7F0!important}
+.admin-login-points span{background:#102B1C!important;color:#DCEBDD!important;border-color:#31553D!important}
+.admin-login-mark{background:#173A27!important;color:#C6F36B!important}
+.admin-refresh{background:#102B1C!important;color:#DCEBDD!important;border-color:#31553D!important}
+.admin-status.confirmed,.admin-notice{background:#173A27!important;color:#A8E6B6!important}
+.admin-status.cancelled,.admin-error{background:#3A211D!important;color:#FFB5A8!important}
+@media(max-width:700px){
+  .admin-nav{background:rgba(8,27,16,.97)!important;border-color:#244632!important}
+  .admin-nav button.active{background:#173A27!important}
+}
