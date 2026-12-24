@@ -21,11 +21,14 @@ export async function ensureArenaTables(){
     razorpay_payment_id TEXT, event_type TEXT, guest_count INTEGER, notes TEXT,
     payment_expires_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_order_id TEXT');
+  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_payment_id TEXT');
+  await db.query("ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS payment_status TEXT NOT NULL DEFAULT 'unpaid'");
   await db.query('CREATE INDEX IF NOT EXISTS arena_bookings_availability_idx ON arena_bookings(booking_date,resource_unit,start_time,end_time)');
   await db.query(`CREATE TABLE IF NOT EXISTS arena_event_enquiries(
     id UUID PRIMARY KEY, customer_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT,
     event_type TEXT NOT NULL, event_date DATE, guest_count INTEGER, message TEXT,
-    quote_amount INTEGER, advance_amount INTEGER, quote_status TEXT NOT NULL DEFAULT 'requested',
+    quote_amount INTEGER, advance_amount INTEGER, quote_status TEXT NOT NULL DEFAULT 'requested', razorpay_order_id TEXT, razorpay_payment_id TEXT, payment_status TEXT NOT NULL DEFAULT 'unpaid',
     booking_id UUID, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
   await db.query(`CREATE TABLE IF NOT EXISTS arena_settings(key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
 }
