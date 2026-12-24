@@ -62,6 +62,6 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
       <a className="eden-footer-map-link" href="https://www.google.com/maps/search/?api=1&query=Beside+Hotel+Red+Diamond+Deorikurd+Torwa+Bilaspur+Chhattisgarh+495001" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS <ArrowUpRight size={14}/></a>
     </div>
   </div>
-  <div className="eden-footer-bottom"><span>© {new Date().getFullYear()} EDEN GARDEN TURF · BILASPUR</span><span>THE MULTI SPORTS CLUB</span></div>
+  <div className="eden-footer-bottom"><span>© {new Date().getFullYear()} THE EDEN GARDENS · BILASPUR</span><span>THE MULTI SPORTS CLUB</span></div>
 </footer>
 </main>}
