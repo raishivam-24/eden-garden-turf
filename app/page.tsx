@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { StadiumScene } from '@/components/StadiumScene';
 import { Turf3DView } from '@/components/Turf3DView';
 import { ArenaBookingSection } from '@/components/ArenaBookingSection';
+import { ArenaPackagesSection } from '@/components/ArenaPackagesSection';
 import { GallerySection } from '@/components/GallerySection';
 import { LocationContactSection } from '@/components/LocationContactSection';
 import { EventsBookingSection } from '@/components/EventsBookingSection';
@@ -31,6 +32,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
 <section id="sports" className="sports-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">FIND YOUR GAME</div><h2>ALL PLAY.<br/><em>NO LIMITS.</em></h2></div><p>Explore our sports facilities, choose a time and book online.</p></div><div className="sports-grid" ref={sportsTrack}>{sports.map(([n,name,emoji,tag])=><motion.article whileHover={{y:-8,scale:1.015}} className="sport-card reveal" data-number={n} key={name}><span className="sport-num">{n}</span><span className="sport-emoji">{emoji}</span><h3>{name}</h3><p>{tag}</p><Link href="/book" aria-label={`Book ${name}`}>Book this sport <ArrowUpRight size={15}/></Link></motion.article>)}</div></section>
 <Turf3DView/>
 <section id="booking" className="inline-booking-section"><div className="inline-booking-heading"><div className="section-kicker">SPORTS FACILITIES · OPEN 24 HOURS</div><h2>BOOK YOUR <em>FACILITY.</em></h2><p>Choose your facility, date and time. Pay securely online with Razorpay.</p><div className="inline-booking-meta"><span>OPEN 24 HOURS · 7 DAYS</span><a href="tel:+918889500007">Shubham · 8889500007</a></div></div><ArenaBookingSection/></section>
+<ArenaPackagesSection/>
 <LocationContactSection/>
 <EventsBookingSection/>
 <footer className="eden-site-footer">
