@@ -41,7 +41,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
       <Link href="/" className="brand-lockup"><span className="brand-mark">EG</span><span><b>THE EDEN GARDENS</b><small>THE MULTI SPORTS CLUB</small></span></Link>
       <p>Sports, recreation, weddings and events — all in one destination.</p>
       <div className="eden-footer-socials">
-        <a href="https://www.instagram.com/eden_garden_turf/" target="_blank" rel="noopener noreferrer" aria-label="Follow Eden Garden Turf on Instagram"><Instagram size={19}/><span className="eden-social-tooltip">Instagram</span></a>
+        <span aria-label="Official social accounts pending">Official social links pending</span>
         <a href="https://wa.me/918889500007" target="_blank" rel="noopener noreferrer" aria-label="Chat with Eden Garden Turf on WhatsApp"><MessageCircle size={19}/><span className="eden-social-tooltip">WhatsApp</span></a>
         <a href="https://www.google.com/maps/search/?api=1&query=The+Eden+Gardens+Near+Deorikurd+Mod+Main+Road+Torwa+Bilaspur+Chhattisgarh" target="_blank" rel="noopener noreferrer" aria-label="Find Eden Garden Turf on Google Maps"><MapPin size={19}/><span className="eden-social-tooltip">Location</span></a>
       </div>
@@ -59,7 +59,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
     <div className="eden-footer-column eden-footer-location">
       <h3>LOCATION</h3>
       <p>The Eden Gardens, Near Deorikurd Mod, Main Road Torwa, Bilaspur, Chhattisgarh.</p>
-      <a className="eden-footer-map-link" href="https://www.google.com/maps/search/?api=1&query=Beside+Hotel+Red+Diamond+Deorikurd+Torwa+Bilaspur+Chhattisgarh+495001" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS <ArrowUpRight size={14}/></a>
+      <a className="eden-footer-map-link" href="https://www.google.com/maps/search/?api=1&query=The+Eden+Gardens+Near+Deorikurd+Mod+Main+Road+Torwa+Bilaspur+Chhattisgarh" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS <ArrowUpRight size={14}/></a>
     </div>
   </div>
   <div className="eden-footer-bottom"><span>© {new Date().getFullYear()} THE EDEN GARDENS · BILASPUR</span><span>THE MULTI SPORTS CLUB</span></div>
