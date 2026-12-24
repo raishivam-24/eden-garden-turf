@@ -30,6 +30,7 @@ export async function ensureArenaTables(){
     event_type TEXT NOT NULL, event_date DATE, guest_count INTEGER, message TEXT,
     quote_amount INTEGER, advance_amount INTEGER, quote_status TEXT NOT NULL DEFAULT 'requested', razorpay_order_id TEXT, razorpay_payment_id TEXT, payment_status TEXT NOT NULL DEFAULT 'unpaid',
     booking_id UUID, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await db.query(`CREATE TABLE IF NOT EXISTS arena_package_purchases(id UUID PRIMARY KEY,package_id TEXT NOT NULL,customer_name TEXT NOT NULL,phone TEXT NOT NULL,email TEXT,amount INTEGER NOT NULL,payment_status TEXT NOT NULL DEFAULT 'created',razorpay_order_id TEXT UNIQUE,razorpay_payment_id TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
   await db.query(`CREATE TABLE IF NOT EXISTS arena_settings(key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
 }
 export const ARENA_FACILITIES=[
