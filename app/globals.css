@@ -1112,3 +1112,875 @@ main{background:#F8FAF9;color:#0F1A14}
 .arena-package-checkout input{padding:13px;border:1px solid #d7e2da;border-radius:8px;background:white;color:#17251b}
 .arena-package-checkout .booking-submit{margin:0;white-space:nowrap}
 @media(max-width:760px){.arena-package-grid{grid-template-columns:1fr}.arena-package-checkout{grid-template-columns:1fr}.arena-package-checkout .booking-submit{white-space:normal}}
+/* Fix Eden Gardens logo sizing */
+.site-nav .brand-logo {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  display: block;
+  object-fit: contain;
+}
+
+.eden-footer-brand .brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Fix Weddings & Events page layout */
+.events-page {
+  min-height: 100vh;
+  padding-top: 78px;
+  background: #F8FAF9;
+}
+
+.events-page-brand {
+  max-width: 1440px;
+  min-height: 110px;
+  margin: 0 auto;
+  padding: 12px clamp(20px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.events-page-brand img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex: 0 0 88px;
+}
+
+.events-page-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #096B2D;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .site-nav .brand-logo {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .events-page-brand {
+    min-height: 82px;
+    padding: 10px 18px;
+  }
+
+  .events-page-brand img {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+}
+
+/* =========================================
+   EDEN GARDENS - PREMIUM CONTACT SECTION
+========================================= */
+
+.eden-contact-section {
+  background: #f4f8f5;
+  color: #14251a;
+}
+
+.eden-contact-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.eden-contact-heading {
+  max-width: 690px;
+  margin-bottom: 38px;
+}
+
+.eden-contact-heading .section-kicker {
+  color: #096b2d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.eden-contact-heading h2 {
+  margin: 15px 0;
+  color: #14251a;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(54px, 7vw, 82px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+.eden-contact-heading h2 em {
+  color: #096b2d;
+  font-style: normal;
+}
+
+.eden-contact-heading > p {
+  max-width: 520px;
+  color: #68796d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.eden-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 24px;
+}
+
+.eden-contact-card,
+.eden-map-card {
+  overflow: hidden;
+  border: 1px solid #dce7df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(20, 57, 33, .055);
+}
+
+.eden-contact-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.eden-contact-card-heading {
+  padding-bottom: 23px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.eden-contact-card-heading > span,
+.eden-contact-label {
+  color: #168044;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+
+.eden-contact-card-heading h3,
+.eden-map-top h3 {
+  margin: 8px 0;
+  color: #14251a;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.eden-contact-card-heading p {
+  margin: 0;
+  color: #758278;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.eden-contact-groups {
+  display: grid;
+  gap: 22px;
+  padding: 25px 0;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.eden-contact-group-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: #096b2d;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+
+.eden-contact-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #168044;
+  box-shadow: 0 0 0 4px #eaf4ed;
+}
+
+.eden-contact-people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.eden-contact-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5ede7;
+  border-radius: 10px;
+  background: #f9fbf9;
+  transition: .2s ease;
+}
+
+.eden-contact-person:hover {
+  border-color: #96c4a3;
+  background: #f0f7f1;
+  transform: translateY(-2px);
+}
+
+.eden-contact-person-info {
+  min-width: 0;
+}
+
+.eden-contact-person-info strong,
+.eden-contact-person-info small {
+  display: block;
+}
+
+.eden-contact-person-info strong {
+  overflow: hidden;
+  color: #203a29;
+  font-size: 11px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eden-contact-person-info small {
+  margin-top: 5px;
+  color: #64766a;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.eden-contact-person-icon,
+.eden-contact-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: #eaf4ed;
+  color: #096b2d;
+}
+
+.eden-contact-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 23px 0;
+}
+
+.eden-contact-address p {
+  margin: 7px 0;
+  color: #45584a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.eden-contact-address a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #096b2d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.eden-contact-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.eden-contact-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.eden-contact-actions a:hover {
+  transform: translateY(-2px);
+}
+
+.eden-contact-whatsapp {
+  background: #096b2d;
+  color: #fff;
+}
+
+.eden-contact-whatsapp:hover {
+  background: #075524;
+}
+
+.eden-contact-call {
+  border: 1px solid #cbdccf;
+  background: #f5f9f6;
+  color: #096b2d;
+}
+
+.eden-map-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 590px;
+}
+
+.eden-map-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23px 25px;
+}
+
+.eden-map-top > div > span {
+  color: #168044;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+
+.eden-map-top h3 {
+  margin-bottom: 0;
+}
+
+.eden-map-top > svg {
+  color: #096b2d;
+}
+
+.eden-map-card iframe {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 390px;
+  border: 0;
+}
+
+.eden-map-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 17px 22px;
+  border-top: 1px solid #e5ede7;
+}
+
+.eden-map-caption > span {
+  color: #64766a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.eden-map-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #096b2d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .eden-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eden-map-card {
+    min-height: 460px;
+  }
+
+  .eden-map-card iframe {
+    min-height: 340px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .eden-contact-section {
+    padding: 58px 16px;
+  }
+
+  .eden-contact-heading {
+    margin-bottom: 25px;
+  }
+
+  .eden-contact-heading h2 {
+    font-size: 54px;
+  }
+
+  .eden-contact-heading > p {
+    font-size: 12px;
+  }
+
+  .eden-contact-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .eden-contact-people {
+    grid-template-columns: 1fr;
+  }
+
+  .eden-contact-person {
+    padding: 12px;
+  }
+
+  .eden-contact-actions a {
+    min-height: 45px;
+    font-size: 10px;
+  }
+
+  .eden-map-card {
+    min-height: 410px;
+    border-radius: 14px;
+  }
+
+  .eden-map-top {
+    padding: 19px;
+  }
+
+  .eden-map-card iframe {
+    min-height: 290px;
+  }
+
+  .eden-map-caption {
+    padding: 14px;
+  }
+}
+
+/* Weddings & Events CTA - premium section */
+
+.eden-events-cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 75px 24px;
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(9,107,45,.10), transparent 38%),
+    linear-gradient(135deg, #edf5ef, #f8faf8);
+  border-top: 1px solid #e1ebe3;
+  border-bottom: 1px solid #e1ebe3;
+  text-align: center;
+}
+
+.eden-events-cta > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.eden-events-cta .section-kicker {
+  justify-content: center;
+  color: #096b2d;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .18em;
+}
+
+.eden-events-cta h2 {
+  margin: 19px 0 14px;
+  color: #14251a;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+.eden-events-cta h2 em {
+  color: #096b2d;
+  font-style: normal;
+}
+
+.eden-events-cta p {
+  max-width: 520px;
+  margin: 0 auto 25px;
+  color: #65766a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.eden-events-cta .button-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 0 23px;
+  border-radius: 7px;
+  background: #096b2d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.eden-events-cta .button-lime:hover {
+  background: #075524;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .eden-events-cta {
+    min-height: 300px;
+    padding: 60px 20px;
+  }
+
+  .eden-events-cta h2 {
+    font-size: 49px;
+  }
+
+  .eden-events-cta p {
+    font-size: 12px;
+  }
+}
+
+/* Weddings & Events dedicated page */
+.events-page {
+  min-height: 100vh;
+  padding-top: 78px;
+  background: #F8FAF9;
+  color: #14251A;
+}
+
+.events-page-brand {
+  min-height: 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px clamp(20px, 5vw, 76px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.events-page-brand img {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.events-page-brand > a:first-child,
+.events-page-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #096B2D;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.events-page-book-link {
+  justify-self: end;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #096B2D;
+  color: #fff;
+}
+
+.events-page-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 55px 24px 65px;
+  text-align: center;
+}
+
+.events-page-intro > span {
+  color: #096B2D;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .2em;
+}
+
+.events-page-intro h1 {
+  max-width: 850px;
+  margin: 18px auto;
+  color: #14251A;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 900;
+  line-height: .95;
+}
+
+.events-page-intro h1 em {
+  color: #096B2D;
+  font-style: normal;
+}
+
+.events-page-intro p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #68796D;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+  .events-page {
+    padding-top: 68px;
+  }
+
+  .events-page-brand {
+    min-height: 80px;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .events-page-brand img {
+    width: 62px;
+    height: 62px;
+  }
+
+  .events-page-brand > a:first-child {
+    font-size: 9px;
+  }
+
+  .events-page-book-link {
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .events-page-intro {
+    padding: 38px 20px 45px;
+  }
+
+  .events-page-intro h1 {
+    font-size: 49px;
+  }
+
+  .events-page-intro p {
+    font-size: 12px;
+  }
+}
+
+/* Header logo sizing */
+.site-nav .brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+}
+
+.eden-footer-brand .brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+@media(max-width: 640px) {
+  .site-nav .brand-logo {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+}
+
+/* =====================================
+   WEDDINGS PAGE FINAL UI FIX
+===================================== */
+
+.events-site-nav {
+  background: rgba(255, 255, 255, .97) !important;
+  border-bottom: 1px solid #e5ebe6 !important;
+  color: #14251a !important;
+}
+
+.events-site-nav .brand-lockup b {
+  color: #14251a !important;
+}
+
+.events-site-nav .brand-lockup small {
+  color: #718075 !important;
+}
+
+.events-site-nav .desktop-links {
+  color: #52665a !important;
+}
+
+.events-site-nav .desktop-links a:hover {
+  color: #096b2d !important;
+}
+
+.events-site-nav .nav-cta {
+  background: #096b2d !important;
+  color: #fff !important;
+}
+
+.events-site-nav .mobile-toggle {
+  color: #14251a !important;
+  border-color: #dce7df !important;
+}
+
+.events-site-nav .mobile-links {
+  background: #fff !important;
+  color: #14251a !important;
+  border-color: #e1eae3 !important;
+}
+
+.events-site-nav .mobile-links a {
+  color: #14251a !important;
+}
+
+.events-site-nav .brand-logo {
+  width: 49px;
+  height: 49px;
+  object-fit: contain;
+}
+
+.events-page {
+  min-height: 100vh;
+  padding-top: 78px;
+  background: #f5f8f5;
+  color: #14251a;
+}
+
+.events-page-brand {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 15px clamp(20px, 5vw, 76px);
+  min-height: 55px;
+}
+
+.events-page-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #096b2d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.events-page .eden-events-section {
+  padding-top: 35px;
+  padding-bottom: 75px;
+  background: #f5f8f5 !important;
+}
+
+.events-page .eden-events-inner {
+  max-width: 1320px;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, .95fr);
+  gap: clamp(35px, 6vw, 85px);
+  align-items: center;
+}
+
+.events-page .eden-events-copy h2 {
+  font-size: clamp(55px, 6.5vw, 86px);
+  line-height: .94;
+}
+
+.events-page .eden-events-contact {
+  padding: clamp(25px, 3vw, 38px);
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(20, 57, 33, .07);
+}
+
+.events-page .eden-event-form {
+  gap: 15px;
+}
+
+.events-page .eden-event-form label {
+  color: #53675a;
+}
+
+.events-page .eden-event-form input,
+.events-page .eden-event-form select,
+.events-page .eden-event-form textarea {
+  min-height: 47px;
+  border: 1px solid #dce6de;
+  border-radius: 8px;
+  background: #fbfdfb;
+  color: #14251a;
+}
+
+.events-page .eden-event-form input:focus,
+.events-page .eden-event-form select:focus,
+.events-page .eden-event-form textarea:focus {
+  outline: 2px solid rgba(9, 107, 45, .15);
+  border-color: #096b2d;
+}
+
+.events-page .eden-event-form button {
+  min-height: 49px;
+  border-radius: 7px;
+  background: #096b2d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.events-page .eden-events-actions {
+  margin-top: 20px;
+}
+
+.events-page .eden-event-call,
+.events-page .eden-event-whatsapp {
+  min-height: 45px;
+  border-radius: 7px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .events-page .eden-events-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .events-page .eden-events-copy {
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 640px) {
+  .events-page {
+    padding-top: 68px;
+  }
+
+  .events-page-brand {
+    padding: 12px 19px;
+  }
+
+  .events-page .eden-events-section {
+    padding: 25px 17px 55px;
+  }
+
+  .events-page .eden-events-copy h2 {
+    font-size: 54px;
+  }
+
+  .events-page .eden-events-contact {
+    padding: 21px 17px;
+  }
+
+  .events-page .eden-event-form {
+    grid-template-columns: 1fr;
+  }
+
+  .events-page .eden-event-form .eden-event-message,
+  .events-page .eden-event-form button,
+  .events-page .eden-event-form small {
+    grid-column: auto;
+  }
+}
