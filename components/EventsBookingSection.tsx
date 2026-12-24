@@ -1,29 +1,8 @@
 'use client';
-import { ArrowUpRight, CalendarDays, MessageCircle, Phone } from 'lucide-react';
-
+import {useState,type FormEvent} from 'react';
+import {ArrowUpRight,CalendarDays,MessageCircle,Phone,LoaderCircle,CheckCircle2} from 'lucide-react';
 export function EventsBookingSection(){
-  return (
-    <section id="events" className="eden-events-section">
-      <div className="eden-events-inner">
-        <div className="eden-events-copy">
-          <span className="section-kicker">MAKE YOUR DAY SPECIAL</span>
-          <h2>YOUR CELEBRATION.<br/><em>OUR LAWN.</em></h2>
-          <p>Make Eden Garden Turf the setting for your wedding functions, birthday celebrations, corporate gatherings and private events.</p>
-          <div className="eden-event-types">
-            <span>Weddings &amp; Functions</span><span>Birthdays</span><span>Corporate Events</span><span>Private Parties</span>
-          </div>
-        </div>
-        <div className="eden-events-contact">
-          <div className="eden-events-icon"><CalendarDays size={24}/></div>
-          <span className="eden-events-eyebrow">EVENT BOOKINGS &amp; ENQUIRIES</span>
-          <a className="eden-events-number" href="tel:+918889500007">+91 8889500007</a>
-          <p>Call or WhatsApp our team to discuss your event and availability.</p>
-          <div className="eden-events-actions">
-            <a className="eden-event-call" href="tel:+918889500007"><Phone size={17}/> Call for Booking</a>
-            <a className="eden-event-whatsapp" href="https://wa.me/918889500007?text=Hi%20Eden%20Garden%20Turf%2C%20I%20would%20like%20to%20enquire%20about%20booking%20the%20lawn%20for%20an%20event." target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> WhatsApp <ArrowUpRight size={15}/></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+ const [name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[eventType,setEventType]=useState('Wedding'),[date,setDate]=useState(''),[guests,setGuests]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState('');
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{const r=await fetch('/api/arena/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,email,eventType,date,guests:Number(guests||0),message})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not submit enquiry');setReference(d.enquiryId); }catch(e){setError(e instanceof Error?e.message:'Unable to submit enquiry.')}finally{setBusy(false)}}
+ return <section id="events" className="eden-events-section"><div className="eden-events-inner"><div className="eden-events-copy"><span className="section-kicker">THE EDEN GARDENS · CELEBRATIONS</span><h2>YOUR MOMENT.<br/><em>OUR VENUE.</em></h2><p>Host weddings, receptions, family functions and corporate events at The Eden Gardens. Share your requirements and our events team will prepare a quotation.</p><div className="eden-event-types"><span>Weddings & Functions</span><span>Receptions</span><span>Corporate Events</span><span>Private Celebrations</span></div><p>Events team: <a href="tel:+918982270000">Sumit Agrawal · 8982270000</a></p></div><div className="eden-events-contact"><div className="eden-events-icon"><CalendarDays size={24}/></div><span className="eden-events-eyebrow">WEDDINGS & EVENTS ENQUIRY</span>{reference?<><CheckCircle2 size={30}/><h3>ENQUIRY RECEIVED</h3><p>Reference: {reference.slice(0,8).toUpperCase()}. Our events team will contact you with availability and a quotation. Payment can be made securely on this website after the quote is approved.</p><a className="eden-event-call" href="tel:+918982270000"><Phone size={17}/> Call Sumit · 8982270000</a></>:<form className="eden-event-form" onSubmit={submit}><label>YOUR NAME<input required minLength={2} value={name} onChange={e=>setName(e.target.value)} placeholder="Full name"/></label><label>MOBILE NUMBER<input required inputMode="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="10-digit mobile number"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address"/></label><label>EVENT TYPE<select value={eventType} onChange={e=>setEventType(e.target.value)}><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Birthday</option><option>Corporate event</option><option>Other function</option></select></label><label>EXPECTED DATE<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><label>GUESTS (APPROX.)<input type="number" min="1" max="10000" value={guests} onChange={e=>setGuests(e.target.value)} placeholder="Number of guests"/></label><label className="eden-event-message">EVENT REQUIREMENTS<textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Tell us about your event"/></label>{error&&<p role="alert">{error}</p>}<button className="eden-event-call" disabled={busy}>{busy?<><LoaderCircle/> Sending enquiry…</>:<>Send event enquiry <ArrowUpRight size={16}/></>}</button><small>Our events team will share a quotation. No event price is assumed on this form.</small></form>}<div className="eden-events-actions"><a className="eden-event-call" href="tel:+918982270000"><Phone size={17}/> Call Sumit</a><a className="eden-event-whatsapp" href="https://wa.me/918982270000?text=Hello%20The%20Eden%20Gardens%2C%20I%20would%20like%20to%20enquire%20about%20a%20wedding%20or%20event." target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> WhatsApp <ArrowUpRight size={15}/></a></div></div></div></section>;
 }
