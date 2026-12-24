@@ -1,8 +1,8 @@
 'use client';
-import { ArrowUpRight, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 const address = 'The Eden Gardens, Near Deorikurd Mod, Main Road Torwa, Bilaspur, Chhattisgarh';
-const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Beside+Hotel+Red+Diamond+Deorikurd+Torwa+Bilaspur+Chhattisgarh+495001';
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=The+Eden+Gardens+Near+Deorikurd+Mod+Main+Road+Torwa+Bilaspur+Chhattisgarh';
 
 export function LocationContactSection() {
   return (
@@ -25,12 +25,9 @@ export function LocationContactSection() {
               <span>ADDRESS</span>
               <p><MapPin size={19}/>{address}</p>
             </div>
-            <div className="eden-contact-item">
-              <span>INSTAGRAM</span>
-              <a href="#sports-social-link-pending" target="_blank" rel="noopener noreferrer"><Instagram size={19}/> Sports social link to be added <ArrowUpRight size={15}/></a>
-            </div>
+            <div className="eden-contact-item"><span>SPORTS &amp; EVENTS SOCIALS</span><p>Instagram and Facebook links will be added when the official account URLs are provided.</p></div>
             <div className="eden-contact-actions">
-              <a className="eden-contact-whatsapp" href="https://wa.me/918889500007?text=Hi%20Eden%20Garden%20Turf%2C%20I%20would%20like%20to%20enquire%20about%20a%20slot." target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> WhatsApp</a>
+              <a className="eden-contact-whatsapp" href="https://wa.me/918889500007?text=Hello%20The%20Eden%20Gardens%2C%20I%20would%20like%20to%20book%20a%20sports%20facility." target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> WhatsApp</a>
               <a className="eden-contact-call" href="tel:+918889500007"><Phone size={17}/> Call Now</a>
             </div>
           </div>
