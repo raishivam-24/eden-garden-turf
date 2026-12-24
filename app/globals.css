@@ -1083,3 +1083,20 @@ main{background:#F8FAF9;color:#0F1A14}
 .sports-grid .sport-card h3{color:#0F1A14!important;text-shadow:none!important}
 .sports-grid .sport-card p{color:#526257!important;text-shadow:none!important}
 .sports-grid .sport-card a{color:#FFFFFF!important;background:#096B2D!important;text-shadow:none!important}
+
+
+/* The Eden Gardens updated booking and event forms */
+.eden-event-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.eden-event-form label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:9px;letter-spacing:.12em;font-weight:700}
+.eden-event-form input,.eden-event-form select,.eden-event-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#15231a;font:inherit;font-size:13px;letter-spacing:normal}
+.eden-event-form .eden-event-message{grid-column:1/-1}
+.eden-event-form textarea{min-height:85px;resize:vertical}
+.eden-event-form button{grid-column:1/-1;border:0;cursor:pointer}
+.eden-event-form button:disabled{opacity:.65;cursor:wait}
+.eden-event-form small{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.6}
+.event-payment-page{min-height:80vh;padding:60px 20px;display:grid;place-items:center;background:#f3f8f4}
+.event-payment-card{width:min(100%,680px);padding:clamp(24px,5vw,52px);border-radius:20px;background:#fff;border:1px solid #dce7df;box-shadow:0 18px 60px rgba(10,40,20,.08);display:flex;flex-direction:column;gap:18px}
+.event-payment-card h1{font-size:clamp(36px,6vw,60px);line-height:.95;color:#132219}
+.event-payment-card h1 em{color:#096b2d;font-style:normal}
+.event-payment-card>small{display:flex;align-items:center;gap:7px;color:#64736a}
+@media(max-width:640px){.eden-event-form{grid-template-columns:1fr}.eden-event-form .eden-event-message,.eden-event-form button,.eden-event-form small{grid-column:auto}}
