@@ -61,3 +61,5 @@ export function indiaTime(){
   return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 }
 export function newArenaId(){return randomUUID();}
+
+export const ARENA_PACKAGES=[{id:'turf-30h',name:'Turf Monthly',hours:30,price:24000},{id:'pickleball-30h',name:'Pickleball Monthly',hours:30,price:18000},{id:'padelball-30h',name:'Padelball Monthly',hours:30,price:24000}] as const;
