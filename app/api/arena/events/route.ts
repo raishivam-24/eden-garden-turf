@@ -1,0 +1,6 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {newArenaId,ensureArenaTables,arenaDb,isValidDate} from '@/lib/arena';
+export const runtime='nodejs';
+export async function POST(req:NextRequest){
+ try{await ensureArenaTables();const b=await req.json();const name=String(b.name||'').trim(),phone=String(b.phone||'').replace(/\\D/g,'').slice(-10),email=String(b.email||'').trim(),eventType=String(b.eventType||'').trim(),date=String(b.date||''),guests=Number(b.guests||0),message=String(b.message||'').trim();if(name.length<2||! /^[6-9]\\d{9}$/.test(phone)||eventType.length<3||(date&&!isValidDate(date))||!Number.isInteger(guests)||guests<0||guests>10000)return NextResponse.json({error:'Please provide valid contact details and event information.'},{status:400});const id=newArenaId();await arenaDb().query('INSERT INTO arena_event_enquiries(id,customer_name,phone,email,event_type,event_date,guest_count,message) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[id,name,phone,email||null,eventType,date||null,guests||null,message||null]);return NextResponse.json({ok:true,enquiryId:id,contact:{sports:'8889500007',events:'8982270000'}});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Could not save event enquiry.'},{status:503});}
+}
