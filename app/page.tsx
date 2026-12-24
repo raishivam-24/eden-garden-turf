@@ -30,7 +30,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
 <div className="eden-feature-strip" aria-label="Eden Garden Turf highlights"><div className="eden-feature-track"><div className="eden-feature-group">{[['24 HOURS','Open every day'],['1 TURF','Dedicated turf'],['1 GROUND','Day & night sessions'],['3 PICKLEBALL COURTS','More game time'],['1 PADELBALL COURT','Play and compete'],['CRICKET MACHINE','Dedicated practice'],['WEDDINGS & EVENTS','Celebrate together']].map(([title,desc])=><div className="eden-feature-item" key={title}><span>{title}</span><small>{desc}</small><i>✦</i></div>)}</div><div className="eden-feature-group" aria-hidden="true">{[['24 HOURS','Open every day'],['1 TURF','Dedicated turf'],['1 GROUND','Day & night sessions'],['3 PICKLEBALL COURTS','More game time'],['1 PADELBALL COURT','Play and compete'],['CRICKET MACHINE','Dedicated practice'],['WEDDINGS & EVENTS','Celebrate together']].map(([title,desc])=><div className="eden-feature-item" key={title}><span>{title}</span><small>{desc}</small><i>✦</i></div>)}</div></div></div>
 <section id="sports" className="sports-section section-pad"><div className="section-head reveal"><div><div className="section-kicker">FIND YOUR GAME</div><h2>ALL PLAY.<br/><em>NO LIMITS.</em></h2></div><p>Explore our sports facilities, choose a time and book online.</p></div><div className="sports-grid" ref={sportsTrack}>{sports.map(([n,name,emoji,tag])=><motion.article whileHover={{y:-8,scale:1.015}} className="sport-card reveal" data-number={n} key={name}><span className="sport-num">{n}</span><span className="sport-emoji">{emoji}</span><h3>{name}</h3><p>{tag}</p><Link href="/book" aria-label={`Book ${name}`}>Book this sport <ArrowUpRight size={15}/></Link></motion.article>)}</div></section>
 <Turf3DView/>
-<section id="booking" className="inline-booking-section"><div className="inline-booking-heading"><div className="section-kicker">SPORTS FACILITIES · OPEN 24 HOURS</div><h2>BOOK YOUR <em>FACILITY.</em></h2><p>Choose your facility, date and time. Pay securely online with Razorpay.</p><div className="inline-booking-meta"><span>06:00 AM – 11:00 PM</span><a href="tel:+918889500007">Shubham · 8889500007</a></div></div><ArenaBookingSection/></section>
+<section id="booking" className="inline-booking-section"><div className="inline-booking-heading"><div className="section-kicker">SPORTS FACILITIES · OPEN 24 HOURS</div><h2>BOOK YOUR <em>FACILITY.</em></h2><p>Choose your facility, date and time. Pay securely online with Razorpay.</p><div className="inline-booking-meta"><span>OPEN 24 HOURS · 7 DAYS</span><a href="tel:+918889500007">Shubham · 8889500007</a></div></div><ArenaBookingSection/></section>
 <LocationContactSection/>
 <EventsBookingSection/>
 <footer className="eden-site-footer">
@@ -50,9 +50,9 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
     </div>
     <div className="eden-footer-column">
       <h3>CONTACT</h3>
-      <a href="tel:+918889500007">+91 8889500007</a>
-      <a href="https://wa.me/918889500007" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
-      <a href="https://www.instagram.com/eden_garden_turf/" target="_blank" rel="noopener noreferrer">Sports Instagram</a>
+      <a href="tel:+918889500007">Shubham · 8889500007</a>
+      <a href="tel:+918982270000">Sumit · 8982270000</a>
+      <span>Sports & Events social links pending</span>
     </div>
     <div className="eden-footer-column eden-footer-location">
       <h3>LOCATION</h3>
