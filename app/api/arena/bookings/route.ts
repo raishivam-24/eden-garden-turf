@@ -1,5 +1,4 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {createHmac} from 'node:crypto';
 import {arenaDb,ensureArenaTables,ARENA_FACILITIES,facilityPrice,bookingEnd,isValidDate,indiaToday,indiaTime,newArenaId} from '@/lib/arena';
 export const runtime='nodejs';
 function credentials(){const id=process.env.RAZORPAY_KEY_ID,secret=process.env.RAZORPAY_KEY_SECRET;if(!id||!secret)throw new Error('Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.');return{id,secret};}
@@ -12,7 +11,7 @@ export async function POST(req:NextRequest){
   await ensureArenaTables();const body=await req.json();const facilityId=String(body.facility||''),date=String(body.date||''),start=String(body.startTime||''),hours=Number(body.hours||1),name=String(body.customerName||'').trim(),phone=String(body.phone||'').replace(/\D/g,'').slice(-10),email=String(body.email||'').trim();
   const facility=ARENA_FACILITIES.find(x=>x.id===facilityId);
   if(!facility||!isValidDate(date)||date<indiaToday()||!/^([01]\d|2[0-3]):00$/.test(start)||!Number.isInteger(hours)||hours<1||hours>8||name.length<2||! /^[6-9]\d{9}$/.test(phone))return NextResponse.json({error:'Check facility, date, time, duration and contact details.'},{status:400});
-  if(date===indiaToday()&&start<=indiaTime())return NextResponse.json({error:'This time has already passed.'},{status:400});
+  if(date===indiaToday()&&start<=indiaTime())return NextResponse.json({error:'This time has already passed.'},{status:400});const [startHour]=start.split(':').map(Number);if(startHour+hours>24)return NextResponse.json({error:'Choose a start time that allows the full booking duration before midnight.'},{status:400});
   const {id:keyId,secret}=credentials();const rate=facilityPrice(facilityId,date),total=rate*hours,advance=Math.max(1,Math.ceil(total*Number(process.env.ARENA_ADVANCE_PERCENT||15)/100));const bookingId=newArenaId(),receipt='eg_'+bookingId.replace(/-/g,'').slice(0,24);
   const orderResponse=await fetch('https://api.razorpay.com/v1/orders',{method:'POST',headers:{Authorization:'Basic '+Buffer.from(keyId+':'+secret).toString('base64'),'Content-Type':'application/json'},body:JSON.stringify({amount:advance*100,currency:'INR',receipt,notes:{booking_id:bookingId,facility:facility.label,booking_date:date}})});
   const orderData=await orderResponse.json();if(!orderResponse.ok)throw new Error(orderData.error?.description||'Could not create Razorpay order.');
