@@ -9,7 +9,6 @@ import { ArenaBookingSection } from '@/components/ArenaBookingSection';
 import { ArenaPackagesSection } from '@/components/ArenaPackagesSection';
 import { GallerySection } from '@/components/GallerySection';
 import { LocationContactSection } from '@/components/LocationContactSection';
-import { EventsBookingSection } from '@/components/EventsBookingSection';
 
 const sports=[['01','Turf','🏟️','One dedicated turf facility.'],['02','Ground','🏃','Day and night sessions.'],['03','Pickleball','🏓','Three dedicated courts.'],['04','Padelball','🎾','A dedicated padelball court.'],['05','Cricket Bowling Machine','🏏','Exclusive bowling machine practice.']];
 
@@ -34,14 +33,14 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
 <section id="booking" className="inline-booking-section"><div className="inline-booking-heading"><div className="section-kicker">SPORTS FACILITIES · OPEN 24 HOURS</div><h2>BOOK YOUR <em>FACILITY.</em></h2><p>Choose your facility, date and time. Pay securely online with Razorpay.</p><div className="inline-booking-meta"><span>OPEN 24 HOURS · 7 DAYS</span><a href="tel:+918889500007">Shubham · 8889500007</a></div></div><ArenaBookingSection/></section>
 <ArenaPackagesSection/>
 <LocationContactSection/>
-<EventsBookingSection/>
+<section className="eden-events-cta section-pad"><div><span className="section-kicker">THE EDEN GARDENS · CELEBRATIONS</span><h2>PLAN YOUR <em>SPECIAL DAY.</em></h2><p>Explore our wedding and event venue and send an enquiry to our events team.</p><Link className="button button-lime" href="/events">Weddings & Events Enquiry <ArrowUpRight size={18}/></Link></div></section>
 <footer className="eden-site-footer">
   <div className="eden-footer-main">
     <div className="eden-footer-brand">
-      <Link href="/" className="brand-lockup"><span className="brand-mark">EG</span><span><b>THE EDEN GARDENS</b><small>THE MULTI SPORTS CLUB</small></span></Link>
+      <Link href="/" className="brand-lockup"><img className="brand-logo" src="/images/eden-sports-logo.svg" alt="The Eden Gardens Sports logo"/><span><b>THE EDEN GARDENS</b><small>SPORTS · WEDDINGS · EVENTS</small></span></Link>
       <p>Sports, recreation, weddings and events — all in one destination.</p>
       <div className="eden-footer-socials">
-        <span aria-label="Official social accounts pending">Official social links pending</span>
+        <span aria-label="Official social accounts pending">Official social links will be added soon</span>
         <a href="https://wa.me/918889500007" target="_blank" rel="noopener noreferrer" aria-label="Chat with Eden Garden Turf on WhatsApp"><MessageCircle size={19}/><span className="eden-social-tooltip">WhatsApp</span></a>
         <a href="https://www.google.com/maps/search/?api=1&query=The+Eden+Gardens+Near+Deorikurd+Mod+Main+Road+Torwa+Bilaspur+Chhattisgarh" target="_blank" rel="noopener noreferrer" aria-label="Find Eden Garden Turf on Google Maps"><MapPin size={19}/><span className="eden-social-tooltip">Location</span></a>
       </div>
@@ -54,7 +53,7 @@ export default function Home(){const root=useRef<HTMLElement>(null);const sports
       <h3>CONTACT</h3>
       <a href="tel:+918889500007">Shubham · 8889500007</a>
       <a href="tel:+918982270000">Sumit · 8982270000</a>
-      <span>Sports & Events social links pending</span>
+      <span>Instagram and Facebook · shared accounts (links coming soon)</span>
     </div>
     <div className="eden-footer-column eden-footer-location">
       <h3>LOCATION</h3>
