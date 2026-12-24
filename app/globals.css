@@ -1100,3 +1100,15 @@ main{background:#F8FAF9;color:#0F1A14}
 .event-payment-card h1 em{color:#096b2d;font-style:normal}
 .event-payment-card>small{display:flex;align-items:center;gap:7px;color:#64736a}
 @media(max-width:640px){.eden-event-form{grid-template-columns:1fr}.eden-event-form .eden-event-message,.eden-event-form button,.eden-event-form small{grid-column:auto}}
+
+.arena-packages{background:#f4f8f4}
+.arena-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
+.arena-package-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:24px;border:1px solid #d7e2da;border-radius:14px;background:#fff;color:#17251b;cursor:pointer}
+.arena-package-card.active{border:2px solid #096b2d;background:#edf7ef}
+.arena-package-card strong{font-size:30px;color:#096b2d}
+.arena-package-card small{color:#617167}
+.arena-package-checkout{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.arena-package-checkout label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:700;letter-spacing:.1em;color:#617167}
+.arena-package-checkout input{padding:13px;border:1px solid #d7e2da;border-radius:8px;background:white;color:#17251b}
+.arena-package-checkout .booking-submit{margin:0;white-space:nowrap}
+@media(max-width:760px){.arena-package-grid{grid-template-columns:1fr}.arena-package-checkout{grid-template-columns:1fr}.arena-package-checkout .booking-submit{white-space:normal}}
