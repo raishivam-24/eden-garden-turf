@@ -21,17 +21,22 @@ export async function ensureArenaTables(){
     razorpay_payment_id TEXT, event_type TEXT, guest_count INTEGER, notes TEXT,
     payment_expires_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
-  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_order_id TEXT');
-  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_payment_id TEXT');
-  await db.query("ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS payment_status TEXT NOT NULL DEFAULT 'unpaid'");
-  await db.query('CREATE INDEX IF NOT EXISTS arena_bookings_availability_idx ON arena_bookings(booking_date,resource_unit,start_time,end_time)');
   await db.query(`CREATE TABLE IF NOT EXISTS arena_event_enquiries(
     id UUID PRIMARY KEY, customer_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT,
     event_type TEXT NOT NULL, event_date DATE, guest_count INTEGER, message TEXT,
-    quote_amount INTEGER, advance_amount INTEGER, quote_status TEXT NOT NULL DEFAULT 'requested', razorpay_order_id TEXT, razorpay_payment_id TEXT, payment_status TEXT NOT NULL DEFAULT 'unpaid',
+    quote_amount INTEGER, advance_amount INTEGER, quote_status TEXT NOT NULL DEFAULT 'requested',
+    razorpay_order_id TEXT, razorpay_payment_id TEXT, payment_status TEXT NOT NULL DEFAULT 'unpaid',
     booking_id UUID, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
-  await db.query(`CREATE TABLE IF NOT EXISTS arena_package_purchases(id UUID PRIMARY KEY,package_id TEXT NOT NULL,customer_name TEXT NOT NULL,phone TEXT NOT NULL,email TEXT,amount INTEGER NOT NULL,payment_status TEXT NOT NULL DEFAULT 'created',razorpay_order_id TEXT UNIQUE,razorpay_payment_id TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
-  await db.query(`CREATE TABLE IF NOT EXISTS arena_settings(key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_order_id TEXT');
+  await db.query('ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS razorpay_payment_id TEXT');
+  await db.query("ALTER TABLE arena_event_enquiries ADD COLUMN IF NOT EXISTS payment_status TEXT NOT NULL DEFAULT 'unpaid'");
+  await db.query(`CREATE TABLE IF NOT EXISTS arena_package_purchases(
+    id UUID PRIMARY KEY,package_id TEXT NOT NULL,customer_name TEXT NOT NULL,phone TEXT NOT NULL,
+    email TEXT,amount INTEGER NOT NULL,payment_status TEXT NOT NULL DEFAULT 'created',
+    razorpay_order_id TEXT UNIQUE,razorpay_payment_id TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await db.query(`CREATE TABLE IF NOT EXISTS arena_settings(
+    key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await db.query('CREATE INDEX IF NOT EXISTS arena_bookings_availability_idx ON arena_bookings(booking_date,resource_unit,start_time,end_time)');
 }
 export const ARENA_FACILITIES=[
   {id:'turf',label:'Turf',units:['Turf 1'],weekday:1000,weekend:1200},
@@ -49,10 +54,10 @@ export function facilityPrice(facilityId:string,date:string){
 }
 export function bookingEnd(start:string,hours:number){
   const [h,m]=start.split(':').map(Number);const total=h*60+m+hours*60;
-  return `${String(Math.floor(total/60)%24).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`;
+  return `${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`;
 }
 export function isValidDate(date:string){
-  return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date+'T00:00:00Z'));
+  return /^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date+'T00:00:00Z'));
 }
 export function indiaToday(){
   return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -61,5 +66,8 @@ export function indiaTime(){
   return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 }
 export function newArenaId(){return randomUUID();}
-
-export const ARENA_PACKAGES=[{id:'turf-30h',name:'Turf Monthly',hours:30,price:24000},{id:'pickleball-30h',name:'Pickleball Monthly',hours:30,price:18000},{id:'padelball-30h',name:'Padelball Monthly',hours:30,price:24000}] as const;
+export const ARENA_PACKAGES=[
+  {id:'turf-30h',name:'Turf Monthly',hours:30,price:24000},
+  {id:'pickleball-30h',name:'Pickleball Monthly',hours:30,price:18000},
+  {id:'padelball-30h',name:'Padelball Monthly',hours:30,price:24000}
+] as const;
