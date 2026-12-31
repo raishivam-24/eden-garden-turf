@@ -2255,3 +2255,377 @@ main{background:#F8FAF9;color:#0F1A14}
     padding-inline: 12px;
   }
 }
+
+/* Prevent nested scrolling in 3D turf section */
+
+.turf-3d-section {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+
+.turf-3d-frame {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 0;
+  overflow: hidden;
+  scrolling: no;
+  background: #f8faf9;
+}
+
+@media (max-width: 640px) {
+  .turf-3d-section {
+    height: 540px;
+    overflow: hidden;
+  }
+
+  .turf-3d-frame {
+    width: 100%;
+    height: 540px;
+    border: 0;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================
+   EDEN GARDENS - MONTHLY PACKAGES MOBILE FIX
+========================================== */
+
+.arena-packages {
+  width: 100%;
+  overflow: hidden;
+  background: #f2f7f3;
+}
+
+.arena-packages .section-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 64px 28px;
+  box-sizing: border-box;
+}
+
+.arena-packages .section-heading {
+  margin-bottom: 24px;
+}
+
+.arena-package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 30px;
+}
+
+.arena-package-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: left;
+  border: 1px solid #dce7df;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #14251a;
+  transition: border-color .2s, background .2s;
+}
+
+.arena-package-card.active {
+  border: 2px solid #096b2d;
+  background: #f0f8f2;
+}
+
+.arena-package-card > svg {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #096b2d;
+}
+
+.arena-package-card > span {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.arena-package-card strong {
+  color: #096b2d;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.arena-package-card b {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.arena-package-card small {
+  color: #68766d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.arena-package-checkout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  width: 100%;
+}
+
+.arena-package-checkout label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #53675a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.arena-package-checkout input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #d5e0d8;
+  border-radius: 11px;
+  background: #fff;
+  color: #14251a;
+  font-size: 14px;
+  letter-spacing: normal;
+  box-sizing: border-box;
+}
+
+.arena-package-checkout input:focus {
+  outline: 2px solid rgba(9, 107, 45, .15);
+  border-color: #096b2d;
+}
+
+.arena-package-checkout .booking-submit {
+  min-height: 54px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.arena-packages .booking-error,
+.arena-packages .booking-success-message {
+  margin-top: 18px;
+}
+
+.arena-packages .booking-muted {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 20px 0 0;
+  padding: 0;
+  color: #68766d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.arena-packages .booking-muted svg {
+  flex: 0 0 17px;
+  margin-top: 2px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .arena-packages .section-container {
+    padding: 48px 22px;
+  }
+
+  .arena-package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arena-package-checkout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arena-package-checkout .booking-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .arena-packages .section-container {
+    padding: 34px 16px 38px;
+  }
+
+  .arena-packages .section-heading {
+    margin-bottom: 18px;
+  }
+
+  .arena-package-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+
+  .arena-package-card {
+    min-height: 0;
+    gap: 7px;
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+
+  .arena-package-card > span {
+    font-size: 15px;
+  }
+
+  .arena-package-card strong {
+    font-size: 29px;
+  }
+
+  .arena-package-card b {
+    font-size: 16px;
+  }
+
+  .arena-package-card small {
+    font-size: 13px;
+  }
+
+  .arena-package-card > svg {
+    top: 16px;
+    right: 16px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .arena-package-checkout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .arena-package-checkout label {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .arena-package-checkout input {
+    min-height: 52px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .arena-package-checkout .booking-submit {
+    grid-column: auto;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 2px;
+    padding: 14px 18px;
+    border-radius: 28px;
+    font-size: 14px;
+  }
+
+  .arena-packages .booking-muted {
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .arena-packages .section-container {
+    padding-inline: 13px;
+  }
+
+  .arena-package-card {
+    padding: 16px;
+  }
+
+  .arena-package-card strong {
+    font-size: 27px;
+  }
+
+  .arena-package-checkout input {
+    min-height: 49px;
+  }
+}
+/* EDEN GARDENS - EMERALD & WHITE BRAND THEME */
+
+:root {
+  --eden-primary: #0F5C45;
+  --eden-primary-dark: #073F32;
+  --eden-primary-light: #EAF3EF;
+  --eden-white: #FFFFFF;
+  --eden-text: #17251F;
+  --eden-muted: #718078;
+  --eden-border: #DCE8E1;
+}
+
+/* Primary buttons */
+.booking-submit,
+button.booking-submit,
+.site-nav .nav-cta {
+  background: var(--eden-primary) !important;
+  color: var(--eden-white) !important;
+}
+
+.booking-submit:hover,
+.site-nav .nav-cta:hover {
+  background: var(--eden-primary-dark) !important;
+}
+
+/* Brand headings and highlights */
+.section-heading h2 em,
+.booking-success h3 em,
+.arena-package-card strong {
+  color: var(--eden-primary) !important;
+}
+
+/* Selected cards and controls */
+.arena-package-card.active,
+.booking-ground.active,
+.booking-sport.active,
+.booking-slot.selected {
+  border-color: var(--eden-primary) !important;
+}
+
+.booking-sport.active,
+.booking-slot.selected {
+  background: var(--eden-primary) !important;
+  color: var(--eden-white) !important;
+}
+
+/* Light sections */
+.arena-packages,
+.booking-section,
+.booking-step {
+  background-color: var(--eden-primary-light);
+}
+
+/* Clean cards */
+.arena-package-card,
+.booking-card,
+.booking-ticket {
+  background-color: var(--eden-white);
+  border-color: var(--eden-border);
+}
+
+/* Text */
+body {
+  color: var(--eden-text);
+}
+
+.booking-muted,
+.booking-disclaimer {
+  color: var(--eden-muted);
+}
