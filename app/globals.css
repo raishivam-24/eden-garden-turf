@@ -3018,3 +3018,9 @@ body {
     max-height: none;
   }
 }
+
+
+/* Make the monthly packages section heading match the bold visual hierarchy. */
+.arena-packages .section-heading h2 {
+  font-weight: 700 !important;
+}
