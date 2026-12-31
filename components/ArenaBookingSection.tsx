@@ -412,15 +412,32 @@ export function ArenaBookingSection() {
         },
       });
 
-      checkout.on('payment.failed', (failure) => {
-        setError(
-          failure.error?.description ||
-            'Payment did not complete. Your slot is not confirmed.'
-        );
 
-        checkoutOpened = false;
-        setPaying(false);
-      });
+checkout.on('payment.failed', async (failure) => {
+  try {
+    await fetch('/api/arena/payments/fail', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        bookingId: order.bookingId,
+        razorpay_order_id: order.orderId,
+      }),
+    });
+  } catch (error) {
+    console.error('Could not release failed booking:', error);
+  }
+
+  setError(
+    failure.error?.description ||
+      'Payment failed. Please try another payment method.'
+  );
+
+  checkoutOpened = false;
+  setPaying(false);
+});
+
 
       checkoutOpened = true;
       checkout.open();
@@ -554,38 +571,33 @@ export function ArenaBookingSection() {
       </div>
 
       <section className="booking-step">
-        <div className="booking-step-title">
-          <span>01</span>
-          <div>
-            <h3>Choose your facility</h3>
-            <p>Select the arena you want to book.</p>
-          </div>
-        </div>
+  <div className="booking-step-title">
+    <span>01</span>
+    <div>
+      <h3>Choose your facility</h3>
+      <p>Select the area you want to book.</p>
+    </div>
+  </div>
 
-        <div className="booking-sports">
-          {facilities.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={`booking-sport ${
-                facility === item.id ? 'active' : ''
-              }`}
-              onClick={() => setFacility(item.id)}
-            >
-              <MapPin size={17} />
-              <strong>{item.label}</strong>
-              <small>{item.units}</small>
-              <span>{item.description}</span>
-            </button>
-          ))}
-        </div>
+  <div className="booking-sports">
+    {facilities.map((f) => (
+      <button
+        type="button"
+        key={f.id}
+        className={`booking-sport ${facility === f.id ? "active" : ""}`}
+        onClick={() => setFacility(f.id)}
+      >
+        {f.label}
+      </button>
+    ))}
+  </div>
 
-        <p className="booking-muted">
-          Pickleball has 3 independent courts. Ground Day and Ground Night
-          are separate booking options and share the same physical Ground 1.
-          All facilities operate 24 hours.
-        </p>
-      </section>
+  <p className="booking-muted">
+    Pickleball has 3 independent courts. Ground Day and Ground Night
+    are separate booking options and share the same physical Ground 1.
+    All facilities operate 24 hours.
+  </p>
+</section>
 
       <section className="booking-step">
         <div className="booking-step-title">
