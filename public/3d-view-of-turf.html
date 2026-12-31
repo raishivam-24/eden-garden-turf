@@ -206,6 +206,111 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+  
+
+    /* =============================================
+       EDEN GARDEN — RESPONSIVE EMBEDDED CONFIGURATOR
+       Parent page owns vertical scrolling; iframe reports
+       its complete content height to the parent.
+    ============================================= */
+    html, body {
+      width: 100%;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+    }
+
+    #pitch-studio {
+      width: 100%;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+      padding-top: 18px !important;
+      padding-bottom: 28px !important;
+    }
+
+    #pitch-studio > .max-w-7xl {
+      width: 100%;
+      height: auto !important;
+      min-height: 0 !important;
+      gap: 24px !important;
+    }
+
+    #pitch-studio .grid.grid-cols-1.lg\:grid-cols-12 {
+      height: auto !important;
+      min-height: 0 !important;
+      align-items: start !important;
+    }
+
+    #pitch-studio .lg\:col-span-7,
+    #pitch-studio .lg\:col-span-5 {
+      min-width: 0;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+
+    #pitch-studio canvas#configurator-3d-canvas {
+      display: block;
+      width: 100% !important;
+      height: 480px !important;
+    }
+
+    @media (max-width: 640px) {
+      #pitch-studio { padding: 14px 0 24px !important; }
+      #pitch-studio > .max-w-7xl {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        gap: 16px !important;
+      }
+      #pitch-studio .grid.grid-cols-1.lg\:grid-cols-12 {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+      }
+      #pitch-studio .lg\:col-span-7,
+      #pitch-studio .lg\:col-span-5 {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+      }
+      #pitch-studio canvas#configurator-3d-canvas {
+        height: 320px !important;
+        min-height: 320px !important;
+        touch-action: pan-y;
+      }
+      #pitch-studio .relative.rounded-xl { min-height: 320px !important; }
+      #pitch-studio .lg\:col-span-5 {
+        padding: 17px !important;
+        gap: 22px !important;
+        border-radius: 16px !important;
+      }
+      #pitch-studio .grid.grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+      }
+      #pitch-studio button {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #pitch-studio .flex.flex-wrap { row-gap: 9px !important; }
+    }
+
+    @media (max-width: 380px) {
+      #pitch-studio > .max-w-7xl {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+      }
+      #pitch-studio .lg\:col-span-5 { padding: 13px !important; }
+      #pitch-studio canvas#configurator-3d-canvas {
+        height: 290px !important;
+        min-height: 290px !important;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -365,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       net: 'mesh',
       netLabel: 'Pro Mesh',
       addons: new Set(),
-      camPreset: 'orbit'
+      camPreset: window.matchMedia('(max-width: 640px)').matches ? 'aerial' : 'orbit'
     };
 
     const turfPalettes = {
@@ -521,8 +626,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       rebuildPitchMesh();
 
       let dragging = false, lastX = 0, lastY = 0;
-      let targetYaw = 0.65, targetPitch = 0.55, targetDist = 28;
-      let curYaw = 0.65, curPitch = 0.55, curDist = 28;
+      let targetYaw = 0.65, targetPitch = window.matchMedia('(max-width: 640px)').matches ? 1.18 : 0.55, targetDist = window.matchMedia('(max-width: 640px)').matches ? 34 : 28;
+      let curYaw = 0.65, curPitch = window.matchMedia('(max-width: 640px)').matches ? 1.18 : 0.55, curDist = window.matchMedia('(max-width: 640px)').matches ? 34 : 28;
       let velYaw = 0, velPitch = 0;
 
       canvas.addEventListener('pointerdown', (e) => {
@@ -553,6 +658,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       });
+
+      if ('ResizeObserver' in window) {
+        const canvasObserver = new ResizeObserver(() => {
+          const w = Math.max(canvas.clientWidth, 1);
+          const h = Math.max(canvas.clientHeight, 1);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        });
+        canvasObserver.observe(canvas);
+      }
 
       let lastCfgTime = performance.now();
       let cfgT = 0;
@@ -728,8 +844,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (!Number.isFinite(height) || height <= 0) return;
       if (Math.abs(height - lastHeight) < 2) return;
-
       lastHeight = height;
+
       window.parent.postMessage({
         type: 'eden-3d-pitch-height',
         height
@@ -740,18 +856,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(report);
     observer.observe(root);
+    Array.from(root.children).forEach((child) => observer.observe(child));
   }
 
   window.addEventListener('load', report);
   window.addEventListener('resize', report);
-
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(report).catch(() => {});
   }
 
   report();
-  setTimeout(report, 500);
-  setTimeout(report, 1500);
+  [300, 1000, 2000].forEach((delay) => setTimeout(report, delay));
 })();
 </script>
 </body>
