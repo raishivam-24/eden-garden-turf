@@ -228,8 +228,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const canvas = document.getElementById('hero-3d-canvas');
       if (!canvas || typeof THREE === 'undefined') return;
 
-      let camMode = 'flyin';
-      let mobileTopView = window.matchMedia('(max-width: 640px)').matches;
+      const mobileTopView = window.matchMedia('(max-width: 640px)').matches;
+      // Start mobile visitors with a portrait-friendly, straight-down full-pitch view.
+      let camMode = mobileTopView ? 'top' : 'flyin';
       let pointerX = 0, pointerY = 0;
       let dragging = false, lastX = 0, lastY = 0;
       let dragYaw = 0, dragPitch = 0.42;
@@ -253,6 +254,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }, { passive: true });
 
       document.querySelectorAll('.hero-cam-btn').forEach((btn) => {
+        if (mobileTopView && btn.dataset.mode === 'top') {
+          btn.className = 'hero-cam-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-mono text-xs font-semibold shadow-sm transition-colors';
+        } else if (mobileTopView && btn.dataset.mode === 'flyin') {
+          btn.className = 'hero-cam-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface border border-outline-variant font-mono text-xs font-semibold hover:border-primary transition-colors';
+        }
         btn.addEventListener('click', () => {
           camMode = btn.dataset.mode;
           document.querySelectorAll('.hero-cam-btn').forEach((b) => {
@@ -477,10 +483,11 @@ targetZ = 7;
           targetX = Math.sin(t * 0.22) * 5 + pointerX * 2;
           targetY = 4.2 + pointerY * 0.8;
           targetZ = 16.5;
-        } else if (camMode === 'top') {
-          targetX = pointerX * 2.5;
-          targetY = 30;
-          targetZ = 4 + pointerY * 2;
+         } else if (camMode === 'top') {
+          // A true overhead view keeps the entire pitch vertical in portrait screens.
+          targetX = mobileTopView ? 0 : pointerX * 2.5;
+          targetY = mobileTopView ? 39 : 30;
+          targetZ = mobileTopView ? 0 : 4 + pointerY * 2;
         } else if (camMode === 'manual') {
           const dist = 24;
           targetX = Math.sin(dragYaw) * Math.cos(dragPitch) * dist;
