@@ -278,10 +278,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       scene.fog = new THREE.FogExp2(0xf8faf9, 0.01);
 
       const camera = new THREE.PerspectiveCamera(44, canvas.offsetWidth / Math.max(canvas.offsetHeight, 1), 0.1, 220);
-      camera.position.set(0, 22, 34);
-      // Rotate the mobile overhead camera so the pitch's long axis runs vertically
-      // in portrait screens. Desktop keeps the original camera orientation.
-      if (mobileTopView) camera.up.set(1, 0, 0);
+      // Mobile starts immediately in a fixed overhead portrait composition.
+      // The pitch's long axis is vertical on screen; no camera rotation animation.
+      if (mobileTopView) {
+        camera.up.set(1, 0, 0);
+        camera.position.set(0, 48, 0);
+      } else {
+        camera.position.set(0, 22, 34);
+      }
 
       scene.add(new THREE.AmbientLight(0xdcfce7, 1.9));
       const mainLight = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -504,10 +508,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           targetX = Math.sin(t * 0.18) * 3.0 + pointerX * 2.4;
         }
 
-        camera.position.x += (targetX - camera.position.x) * 0.045;
-        camera.position.y += (targetY - camera.position.y) * 0.045;
-        camera.position.z += (targetZ - camera.position.z) * 0.045;
-        camera.lookAt(mobileTopView ? 0 : Math.sin(t * 0.12) * 0.8, 0, 0);
+        if (mobileTopView) {
+          // Keep the mobile camera locked directly overhead without rotating or easing.
+          camera.position.set(0, 48, 0);
+          camera.lookAt(0, 0, 0);
+        } else {
+          camera.position.x += (targetX - camera.position.x) * 0.045;
+          camera.position.y += (targetY - camera.position.y) * 0.045;
+          camera.position.z += (targetZ - camera.position.z) * 0.045;
+          camera.lookAt(Math.sin(t * 0.12) * 0.8, 0, 0);
+        }
 
         coneMat.opacity = 0.05 + Math.sin(t * 1.1) * 0.015;
 
