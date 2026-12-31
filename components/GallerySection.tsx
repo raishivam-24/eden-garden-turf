@@ -1,20 +1,296 @@
+
 'use client';
-import {useEffect,useMemo,useState} from 'react';
-import {X,ChevronLeft,ChevronRight,ArrowUpRight,Expand} from 'lucide-react';
-const photos=[
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrD4gpPdubqXWiNpjK9mzD6I6USZvHrmuKN_pqVwclCbk6ok6Egiw-hfnsxvFi10XdD2IjW0d9wcQtGwzy_-oAaeeoykhHm1ERheHvBiLcNpJkBMYdmBmD4iF64djn-FXTuwrKD-JUzU-d6y8xh8lFRv4pSgcX2BjwkwkdU9sbVAVQ5O2HTz7o-nRJ8uv1oMHcsnxJXmiwc95E5w4hWlQrr7UoVwVQB-LxElRtemYc8GBYnsS9TBQRf5np6fATA',title:'Aerial Stadium View',tag:'Turf & Lights',category:'turf'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrCUhyrtLmiZFLakMgb9RV9u9BjXJXjm_HyqBrHNmlrTbgHTBYU4BmZJFvIDChS039CFth0sd5ypaKhmL3JEdcKCsIe-SSd66bauSmJDy-uf2H7ssudO3n2HuFr2ndpgdF2BUYY583Zmrefw2LfraLUMLEI_uHjNFQxldvI_xvkb6LpGm2t8NQpS0UhaTgLDtnYtasYt_ysVGly3eON1G5BDZXKfRBs27GMMgb-ZNhePPFz9tkQCiUQJ',title:'Turf 1 — Floodlit Pitch',tag:'Turf & Lights',category:'turf'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrCl7u1ojjhzVUCcoK_UaqWYwpGK5Y3sYGHfUH0YvQuX64bgT060Pjq99AHXFQasdIhw3myDzogq5g30iZzw-PSFVfOs7xO5CdFxT-F2HlQZFzh0_BHasQUN__-T5zVAYHgosJ9n9HYhLPOsFt_zy0p1TtZb6MRhH9_zvrukJTjDbiQ_bmPdyC5FZ-bNvYchlo0g0syS72Cy2Zbvh4PsvUXDNRoc9XNBPaKouda6vofoOzfP912NhSs',title:'Turf 2 — Night Match',tag:'Turf & Lights',category:'turf'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrCl_Mcoa46rqBMbhn7dIepAYiuKSxee8jt_8W4Esa__OjADjTcz48qhM6OIjVRIu2wAiZfS3ZwC6zZGtQPbeMdsi17GODzpT_2X_t7ZRbrumgozBpJmGoGNZ9u8C2RX_PidkbzEXr57dLcMuqML87g9dV7vRVUaORo2Mhq-FA9wdoA_yM4R0JuyUU1TuzM7sBbwawsEdmSr4Q1OA6VJdw1uuQX5g-1yQ4hf9xfTG_jwrWEbBGIsilkJLGWPIHns',title:'Clubhouse & Walkthrough',tag:'Facilities',category:'facilities'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrDshbF48qIP81fZPHGgFAdjTwijmKW9HwLEeAW6gYmp4WeLccTrUpUCXKupUJpDMtMyJBYTqGsLDTkQ6Ai4lGr243uv1UhMNpxbEc0w7v6EKy4tak4reSJx5nYLaYtzbcH8Ry06sULtn-GiT4Mxqo2zZJwew8Z6JBp-cgbjocoS94LoML2LlYJsUi92K7aAXvR9MBAgO1T0JYJ8hHVTr3x6ZiQyr9bNarIlBBFTbwe6cgdsZbx905pbdpe8',title:'TMC Refreshment Cafe',tag:'Facilities',category:'facilities'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrAKG9rrQ0dt566YWrawufmEK5SLrIy04RfggfpjTbRjgJyoR4bBYvcy0yyzDjNYPte7ypt12T-ZaKzGwjKzAPnvMTOXdeizJ4dYuuy_ky2LgnhpCAkJpDk8yUnFqmquGMShJ-rGorUsxk_wJWoWQehFve-7ZBV-qRuD7KOHsKjrSBpUS3sKLE83Q190zNnff5LcKFuAup9I43A32Q6xOOVWRrLO1Ox_SJTonoZuZWT-URt4DQvOA',title:'Box Cricket Arena',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrB6MwuGSGiSxM3XPtn1ydHFvosFqxI6sPNzdK4zTVOVgzWt_it_jKJbgC016fhk2yD2Jvo32Ivt7_OiooUghwrPG0EL1sONpftkiEybbS47eWGdAViHPOlusKYPoztk8zt-GBj4IKg-E66NmHEujaAOrwNmaa7WgtyfXY1nLx0UZFRmbEjvTagJZr7tWFm1jMeHHm8JBkHvgFN8FvMqbeMBwWP-6lzx77SQvruC5E6Tcf_S87CvAmoG',title:'Football 5v5 & 7v7',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrAK6noaj_GXpqZbO6R4EXejnJXClggysJShCRwXb20NwldqZg2tWoVn11Km-utkwk1mkTR7qIuU2WCplH7cS1ZJ73Aq6ZFmLws0TJvCigNb8acmr58liXhGJn04TCXT3v1Da1wuha5B1tUIdQwMmI3a0glR6fnJwg-qNl22ce_c6dQYxM6fI64LdQZpo9HErWy_EdMCiO9AHHuKGqjVgXmage-VaSC0vyCFEGnm3mRK6HM087ynZahoDhE',title:'Basketball Court',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrBpgL5FOquGGY4L_ivjj8QjiMAnuC7oM7EF8MzmygNIiDGhW-IZdDM2ARLaYPc-VMyjsNl9fBqMFP0RZapLj16AkQposM2mcgOPs8kstMz1ylG1dPtlY-ixfVgstM70dn8rMCzF6Fw5JRNRT6o5rHbdArhJ0WoDGKSWkojKMiDL-Yh-1cZdoqwDC8Dwxa9bOx5JoETeDqKokRzqMVPC3Cf1v60M1dkIYHrsEfig_LnDS3omoVXk',title:'Lawn Tennis Court',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrBgIZd7H2-G02QvweFriVCJNiyeh7AQed-2ArJ9BaZOWVtAQNh1cIc8SMqAAfQA3eNUwhjkbu0QeSGP7e2Yr9IxPfta5fZmqSkcBbhgc7B7LM_ahKWWAhBKzLb1SA03sARiXcFF2Qg1dmNQaI1HKRLFbR4ziwPJL5KplZP7WLgNwb90RhAw96_T8t3A_fn88eooHj_SslyTXWkEKA4r7Lg4o7FdYXhh-h9zONEgUFFnVEGe4og5',title:'Hockey Turf',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrDVF05-EmSoyvP9Irde5H5cQZ5-ZdkOjUEZmA3_tfHuHM5KXlJB0uxAZY4R1_e-NiYYIiWHA_wbVsRCWmhfAGFY-DxERoWc4VOJFemLfd9jYKAwfOL2uj8dNKI_h0lbd2wcyVVa_ZOSWv0wrS6Q0H7PPdk7nVi7KCFl5vpA_PDsjvGaEJfbOBBBWNSxtfUpnbz1eoh6c4vNAghrfnMXM7tJ57TqRCzPs0gOKmSwHFt1KkSPfxR367zGK5g',title:'Volleyball Ground',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrAkVD3x6msKcEDYGjJFXP3CJP3PKCxZFo803Z4H9eEhEX9oU4iZCFiBcD2jGxeCxV5yGTEzzQSubMUZebG6_lABfcKCa1-KDKculhsFmGA8YRLelAEO8IByo4ckAQX2fX5HqAt2_4_GLmDkZIhXsJx4GMU8YbqVSWrvwXET96x3rxT7cnqqY4l7sdR5sQ3ga2Xnvc82t_aU-jRu-dWj5zxOU3XEie8VU5QnaX_PhiQ16PpkbfW_',title:'Archery Range',tag:'Sports',category:'sports'},
-{src:'https://lh3.googleusercontent.com/aida/ALJJyrCc5x88V_cZKLJk9gmf4qFopoJIxC3q9-0FVabLVDgF5Mi6Xa2Qgb4o5xUQP_JcEbUGnKGLnbLEQAVP-qdpmAKP9Y-bsOaCWe92kQNJYPKmITZT4chYRc3L1FwMlNN0XBMB0ca0wNXmO0qSh6WmJ3G8bPZjnJCdiuGEgU5vYDNe1Cma78y60VTgu0FD6MdzWPRPV6zw7euyq2vTrto4z3yUFWCsx-tVxJnr_SVl3c3xQjlVdtHi',title:'Kabaddi & Karate Zone',tag:'Sports',category:'sports'}
+
+import { useEffect, useState } from 'react';
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  Expand,
+} from 'lucide-react';
+
+type Photo = {
+  src: string;
+  title: string;
+  tag: string;
+  category: 'turf' | 'facilities' | 'sports';
+};
+
+const photos: Photo[] = [
+  {
+    src: '/images/gallery/eden-aerial.webp',
+    title: 'Aerial Stadium View',
+    tag: 'Turf & Lights',
+    category: 'turf',
+  },
+  {
+    src: '/images/gallery/turf-1-floodlit.webp',
+    title: 'Turf 1 — Floodlit Pitch',
+    tag: 'Turf & Lights',
+    category: 'turf',
+  },
+  {
+    src: '/images/gallery/turf-2-night.webp',
+    title: 'Turf 2 — Night Match',
+    tag: 'Turf & Lights',
+    category: 'turf',
+  },
+  {
+    src: '/images/gallery/clubhouse.webp',
+    title: 'Clubhouse & Walkthrough',
+    tag: 'Facilities',
+    category: 'facilities',
+  },
+  {
+    src: '/images/gallery/tmc-cafe.webp',
+    title: 'TMC Refreshment Cafe',
+    tag: 'Facilities',
+    category: 'facilities',
+  },
+  {
+    src: '/images/gallery/box-cricket.webp',
+    title: 'Box Cricket Arena',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/football-5v5.webp',
+    title: 'Football 5v5',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/basketball.webp',
+    title: 'Basketball Court',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/lawn-tennis.webp',
+    title: 'Lawn Tennis Court',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/hockey-turf.webp',
+    title: 'Hockey Turf',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/volleyball.webp',
+    title: 'Volleyball Ground',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/archery.webp',
+    title: 'Archery Range',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/kabaddi-karate.webp',
+    title: 'Kabaddi & Karate Zone',
+    tag: 'Sports',
+    category: 'sports',
+  },
 ];
-const filters=[['all','All (13)'],['turf','Turf & Lights'],['facilities','Facilities'],['sports','Sports']];
-export function GallerySection(){const [extraPhotos,setExtraPhotos]=useState<typeof photos>([]);const [active,setActive]=useState<number|null>(null);useEffect(()=>{fetch('/api/gallery').then(r=>r.json()).then(d=>{if(Array.isArray(d.images))setExtraPhotos(d.images.map((x:{src:string;title:string;tag:string;category:string})=>({src:x.src,title:x.title,tag:x.tag,category:x.category}))) }).catch(()=>{});},[]);const allPhotos=[...photos,...extraPhotos];const doubled=[...allPhotos,...allPhotos];const current=active===null?null:allPhotos[active];const step=(d:number)=>setActive(i=>i===null?null:(i+d+allPhotos.length)%allPhotos.length);return <section id="gallery" className="arena-gallery-section section-pad"><div className="arena-gallery-wrap"><div className="arena-gallery-head"><div><span className="section-kicker">12,000 SQ FT · BILASPUR</span><h2>INSIDE EDEN <em>GARDEN.</em></h2></div><p>Explore the turf, facilities and every game at Eden Garden.</p></div><div className="arena-gallery-marquee" aria-label="Eden Garden Turf photo gallery" onMouseEnter={e=>e.currentTarget.classList.add('paused')} onMouseLeave={e=>e.currentTarget.classList.remove('paused')} onFocusCapture={e=>e.currentTarget.classList.add('paused')} onBlurCapture={e=>e.currentTarget.classList.remove('paused')}><div className="arena-gallery-marquee-track">{doubled.map((photo,i)=><button type="button" className="arena-gallery-card" key={photo.title+'-'+i} onClick={()=>setActive(i%allPhotos.length)} aria-label={'View '+photo.title}><div className="arena-gallery-photo"><img src={photo.src} alt={photo.title} loading={i<allPhotos.length?'eager':'lazy'}/><span><Expand size={17}/></span></div><div className="arena-gallery-caption"><div><small>{photo.tag}</small><strong>{photo.title}</strong></div><ArrowUpRight size={18}/></div></button>)}</div></div></div>{current&&<div className="arena-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" onClick={()=>setActive(null)}><div className="arena-lightbox-panel" onClick={e=>e.stopPropagation()}><div className="arena-lightbox-head"><div><small>{current.tag}</small><strong>{current.title}</strong></div><button type="button" onClick={()=>setActive(null)} aria-label="Close preview"><X/></button></div><div className="arena-lightbox-image"><img src={current.src} alt={current.title}/><button type="button" className="prev" onClick={()=>step(-1)} aria-label="Previous image"><ChevronLeft/></button><button type="button" className="next" onClick={()=>step(1)} aria-label="Next image"><ChevronRight/></button></div></div></div>}</section>}
+
+const filters = [
+  { value: 'all', label: 'All (13)' },
+  { value: 'turf', label: 'Turf & Lights' },
+  { value: 'facilities', label: 'Facilities' },
+  { value: 'sports', label: 'Sports' },
+];
+
+export function GallerySection() {
+  const [active, setActive] = useState<number | null>(null);
+  const [filter, setFilter] = useState('all');
+  const [extraPhotos, setExtraPhotos] = useState<Photo[]>([]);
+
+  useEffect(() => {
+    fetch('/api/gallery')
+      .then((response) => {
+        if (!response.ok) throw new Error('Gallery API failed');
+        return response.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data.images)) {
+          setExtraPhotos(data.images);
+        }
+      })
+      .catch(() => {
+        // Keep the default gallery if API is unavailable.
+      });
+  }, []);
+
+  const allPhotos = [...photos, ...extraPhotos];
+
+  const filteredPhotos =
+    filter === 'all'
+      ? allPhotos
+      : allPhotos.filter((photo) => photo.category === filter);
+
+  const current = active === null ? null : filteredPhotos[active];
+
+  const changeImage = (direction: number) => {
+    if (!filteredPhotos.length) return;
+
+    setActive((previous) => {
+      if (previous === null) return 0;
+
+      return (
+        (previous + direction + filteredPhotos.length) %
+        filteredPhotos.length
+      );
+    });
+  };
+
+  const closeLightbox = () => setActive(null);
+
+  return (
+    <section
+      id="gallery"
+      className="arena-gallery-section section-pad"
+    >
+      <div className="arena-gallery-wrap">
+        <div className="arena-gallery-head">
+          <div>
+            <span className="section-kicker">
+              12,000 SQ FT · BILASPUR
+            </span>
+
+            <h2>
+              INSIDE EDEN <em>GARDEN.</em>
+            </h2>
+          </div>
+
+          <p>
+            Explore the turf, facilities and every game
+            at Eden Garden.
+          </p>
+        </div>
+
+        <div className="arena-gallery-filters">
+          {filters.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className={
+                filter === item.value ? 'active' : ''
+              }
+              onClick={() => {
+                setFilter(item.value);
+                setActive(null);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className="arena-gallery-marquee"
+          aria-label="Eden Garden Turf photo gallery"
+          onMouseEnter={(event) =>
+            event.currentTarget.classList.add('paused')
+          }
+          onMouseLeave={(event) =>
+            event.currentTarget.classList.remove('paused')
+          }
+        >
+          <div className="arena-gallery-marquee-track">
+            {[...filteredPhotos, ...filteredPhotos].map(
+              (photo, index) => (
+                <button
+                  type="button"
+                  className="arena-gallery-card"
+                  key={`${photo.title}-${index}`}
+                  onClick={() =>
+                    setActive(index % filteredPhotos.length)
+                  }
+                  aria-label={`View ${photo.title}`}
+                >
+                  <div className="arena-gallery-photo">
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      loading={index < filteredPhotos.length ? 'eager' : 'lazy'}
+                    />
+
+                    <span>
+                      <Expand size={17} />
+                    </span>
+                  </div>
+
+                  <div className="arena-gallery-caption">
+                    <div>
+                      <small>{photo.tag}</small>
+                      <strong>{photo.title}</strong>
+                    </div>
+
+                    <ArrowUpRight size={18} />
+                  </div>
+                </button>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+
+      {current && (
+        <div
+          className="arena-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery image preview"
+          onClick={closeLightbox}
+        >
+          <div
+            className="arena-lightbox-panel"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="arena-lightbox-head">
+              <div>
+                <small>{current.tag}</small>
+                <strong>{current.title}</strong>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close preview"
+              >
+                <X />
+              </button>
+            </div>
+
+            <div className="arena-lightbox-image">
+              <img src={current.src} alt={current.title} />
+
+              <button
+                type="button"
+                className="prev"
+                onClick={() => changeImage(-1)}
+                aria-label="Previous image"
+              >
+                <ChevronLeft />
+              </button>
+
+              <button
+                type="button"
+                className="next"
+                onClick={() => changeImage(1)}
+                aria-label="Next image"
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
