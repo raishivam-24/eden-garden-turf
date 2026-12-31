@@ -3020,7 +3020,18 @@ body {
 }
 
 
-/* Make the monthly packages section heading match the bold visual hierarchy. */
+/* Match Monthly Packages heading to the site's bold display-section headings. */
 .arena-packages .section-heading h2 {
-  font-weight: 700 !important;
+  margin: 10px 0 0 !important;
+  color: #14251a !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: clamp(48px, 7vw, 76px) !important;
+  font-weight: 900 !important;
+  line-height: .92 !important;
+  letter-spacing: -.025em !important;
+  text-transform: uppercase;
+}
+.arena-packages .section-heading h2 em {
+  color: #096b2d !important;
+  font-style: normal !important;
 }
