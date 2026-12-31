@@ -481,7 +481,51 @@ html,body{background:#F8FAF9!important;color:#102018}
 .booking-sports{display:flex;flex-wrap:wrap;gap:9px}
 .booking-sport{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #DCE7DF;border-radius:30px;background:#F8FAF9;color:#314638;font-size:12px;font-weight:650;transition:all .18s}
 .booking-sport span{font-size:17px}
-.booking-sport.active{background:#096B2D;border-color:#096B2D;color:#fff;box-shadow:0 5px 14px rgba(9,107,45,.16)}
+.booking-sports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.booking-sport {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid #dce7df;
+  border-radius: 999px;
+  background: #f8faf9;
+  color: #314638;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.booking-sport.active {
+  background: #096b2d;
+  border-color: #096b2d;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .booking-sports {
+    gap: 8px;
+  }
+
+  .booking-sport {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+  }
+}
 .booking-date-duration{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .booking-field{display:flex;flex-direction:column;gap:8px;color:#65766B;font-size:9px;font-weight:800;letter-spacing:.12em}
 .booking-input-icon{display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #DCE7DF;border-radius:8px;background:#fff;color:#096B2D}
@@ -2211,3 +2255,4 @@ main{background:#F8FAF9;color:#0F1A14}
     padding-inline: 12px;
   }
 }
+

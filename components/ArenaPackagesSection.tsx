@@ -1,10 +1,429 @@
+
 'use client';
+
 import Script from 'next/script';
-import {useState} from 'react';
-import {CheckCircle2,LoaderCircle,Wallet} from 'lucide-react';
-declare global{interface Window{Razorpay?:new(options:Record<string,unknown>)=>{open:()=>void;on:(event:string,cb:(response:unknown)=>void)=>void}}}
-const packages=[{id:'turf-30h',name:'Turf Monthly',hours:30,price:24000},{id:'pickleball-30h',name:'Pickleball Monthly',hours:30,price:18000},{id:'padelball-30h',name:'Padelball Monthly',hours:30,price:24000}];
-const money=(v:number)=>'₹'+v.toLocaleString('en-IN');
-export function ArenaPackagesSection(){const [name,setName]=useState(''),[phone,setPhone]=useState(''),[selected,setSelected]=useState('turf-30h'),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[paid,setPaid]=useState('');
-async function pay(){setBusy(true);setError('');try{const r=await fetch('/api/arena/packages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({packageId:selected,name,phone})});const d=await r.json();if(!r.ok)throw new Error(d.error);if(!window.Razorpay)throw new Error('Razorpay checkout is loading. Retry shortly.');const checkout=new window.Razorpay({key:d.keyId,amount:d.amount,currency:d.currency,name:'THE EDEN GARDENS',description:d.package.name+' · 30-day package',order_id:d.orderId,prefill:{name,contact:phone},theme:{color:'#096B2D'},handler:async(payment:unknown)=>{const p=payment as {razorpay_order_id:string;razorpay_payment_id:string;razorpay_signature:string};const v=await fetch('/api/arena/payments/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookingId:d.purchaseId,...p})});const result=await v.json();if(!v.ok){setError(result.error||'Payment verification failed');return}setPaid(d.package.name)}});checkout.on('payment.failed',(e:unknown)=>{const x=e as {error?:{description?:string}};setError(x.error?.description||'Payment failed')});checkout.open()}catch(e){setError(e instanceof Error?e.message:'Could not start package payment')}finally{setBusy(false)}}
-return <section className="arena-packages section-pad"><Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" onLoad={()=>setReady(true)}/><div className="section-head"><div><div className="section-kicker">SAVE WITH A MONTHLY PLAN</div><h2>30-DAY <em>PACKAGES.</em></h2></div><p>30 hours of facility time. Valid for 30 days, including Saturdays and Sundays. Full payment is required in advance. Packages are valid for 30 days; no cancellation or refund is allowed after payment.</p></div>{paid?<div className="booking-card booking-success"><CheckCircle2/><h3>PAYMENT RECEIVED</h3><p>{paid} package payment verified. The team will contact you to activate your 30-day package.</p></div>:<><div className="arena-package-grid">{packages.map(p=><button type="button" key={p.id} className={'arena-package-card '+(selected===p.id?'active':'')} onClick={()=>setSelected(p.id)}><span>{p.name}</span><strong>{money(p.price)}</strong><small>{p.hours} hours · 30 days validity · full advance payment</small></button>)}</div><div className="arena-package-checkout"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} required placeholder="Your full name"/></label><label>MOBILE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} required inputMode="tel" placeholder="10-digit mobile number"/></label><button className="booking-submit" disabled={!ready||busy||name.trim().length<2||phone.replace(/\D/g,'').slice(-10).length!==10} onClick={pay}>{busy?<LoaderCircle/>:<>Pay full package amount with Razorpay <Wallet/></>}</button>{error&&<p role="alert">{error}</p>}</div></>}</section>}
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2, LoaderCircle, ShieldCheck } from 'lucide-react';
+
+type Package = {
+  id: string;
+  name: string;
+  hours: number;
+  price: number;
+  description: string;
+};
+
+type PackageOrder = {
+  purchaseId: string;
+  orderId: string;
+  keyId: string;
+  amount: number;
+  currency: string;
+  package: Package;
+  customer: {
+    name: string;
+    phone: string;
+    email: string;
+  };
+};
+
+type RazorpayPaymentResponse = {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+};
+
+type RazorpayFailure = {
+  error?: {
+    description?: string;
+    reason?: string;
+  };
+};
+
+type RazorpayOptions = {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  prefill: {
+    name: string;
+    contact: string;
+    email: string;
+  };
+  notes: Record<string, string>;
+  theme: {
+    color: string;
+  };
+  modal: {
+    ondismiss: () => void;
+    confirm_close: boolean;
+    escape: boolean;
+    animation: boolean;
+  };
+  handler: (response: RazorpayPaymentResponse) => Promise<void>;
+};
+
+type RazorpayInstance = {
+  open: () => void;
+  on: (
+    event: 'payment.failed',
+    callback: (response: RazorpayFailure) => void
+  ) => void;
+};
+
+type RazorpayConstructor = new (
+  options: RazorpayOptions
+) => RazorpayInstance;
+
+const packages: Package[] = [
+  {
+    id: 'turf-30-hours',
+    name: 'Turf Package',
+    hours: 30,
+    price: 24000,
+    description: '30 hours of turf booking',
+  },
+  {
+    id: 'pickleball-30-hours',
+    name: 'Pickleball Package',
+    hours: 30,
+    price: 18000,
+    description: '30 hours of pickleball booking',
+  },
+  {
+    id: 'padelball-30-hours',
+    name: 'Padelball Package',
+    hours: 30,
+    price: 24000,
+    description: '30 hours of padelball booking',
+  },
+];
+
+const money = (value: number) =>
+  `₹${Number(value || 0).toLocaleString('en-IN')}`;
+
+export function ArenaPackagesSection() {
+  const [selectedPackage, setSelectedPackage] = useState<Package>(packages[0]);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+
+  const [scriptReady, setScriptReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  async function pay() {
+    setError('');
+    setSuccess('');
+
+    if (busy) return;
+
+    if (name.trim().length < 2) {
+      setError('Please enter your full name.');
+      return;
+    }
+
+    const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setError('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    if (!scriptReady) {
+      setError('Payment gateway is loading. Please try again shortly.');
+      return;
+    }
+
+    const Razorpay = (
+      window as Window & {
+        Razorpay?: RazorpayConstructor;
+      }
+    ).Razorpay;
+
+    if (!Razorpay) {
+      setError('Razorpay checkout is unavailable. Refresh and try again.');
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const response = await fetch('/api/arena/packages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          packageId: selectedPackage.id,
+          name: name.trim(),
+          phone: cleanPhone,
+          email: email.trim(),
+        }),
+      });
+
+      const data = (await response.json()) as
+        | PackageOrder
+        | { error?: string };
+
+      if (!response.ok) {
+        throw new Error(
+          'error' in data
+            ? data.error || 'Could not create payment order.'
+            : 'Could not create payment order.'
+        );
+      }
+
+      if (
+        !('orderId' in data) ||
+        !data.orderId ||
+        !data.purchaseId ||
+        !data.keyId ||
+        !Number.isFinite(Number(data.amount))
+      ) {
+        throw new Error('Payment order response is incomplete.');
+      }
+
+      const order = data;
+      let opened = false;
+
+      const checkout = new Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'THE EDEN GARDENS',
+        description: `${order.package.name} - ${order.package.hours} hours`,
+        order_id: order.orderId,
+
+        prefill: {
+          name: order.customer.name,
+          contact: order.customer.phone,
+          email: order.customer.email,
+        },
+
+        notes: {
+          purchase_id: order.purchaseId,
+          package_id: order.package.id,
+        },
+
+        theme: {
+          color: '#096B2D',
+        },
+
+        modal: {
+          ondismiss: () => {
+            setCheckoutOpen(false);
+            setBusy(false);
+          },
+          confirm_close: true,
+          escape: true,
+          animation: true,
+        },
+
+        handler: async (payment) => {
+          try {
+            const verification = await fetch(
+              '/api/arena/payments/verify',
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  bookingId: order.purchaseId,
+                  ...payment,
+                }),
+              }
+            );
+
+            const result = await verification.json();
+
+            if (!verification.ok || !result.ok) {
+              throw new Error(
+                result.error ||
+                  'Payment verification failed. Please contact the club.'
+              );
+            }
+
+            setSuccess(
+              `Payment verified successfully! Your ${order.package.name} has been purchased.`
+            );
+          } catch (verificationError) {
+            setError(
+              verificationError instanceof Error
+                ? verificationError.message
+                : 'Payment verification failed. Contact the club before retrying.'
+            );
+          } finally {
+            setCheckoutOpen(false);
+            setBusy(false);
+          }
+        },
+      });
+
+      checkout.on('payment.failed', (failure) => {
+        setError(
+          failure.error?.description ||
+            'Payment failed. Please try again.'
+        );
+        setCheckoutOpen(false);
+        setBusy(false);
+      });
+
+      setCheckoutOpen(true);
+      checkout.open();
+      opened = true;
+    } catch (paymentError) {
+      setCheckoutOpen(false);
+      setBusy(false);
+
+      setError(
+        paymentError instanceof Error
+          ? paymentError.message
+          : 'Unable to start payment. Please try again.'
+      );
+    } finally {
+      if (!checkoutOpen) {
+        // Checkout remains busy until success, failure, or dismissal.
+        // React state may not have updated synchronously here.
+      }
+    }
+  }
+
+  return (
+    <section className="arena-packages" id="packages">
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        strategy="afterInteractive"
+        onLoad={() => setScriptReady(true)}
+        onError={() => {
+          setScriptReady(false);
+          setError('Unable to load Razorpay. Please refresh the page.');
+        }}
+      />
+
+      <div className="section-container">
+        <div className="section-heading">
+          <span className="section-kicker">SAVE MORE WITH PACKAGES</span>
+          <h2>
+            MONTHLY <em>PACKAGES</em>
+          </h2>
+          <p>
+            Get 30 hours of sports facility access with a prepaid monthly
+            package.
+          </p>
+        </div>
+
+        <div className="arena-package-grid">
+          {packages.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              className={`arena-package-card ${
+                selectedPackage.id === item.id ? 'active' : ''
+              }`}
+              onClick={() => {
+                setSelectedPackage(item);
+                setError('');
+                setSuccess('');
+              }}
+            >
+              {selectedPackage.id === item.id && (
+                <CheckCircle2 size={20} />
+              )}
+
+              <span>{item.name}</span>
+              <strong>{money(item.price)}</strong>
+              <b>{item.hours} Hours</b>
+              <small>{item.description}</small>
+              <small>Validity: 30 days</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="arena-package-checkout">
+          <label>
+            FULL NAME
+            <input
+              type="text"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Enter your full name"
+              autoComplete="name"
+              disabled={busy}
+            />
+          </label>
+
+          <label>
+            MOBILE NUMBER
+            <input
+              type="tel"
+              value={phone}
+              onChange={(event) =>
+                setPhone(event.target.value.replace(/\D/g, '').slice(0, 10))
+              }
+              placeholder="10-digit mobile number"
+              autoComplete="tel"
+              maxLength={10}
+              disabled={busy}
+            />
+          </label>
+
+          <label>
+            EMAIL ADDRESS
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Email address"
+              autoComplete="email"
+              disabled={busy}
+            />
+          </label>
+
+          <button
+            type="button"
+            className="booking-submit"
+            onClick={pay}
+            disabled={busy || !scriptReady}
+          >
+            {busy ? (
+              <>
+                <LoaderCircle size={17} className="animate-spin" />
+                {checkoutOpen ? 'Payment in progress...' : 'Please wait...'}
+              </>
+            ) : (
+              <>
+                Pay {money(selectedPackage.price)}
+                <ArrowRight size={18} />
+              </>
+            )}
+          </button>
+        </div>
+
+        {error && (
+          <p role="alert" className="booking-error">
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <p role="status" className="booking-success-message">
+            <CheckCircle2 size={18} />
+            {success}
+          </p>
+        )}
+
+        <p className="booking-muted">
+          <ShieldCheck size={15} />
+          Full payment in advance. Package validity is 30 days.
+          No cancellation or refund after purchase.
+        </p>
+      </div>
+    </section>
+  );
+}
