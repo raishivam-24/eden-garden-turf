@@ -1984,3 +1984,230 @@ main{background:#F8FAF9;color:#0F1A14}
     grid-column: auto;
   }
 }
+
+
+/* Final mobile layout corrections — keep the existing hero/3D scene untouched */
+@media (max-width: 640px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main,
+  main > section,
+  .section-pad,
+  .inline-booking-section,
+  .eden-site-footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sports-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sport-card {
+    min-width: 0;
+    padding: 16px 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .sport-card h3 {
+    font-size: clamp(19px, 5.5vw, 25px);
+    overflow-wrap: anywhere;
+  }
+
+  .sport-card a {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .eden-feature-strip {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .inline-booking-section {
+    padding: 58px 14px;
+  }
+
+  .inline-booking-heading {
+    min-width: 0;
+    margin-inline: 4px;
+  }
+
+  .inline-booking-heading h2 {
+    font-size: clamp(38px, 11vw, 56px);
+    overflow-wrap: anywhere;
+  }
+
+  .booking-card {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+  }
+
+  .booking-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .booking-step,
+  .booking-step-title,
+  .booking-detail-grid,
+  .booking-date-duration {
+    min-width: 0;
+  }
+
+  .booking-step-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .booking-step-title h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .booking-sports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-sport {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-duration {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .booking-duration button {
+    flex: 1 0 38px;
+  }
+
+  .booking-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .booking-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-field,
+  .booking-field input,
+  .booking-input-icon {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .booking-ticket {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .booking-ticket > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-submit,
+  .booking-secondary {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .arena-package-grid,
+  .arena-package-checkout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena-package-card,
+  .arena-package-checkout label,
+  .arena-package-checkout input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .eden-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eden-contact-people,
+  .eden-contact-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eden-contact-person {
+    min-width: 0;
+  }
+
+  .eden-contact-person-info strong,
+  .eden-contact-person-info small {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .eden-map-card {
+    min-width: 0;
+  }
+
+  .eden-map-card iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .eden-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .eden-footer-brand,
+  .eden-footer-column,
+  .eden-footer-location {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .eden-footer-bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .events-page .eden-events-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .events-page .eden-events-copy,
+  .events-page .eden-events-contact {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .sports-grid,
+  .booking-sports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-pad {
+    padding-inline: 16px;
+  }
+
+  .inline-booking-section {
+    padding-inline: 10px;
+  }
+
+  .booking-card {
+    padding-inline: 12px;
+  }
+}
