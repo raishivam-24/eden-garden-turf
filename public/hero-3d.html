@@ -279,6 +279,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const camera = new THREE.PerspectiveCamera(44, canvas.offsetWidth / Math.max(canvas.offsetHeight, 1), 0.1, 220);
       camera.position.set(0, 22, 34);
+      // Rotate the mobile overhead camera so the pitch's long axis runs vertically
+      // in portrait screens. Desktop keeps the original camera orientation.
+      if (mobileTopView) camera.up.set(1, 0, 0);
 
       scene.add(new THREE.AmbientLight(0xdcfce7, 1.9));
       const mainLight = new THREE.DirectionalLight(0xffffff, 2.2);
