@@ -2988,3 +2988,33 @@ body {
   .booking-ticket { grid-template-columns: 1fr; padding: 15px; }
   .booking-submit { min-height: 52px; font-size: 13px; }
 }
+
+
+/* FIX: allow the 3D configurator iframe to grow to its measured content height.
+   The old 540px mobile section height was clipping the lower configurator cards. */
+.turf-3d-section {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  line-height: normal !important;
+}
+.turf-3d-frame {
+  display: block;
+  height: auto;
+  min-height: 700px;
+  max-height: none;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .turf-3d-section {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .turf-3d-frame {
+    width: 100%;
+    min-height: 1180px;
+    max-height: none;
+  }
+}
