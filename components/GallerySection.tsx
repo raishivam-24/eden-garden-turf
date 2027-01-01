@@ -163,13 +163,16 @@ export function GallerySection() {
             </span>
 
             <h2>
-              INSIDE EDEN <em>GARDEN.</em>
+              ONE DESTINATION.
+              <br />
+              <em>EVERY GAME.</em>
             </h2>
           </div>
 
           <p>
-            Explore the turf, facilities and every game
-            at Eden Garden.
+            Discover premium sports facilities, floodlit turfs and
+            dedicated courts. Play your favourite game, bring your
+            team together and experience more at The Eden Gardens.
           </p>
         </div>
 
