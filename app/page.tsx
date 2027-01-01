@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import {
-  ArrowDown,
   ArrowUpRight,
   MessageCircle,
   MapPin,
@@ -12,7 +11,6 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-import { StadiumScene } from '@/components/StadiumScene';
 import { Turf3DView } from '@/components/Turf3DView';
 import { ArenaBookingSection } from '@/components/ArenaBookingSection';
 import { ArenaPackagesSection } from '@/components/ArenaPackagesSection';
@@ -98,32 +96,6 @@ export default function Home() {
 
   return (
     <main ref={root}>
-      <section className="hero">
-        <div className="hero-scene">
-          <StadiumScene />
-        </div>
-        <div className="hero-shade" />
-
-        <div className="hero-copy">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-          >
-            A whole world of sport, energy and good times — all under one roof.
-          </motion.p>
-
-          <div className="hero-actions">
-            <a href="#sports" className="button button-outline">
-              Explore the turf <ArrowDown size={17} />
-            </a>
-            <Link href="/book" className="button button-lime">
-              Book now <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <GallerySection />
 
       <div
