@@ -437,7 +437,38 @@ html,body{background:#F8FAF9!important;color:#102018}
 }
 .turf-3d-heading h2 em{color:#096B2D;font-style:normal}
 .turf-3d-heading p{margin:0 0 4px;color:#617268;font-size:14px;line-height:1.8;max-width:420px}
-.turf-3d-frame{display:block;width:100%;max-width:100%;border:0;background:#F8FAF9;overflow:hidden;transition:height .15s ease}
+
+/* 3D configurator — remove unnecessary reserved space */
+.turf-3d-section {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.turf-3d-frame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  min-height: 0 !important;
+  max-height: none !important;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .turf-3d-frame {
+    height: 1050px;
+  }
+}
+.turf-3d-frame {
+  min-height: 700px;
+}
+
+@media (max-width: 640px) {
+  .turf-3d-frame {
+    min-height: 1180px;
+  }
+}
 @media(max-width:700px){
  .turf-3d-heading{grid-template-columns:1fr;row-gap:14px;padding-bottom:16px!important}
  .turf-3d-heading h2{font-size:48px}
@@ -3017,4 +3048,160 @@ body {
     min-height: 1180px;
     max-height: none;
   }
+}
+
+
+
+/* =========================================
+   EDEN GARDENS - GALLERY HEADER REFINEMENT
+   Background intentionally unchanged
+========================================= */
+
+.arena-gallery-section {
+  padding-top: 105px !important;
+  padding-bottom: 65px !important;
+}
+
+.arena-gallery-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  align-items: center !important;
+  gap: 60px;
+  padding: 0 clamp(32px, 6vw, 100px);
+  margin: 0 0 34px !important;
+  overflow: visible !important;
+}
+
+.arena-gallery-head h2 {
+  max-width: 780px;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: clamp(58px, 6.1vw, 88px) !important;
+  font-weight: 900 !important;
+  line-height: .96 !important;
+  letter-spacing: -.035em !important;
+  text-align: left !important;
+  overflow: visible !important;
+}
+
+.arena-gallery-head h2 em {
+  font-style: normal !important;
+}
+
+.arena-gallery-head > p {
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  font-weight: 450 !important;
+  text-align: left !important;
+}
+
+.arena-gallery-filters {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 12px !important;
+  padding: 0 clamp(32px, 6vw, 100px);
+  margin: 0 0 30px !important;
+}
+
+.arena-gallery-filters button {
+  min-height: 44px !important;
+  padding: 0 23px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  transition: transform .2s ease;
+}
+
+.arena-gallery-filters button:hover {
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .arena-gallery-section {
+    padding-top: 85px !important;
+  }
+
+  .arena-gallery-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .arena-gallery-head h2 {
+    font-size: clamp(55px, 9vw, 76px) !important;
+  }
+
+  .arena-gallery-head > p {
+    justify-self: start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .arena-gallery-section {
+    padding-top: 65px !important;
+    padding-bottom: 45px !important;
+  }
+
+  .arena-gallery-head {
+    padding: 0 20px;
+    gap: 15px;
+    margin-bottom: 24px !important;
+  }
+
+  .arena-gallery-head h2 {
+    font-size: clamp(46px, 11.5vw, 65px) !important;
+    line-height: .98 !important;
+  }
+
+  .arena-gallery-head > p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+
+  .arena-gallery-filters {
+    padding: 0 20px;
+    gap: 8px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .arena-gallery-filters button {
+    min-height: 39px !important;
+    padding: 0 15px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Monthly Packages heading */
+.arena-packages .section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: clamp(46px, 5.5vw, 72px) !important;
+  font-weight: 900 !important;
+  line-height: .95 !important;
+  letter-spacing: -.025em !important;
+  text-transform: uppercase;
+  color: #14251a !important;
+  margin: 10px 0 14px !important;
+}
+
+.arena-packages .section-heading h2 em {
+  color: #0F5C45 !important;
+  font-style: normal !important;
+}
+
+/* Hide gallery header description and divider */
+.arena-gallery-head > p {
+  display: none !important;
+}
+
+.arena-gallery-head {
+  grid-template-columns: 1fr !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
 }
