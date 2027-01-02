@@ -17,89 +17,73 @@ type Photo = {
   category: 'turf' | 'facilities' | 'sports';
 };
 
+
 const photos: Photo[] = [
   {
-    src: '/images/gallery/eden-aerial.webp',
-    title: 'Aerial Stadium View',
+    src: '/images/gallery/originals/eden-gardens-01.jpg',
+    title: 'Floodlit Turf Ground',
     tag: 'Turf & Lights',
     category: 'turf',
   },
   {
-    src: '/images/gallery/turf-1-floodlit.webp',
-    title: 'Turf 1 — Floodlit Pitch',
-    tag: 'Turf & Lights',
-    category: 'turf',
+    src: '/images/gallery/originals/eden-gardens-02.jpg',
+    title: 'Live Sports at Eden',
+    tag: 'Sports',
+    category: 'sports',
   },
   {
-    src: '/images/gallery/turf-2-night.webp',
-    title: 'Turf 2 — Night Match',
-    tag: 'Turf & Lights',
-    category: 'turf',
-  },
-  {
-    src: '/images/gallery/clubhouse.webp',
-    title: 'Clubhouse & Walkthrough',
+    src: '/images/gallery/originals/eden-gardens-03.jpg',
+    title: 'The Multi Sports Club',
     tag: 'Facilities',
     category: 'facilities',
   },
   {
-    src: '/images/gallery/tmc-cafe.webp',
-    title: 'TMC Refreshment Cafe',
+    src: '/images/gallery/originals/eden-gardens-04.jpg',
+    title: 'Football Match',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/originals/eden-gardens-05.jpg',
+    title: 'Cricket Practice',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/originals/eden-gardens-06.jpg',
+    title: 'Night Turf & Floodlights',
+    tag: 'Turf & Lights',
+    category: 'turf',
+  },
+  {
+    src: '/images/gallery/originals/eden-gardens-07.jpg',
+    title: 'Team at Eden Gardens',
+    tag: 'Sports',
+    category: 'sports',
+  },
+  {
+    src: '/images/gallery/originals/eden-gardens-08.jpg',
+    title: 'Celebrations at Eden',
     tag: 'Facilities',
     category: 'facilities',
   },
   {
-    src: '/images/gallery/box-cricket.webp',
-    title: 'Box Cricket Arena',
-    tag: 'Sports',
-    category: 'sports',
+    src: '/images/gallery/originals/eden-gardens-09.jpg',
+    title: 'Club Celebrations',
+    tag: 'Facilities',
+    category: 'facilities',
   },
   {
-    src: '/images/gallery/football-5v5.webp',
-    title: 'Football 5v5',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/basketball.webp',
-    title: 'Basketball Court',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/lawn-tennis.webp',
-    title: 'Lawn Tennis Court',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/hockey-turf.webp',
-    title: 'Hockey Turf',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/volleyball.webp',
-    title: 'Volleyball Ground',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/archery.webp',
-    title: 'Archery Range',
-    tag: 'Sports',
-    category: 'sports',
-  },
-  {
-    src: '/images/gallery/kabaddi-karate.webp',
-    title: 'Kabaddi & Karate Zone',
+    src: '/images/gallery/originals/eden-gardens-10.jpg',
+    title: 'Sports Team Gathering',
     tag: 'Sports',
     category: 'sports',
   },
 ];
 
+
 const filters = [
-  { value: 'all', label: 'All (13)' },
+  { value: 'all', label: 'All (10)' },
   { value: 'turf', label: 'Turf & Lights' },
   { value: 'facilities', label: 'Facilities' },
   { value: 'sports', label: 'Sports' },

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export function Turf3DView() {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [height, setHeight] = useState(1450);
+  const [height, setHeight] = useState(700);
 
   useEffect(() => {
     const updateHeight = (event: MessageEvent) => {

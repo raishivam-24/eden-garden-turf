@@ -77,29 +77,31 @@ type RazorpayConstructor = new (
   options: RazorpayOptions
 ) => RazorpayInstance;
 
+
 const packages: Package[] = [
   {
-    id: 'turf-30-hours',
+    id: 'turf-30h',
     name: 'Turf Package',
     hours: 30,
     price: 24000,
     description: '30 hours of turf booking',
   },
   {
-    id: 'pickleball-30-hours',
+    id: 'pickleball-30h',
     name: 'Pickleball Package',
     hours: 30,
     price: 18000,
     description: '30 hours of pickleball booking',
   },
   {
-    id: 'padelball-30-hours',
+    id: 'padelball-30h',
     name: 'Padelball Package',
     hours: 30,
     price: 24000,
     description: '30 hours of padelball booking',
   },
 ];
+
 
 const money = (value: number) =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
