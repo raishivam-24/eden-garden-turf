@@ -553,8 +553,9 @@ checkout.on('payment.failed', async (failure) => {
     );
   }
 
+  
   return (
-    <form className="booking-card" onSubmit={submit}>
+    <form className="arena-booking-layout" onSubmit={submit}>
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="afterInteractive"
@@ -565,236 +566,291 @@ checkout.on('payment.failed', async (failure) => {
         }}
       />
 
-      <div className="booking-topline">
-        <span>● ONLINE FACILITY BOOKINGS</span>
-        <b>OPEN 24 HOURS · 7 DAYS</b>
-      </div>
-
-      <section className="booking-step">
-  <div className="booking-step-title">
-    <span>01</span>
-    <div>
-      <h3>Choose your facility</h3>
-      <p>Select the area you want to book.</p>
-    </div>
-  </div>
-
-  <div className="booking-sports">
-    {facilities.map((f) => (
-      <button
-        type="button"
-        key={f.id}
-        className={`booking-sport ${facility === f.id ? "active" : ""}`}
-        onClick={() => setFacility(f.id)}
-      >
-        {f.label}
-      </button>
-    ))}
-  </div>
-
-  <p className="booking-muted">
-    Pickleball has 3 independent courts. Ground Day and Ground Night
-    are separate booking options and share the same physical Ground 1.
-    All facilities operate 24 hours.
-  </p>
-</section>
-
-      <section className="booking-step">
-        <div className="booking-step-title">
-          <span>02</span>
+      <div className="arena-booking-main">
+        <div className="arena-booking-heading">
           <div>
-            <h3>Choose your sport</h3>
-            <p>Available sports for {selected.label}.</p>
+            <span className="arena-eyebrow">EDEN GARDENS · RESERVATIONS</span>
+            <h2>Book your <em>game.</em></h2>
+            <p>Choose your facility, select a time and secure your session.</p>
           </div>
+          <span className="arena-live">
+            <i /> LIVE AVAILABILITY
+          </span>
         </div>
 
-        <div className="booking-sports">
-          {selected.sports.map((item) => (
-            <button
-              type="button"
-              key={item}
-              className={`booking-sport ${
-                sport === item ? 'active' : ''
-              }`}
-              onClick={() => setSport(item)}
-            >
-              {item}
-              {sport === item && <CheckCircle2 size={16} />}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="booking-step">
-        <div className="booking-step-title">
-          <span>03</span>
-          <div>
-            <h3>Date, duration & time</h3>
-            <p>Check live availability across all 24 hours.</p>
-          </div>
-        </div>
-
-        <div className="booking-date-duration">
-          <label className="booking-field">
-            BOOKING DATE
-            <div className="booking-input-icon">
-              <CalendarDays />
-              <input
-                type="date"
-                min={today()}
-                value={date}
-                onChange={(event) => setDate(event.target.value)}
-                required
-              />
-            </div>
-          </label>
-
-          <div className="booking-field">
-            <span>DURATION</span>
-            <div className="booking-duration">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((value) => (
-                <button
-                  type="button"
-                  key={value}
-                  className={hours === value ? 'active' : ''}
-                  onClick={() => setHours(value)}
-                >
-                  {value}h
-                </button>
-              ))}
+        <section className="arena-step">
+          <div className="arena-step-title">
+            <span>01</span>
+            <div>
+              <h3>Select facility</h3>
+              <p>Choose the facility you want to reserve.</p>
             </div>
           </div>
-        </div>
 
-        <div className="booking-slot-head">
-          <b>AVAILABLE START TIMES</b>
-          <small>
-            <Clock3 size={13} /> 24-hour operation
-          </small>
-        </div>
-
-        <div className="booking-slot-legend">
-          <span>
-            <i className="available-dot" /> Available
-          </span>
-          <span>
-            <i className="selected-dot" /> Selected
-          </span>
-          <span>
-            <i className="booked-dot" /> Booked
-          </span>
-        </div>
-
-        {loading ? (
-          <div className="booking-loading">
-            <LoaderCircle className="spin" />
-            Checking availability…
-          </div>
-        ) : (
-          <div className="booking-slots">
-            {slots.map((item) => (
+          <div className="arena-facility-grid">
+            {facilities.map((f) => (
               <button
                 type="button"
-                key={item.startTime}
-                disabled={!item.available}
-                className={`booking-slot ${
-                  !item.available ? 'booked ' : ''
-                }${slot === item.startTime ? 'selected' : ''}`}
-                onClick={() => setSlot(item.startTime)}
+                key={f.id}
+                className={`arena-choice ${facility === f.id ? 'active' : ''}`}
+                onClick={() => setFacility(f.id)}
               >
-                {timeLabel(item.startTime)}
+                <span>{f.label}</span>
+                {facility === f.id && <CheckCircle2 size={17} />}
               </button>
             ))}
           </div>
-        )}
 
-        {!loading && !available.length && (
-          <p className="booking-muted">
-            No slots available. Choose another date or duration.
+          <p className="arena-note">
+            Pickleball has 3 independent courts. Ground Day and Ground Night
+            are separate booking options and share the same physical Ground 1.
+            All facilities operate 24 hours.
           </p>
-        )}
-      </section>
+        </section>
 
-      <section className="booking-step">
-        <div className="booking-step-title">
-          <span>04</span>
-          <div>
-            <h3>Your details</h3>
-            <p>Enter your details for booking confirmation.</p>
+        <section className="arena-step">
+          <div className="arena-step-title">
+            <span>02</span>
+            <div>
+              <h3>Select sport</h3>
+              <p>Available sports for {selected.label}.</p>
+            </div>
+          </div>
+
+          <div className="arena-choice-row">
+            {selected.sports.map((item) => (
+              <button
+                type="button"
+                key={item}
+                className={`arena-choice ${sport === item ? 'active' : ''}`}
+                onClick={() => setSport(item)}
+              >
+                {item}
+                {sport === item && <CheckCircle2 size={17} />}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="arena-step">
+          <div className="arena-step-title">
+            <span>03</span>
+            <div>
+              <h3>Date & time</h3>
+              <p>Check live availability across all 24 hours.</p>
+            </div>
+          </div>
+
+          <div className="arena-date-grid">
+            <label className="arena-field">
+              <span>BOOKING DATE</span>
+              <div className="arena-input-wrap">
+                <CalendarDays size={18} />
+                <input
+                  type="date"
+                  min={today()}
+                  value={date}
+                  onChange={(event) => setDate(event.target.value)}
+                  required
+                />
+              </div>
+            </label>
+
+            <div className="arena-field">
+              <span>DURATION</span>
+              <select
+                value={hours}
+                onChange={(event) => setHours(Number(event.target.value))}
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((value) => (
+                  <option key={value} value={value}>
+                    {value} hour{value > 1 ? 's' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="arena-slot-heading">
+            <b>SELECT START TIME (IST)</b>
+            <span><Clock3 size={14} /> 24-hour operation</span>
+          </div>
+
+          <div className="arena-slot-legend">
+            <span><i className="arena-dot available" /> Available</span>
+            <span><i className="arena-dot selected" /> Selected</span>
+            <span><i className="arena-dot booked" /> Unavailable</span>
+          </div>
+
+          {loading ? (
+            <div className="arena-loading">
+              <LoaderCircle className="spin" />
+              Checking availability...
+            </div>
+          ) : (
+            <div className="arena-slot-grid">
+              {slots.map((item) => (
+                <button
+                  type="button"
+                  key={item.startTime}
+                  disabled={!item.available}
+                  className={`arena-time ${
+                    !item.available ? 'booked' : ''
+                  } ${slot === item.startTime ? 'active' : ''}`}
+                  onClick={() => setSlot(item.startTime)}
+                >
+                  {timeLabel(item.startTime)}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {!loading && !available.length && (
+            <p className="arena-note">
+              No slots available. Choose another date or duration.
+            </p>
+          )}
+        </section>
+
+        <section className="arena-step">
+          <div className="arena-step-title">
+            <span>04</span>
+            <div>
+              <h3>Your details</h3>
+              <p>Enter your details for booking confirmation.</p>
+            </div>
+          </div>
+
+          <div className="arena-customer-grid">
+            <label className="arena-field">
+              <span>FULL NAME</span>
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                minLength={2}
+                maxLength={120}
+                required
+                placeholder="Your full name"
+              />
+            </label>
+
+            <label className="arena-field">
+              <span>MOBILE NUMBER</span>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(event) =>
+                  setPhone(event.target.value.replace(/\D/g, '').slice(0, 10))
+                }
+                inputMode="numeric"
+                maxLength={10}
+                required
+                placeholder="10-digit mobile number"
+              />
+            </label>
+
+            <label className="arena-field arena-email-field">
+              <span>EMAIL (OPTIONAL)</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                maxLength={254}
+                placeholder="you@example.com"
+              />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside className="arena-summary">
+        <div className="arena-summary-top">
+          <span>YOUR MATCH PASS</span>
+          <span>EDEN / 01</span>
+        </div>
+
+        <div className="arena-summary-card">
+          <span className="arena-summary-label">RESERVATION SUMMARY</span>
+          <h3>{sport}</h3>
+
+          <div className="arena-summary-line">
+            <span>Facility</span>
+            <b>{selected.label}</b>
+          </div>
+          <div className="arena-summary-line">
+            <span>Unit</span>
+            <b>{selected.units}</b>
+          </div>
+          <div className="arena-summary-line">
+            <span>Date</span>
+            <b>{dateLabel(date)}</b>
+          </div>
+          <div className="arena-summary-line">
+            <span>Time</span>
+            <b>{slot ? timeLabel(slot) : 'Select a time'}</b>
+          </div>
+          <div className="arena-summary-line">
+            <span>Duration</span>
+            <b>{hours} hour{hours > 1 ? 's' : ''}</b>
+          </div>
+
+          <div className="arena-summary-total">
+            <span>ESTIMATED TOTAL</span>
+            <strong>{money(total)}</strong>
+          </div>
+
+          <div className="arena-summary-payment">
+            <div>
+              <span>Advance ({advancePercent}%)</span>
+              <b>{money(advance)}</b>
+            </div>
+            <div>
+              <span>Remaining balance</span>
+              <b>{money(Math.max(0, total - advance))}</b>
+            </div>
           </div>
         </div>
 
-        <div className="booking-detail-grid">
-          <label className="booking-field">
-            FULL NAME
-            <input
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              minLength={2}
-              maxLength={120}
-              required
-              placeholder="Your full name"
-            />
-          </label>
-
-          <label className="booking-field">
-            MOBILE NUMBER
-            <input
-              type="tel"
-              value={phone}
-              onChange={(event) =>
-                setPhone(event.target.value.replace(/\D/g, '').slice(0, 10))
-              }
-              inputMode="numeric"
-              maxLength={10}
-              required
-              placeholder="10-digit mobile number"
-            />
-          </label>
-
-          <label className="booking-field">
-            EMAIL (OPTIONAL)
-            <input
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              maxLength={254}
-              placeholder="you@example.com"
-            />
-          </label>
+        <div className="arena-summary-availability">
+          <span><i /> {available.length} AVAILABLE SLOTS</span>
+          <span>{loading ? 'Checking...' : 'LIVE STATUS'}</span>
         </div>
-      </section>
 
-      {error && <div className="booking-error">{error}</div>}
+        {error && <div className="arena-error">{error}</div>}
 
-      <button
-        className="booking-submit"
-        type="submit"
-        disabled={
-          paying ||
-          loading ||
-          !slot ||
-          !scriptReady ||
-          !rate
-        }
-      >
-        {paying ? (
-          <>
-            <LoaderCircle className="spin" />
-            Payment window open…
-          </>
-        ) : (
-          <>
-            Pay {money(advance)} advance with Razorpay <Wallet />
-          </>
-        )}
-      </button>
+        <button
+          className="arena-confirm-button"
+          type="submit"
+          disabled={
+            paying ||
+            loading ||
+            !slot ||
+            !scriptReady ||
+            !rate
+          }
+        >
+          {paying ? (
+            <>
+              <LoaderCircle className="spin" />
+              Payment window open...
+            </>
+          ) : (
+            <>
+              CONFIRM BOOKING
+              <ArrowRight size={19} />
+            </>
+          )}
+        </button>
 
-      <p className="booking-disclaimer">
-        <ShieldCheck size={14} />
-        Booking is confirmed only after successful payment verification.
-        Remaining balance is payable at the venue.
-      </p>
+        <p className="arena-payment-note">
+          <ShieldCheck size={15} />
+          Pay {money(advance)} advance securely with Razorpay.
+        </p>
+        <p className="arena-payment-note">
+          Remaining balance is payable at the venue.
+        </p>
+      </aside>
     </form>
   );
+
 }

@@ -111,34 +111,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     if (globalThis.tailwind && globalThis.tailwind.config && globalThis.tailwind.config.theme && globalThis.tailwind.config.theme.extend) {
       Object.assign(globalThis.tailwind.config.theme.extend.colors, {
-        'primary': '#096B2D',
-        'on-primary': '#FFFFFF',
-        'primary-container': '#DCFCE7',
-        'on-primary-container': '#064E23',
-        'secondary': '#0B5D56',
-        'on-secondary': '#FFFFFF',
-        'secondary-container': '#CCFBF1',
-        'on-secondary-container': '#115E59',
-        'tertiary': '#B45309',
-        'on-tertiary': '#FFFFFF',
-        'background': '#F8FAF9',
-        'on-background': '#0F1A14',
-        'surface': '#F8FAF9',
-        'surface-dim': '#EEF3F0',
-        'surface-bright': '#FFFFFF',
-        'surface-container-lowest': '#FFFFFF',
-        'surface-container-low': '#FFFFFF',
-        'surface-container': '#F2F6F3',
-        'surface-container-high': '#E6EEE9',
-        'surface-container-highest': '#DAE5DE',
-        'on-surface': '#0F1A14',
-        'surface-variant': '#E2EAE5',
-        'on-surface-variant': '#425449',
-        'outline': '#64786B',
-        'outline-variant': '#CBD8D0',
-        'inverse-surface': '#0F1A14',
-        'inverse-on-surface': '#F8FAF9',
-        'inverse-primary': '#22FF66'
+        'primary': '#C6FF35',
+        'on-primary': '#08291F',
+        'primary-container': '#174B35',
+        'on-primary-container': '#E5FFE9',
+        'secondary': '#65D99B',
+        'on-secondary': '#062F24',
+        'secondary-container': '#15583F',
+        'on-secondary-container': '#D6FFE8',
+        'tertiary': '#F2C879',
+        'on-tertiary': '#241800',
+        'background': '#062F24',
+        'on-background': '#F3F8F4',
+        'surface': '#062F24',
+        'surface-dim': '#04251C',
+        'surface-bright': '#174B35',
+        'surface-container-lowest': '#08291F',
+        'surface-container-low': '#0B382A',
+        'surface-container': '#104431',
+        'surface-container-high': '#17513C',
+        'surface-container-highest': '#205C45',
+        'on-surface': '#F3F8F4',
+        'surface-variant': '#245B45',
+        'on-surface-variant': '#C2D8CA',
+        'outline': '#8AAE98',
+        'outline-variant': '#376B50',
+        'inverse-surface': '#F3F8F4',
+        'inverse-on-surface': '#062F24',
+        'inverse-primary': '#096B2D'
       });
     }
   </script>
@@ -157,6 +157,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+
     .beacon-ping { position: relative; }
     .beacon-ping::after {
       content: '';
@@ -171,48 +172,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0% { transform: scale(0.9); opacity: 0.75; }
       75%, 100% { transform: scale(2.1); opacity: 0; }
     }
-  
-    /* Mobile layout: single parent-page scroll, no iframe-internal scrollbar */
-    @media (max-width: 640px) {
-      html, body {
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        overflow-x: hidden;
-        overflow-y: hidden;
-      }
-      #pitch-studio {
-        min-height: 0 !important;
-        height: auto !important;
-        padding: 12px 0 !important;
-      }
-      #pitch-studio > .max-w-7xl { gap: 16px !important; }
-      #pitch-studio .grid.grid-cols-1.lg\:grid-cols-12 { gap: 14px !important; }
-      #pitch-studio canvas#configurator-3d-canvas {
-        width: 100% !important;
-        height: 300px !important;
-        display: block !important;
-      }
-      #pitch-studio .relative.rounded-xl { min-height: 300px !important; }
-      #pitch-studio .lg\:col-span-7 { gap: 12px !important; }
-      #pitch-studio .lg\:col-span-5 {
-        padding: 16px !important;
-        gap: 16px !important;
-      }
-      #pitch-studio .grid.grid-cols-2 { gap: 8px !important; }
-      #pitch-studio button {
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-    }
 
-  
-
-    /* =============================================
-       EDEN GARDEN — RESPONSIVE EMBEDDED CONFIGURATOR
-       Parent page owns vertical scrolling; iframe reports
-       its complete content height to the parent.
-    ============================================= */
+    /* Eden Gardens dark emerald configurator theme */
     html, body {
       width: 100%;
       height: auto !important;
@@ -220,6 +181,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       margin: 0;
       overflow-x: hidden !important;
       overflow-y: hidden !important;
+      background: #062F24 !important;
+      color: #F3F8F4 !important;
     }
 
     #pitch-studio {
@@ -227,48 +190,140 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       height: auto !important;
       min-height: 0 !important;
       overflow: visible !important;
-      padding-top: 18px !important;
-      padding-bottom: 28px !important;
+      padding: 24px 0 32px !important;
+      background: #062F24 !important;
+      color: #F3F8F4 !important;
     }
 
     #pitch-studio > .max-w-7xl {
       width: 100%;
       height: auto !important;
       min-height: 0 !important;
-      gap: 24px !important;
+      gap: 28px !important;
     }
 
-    #pitch-studio .grid.grid-cols-1.lg\:grid-cols-12 {
-      height: auto !important;
-      min-height: 0 !important;
-      align-items: start !important;
-    }
+    #pitch-studio h1, #pitch-studio h2, #pitch-studio h3,
+    #pitch-studio strong { color: #F3F8F4 !important; }
+    #pitch-studio p, #pitch-studio label { color: #C2D8CA !important; }
+    #pitch-studio .text-primary { color: #C6FF35 !important; }
+    #pitch-studio .text-on-surface,
+    #pitch-studio .text-on-background { color: #F3F8F4 !important; }
+    #pitch-studio .text-on-surface-variant { color: #C2D8CA !important; }
 
-    #pitch-studio .lg\:col-span-7,
-    #pitch-studio .lg\:col-span-5 {
-      min-width: 0;
-      height: auto !important;
-      min-height: 0 !important;
-      overflow: visible !important;
+    #pitch-studio .relative.rounded-xl {
+      background: #0B382A !important;
+      border: 1px solid #376B50 !important;
+      border-radius: 18px !important;
+      overflow: hidden;
     }
 
     #pitch-studio canvas#configurator-3d-canvas {
       display: block;
       width: 100% !important;
       height: 480px !important;
+      background: #0B382A !important;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #pitch-studio canvas#configurator-3d-canvas:active { cursor: grabbing; }
+
+    #pitch-studio #cfg-hud-spec { color: #F3F8F4 !important; }
+    #pitch-studio .bg-surface-container-lowest\/90 {
+      background: rgba(6, 47, 36, 0.94) !important;
+      border-color: #65D99B !important;
+    }
+
+    #pitch-studio .bg-surface-container-low { background: #0B382A !important; }
+    #pitch-studio .border-outline-variant,
+    #pitch-studio .border-outline-variant\/70,
+    #pitch-studio .border-outline-variant\/80 { border-color: #376B50 !important; }
+
+    #pitch-studio .lg\:col-span-5 {
+      background: #0B382A !important;
+      border: 1px solid #376B50 !important;
+      border-radius: 18px !important;
+      padding: 26px !important;
+      gap: 26px !important;
+    }
+
+    #pitch-studio .cfg-format-btn,
+    #pitch-studio .cfg-turf-btn,
+    #pitch-studio .cfg-light-btn,
+    #pitch-studio .cfg-net-btn,
+    #pitch-studio .cfg-addon-btn {
+      color: #F3F8F4 !important;
+      background: #17513C !important;
+      border: 1px solid #376B50 !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      transition: all 180ms ease;
+    }
+
+    #pitch-studio .cfg-format-btn:hover,
+    #pitch-studio .cfg-turf-btn:hover,
+    #pitch-studio .cfg-light-btn:hover,
+    #pitch-studio .cfg-net-btn:hover,
+    #pitch-studio .cfg-addon-btn:hover {
+      border-color: #C6FF35 !important;
+      background: #205C45 !important;
+    }
+
+    #pitch-studio .cfg-format-btn.border-primary,
+    #pitch-studio .cfg-turf-btn.bg-primary,
+    #pitch-studio .cfg-light-btn.bg-primary,
+    #pitch-studio .cfg-net-btn.bg-primary {
+      background: #C6FF35 !important;
+      color: #08291F !important;
+      border-color: #C6FF35 !important;
+    }
+
+    #pitch-studio .cfg-format-btn.border-primary span,
+    #pitch-studio .cfg-turf-btn.bg-primary,
+    #pitch-studio .cfg-light-btn.bg-primary,
+    #pitch-studio .cfg-net-btn.bg-primary { color: #08291F !important; }
+
+    #pitch-studio .cam-preset-btn {
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      border-color: #376B50 !important;
+    }
+    #pitch-studio .cam-preset-btn.bg-primary {
+      background: #C6FF35 !important;
+      color: #08291F !important;
+      border-color: #C6FF35 !important;
+    }
+    #pitch-studio .cam-preset-btn:not(.bg-primary) {
+      background: #0B382A !important;
+      color: #F3F8F4 !important;
+    }
+
+    #pitch-studio #stat-format,
+    #pitch-studio #stat-light,
+    #pitch-studio #stat-net { color: #F3F8F4 !important; }
+    #pitch-studio #stat-turf { color: #C6FF35 !important; }
+
+    @media (max-width: 1023px) {
+      #pitch-studio .lg\:col-span-7,
+      #pitch-studio .lg\:col-span-5 {
+        width: 100% !important;
+        min-width: 0;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
     }
 
     @media (max-width: 640px) {
-      #pitch-studio { padding: 14px 0 24px !important; }
+      #pitch-studio { padding: 18px 0 24px !important; }
       #pitch-studio > .max-w-7xl {
         padding-left: 14px !important;
         padding-right: 14px !important;
-        gap: 16px !important;
+        gap: 18px !important;
       }
       #pitch-studio .grid.grid-cols-1.lg\:grid-cols-12 {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
-        gap: 14px !important;
+        gap: 16px !important;
       }
       #pitch-studio .lg\:col-span-7,
       #pitch-studio .lg\:col-span-5 {
@@ -278,13 +333,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #pitch-studio canvas#configurator-3d-canvas {
         height: 320px !important;
         min-height: 320px !important;
-        touch-action: pan-y;
       }
       #pitch-studio .relative.rounded-xl { min-height: 320px !important; }
       #pitch-studio .lg\:col-span-5 {
         padding: 17px !important;
         gap: 22px !important;
-        border-radius: 16px !important;
       }
       #pitch-studio .grid.grid-cols-2 {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -310,7 +363,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         min-height: 290px !important;
       }
     }
-
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -497,16 +549,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       renderer.setSize(canvas.offsetWidth, canvas.offsetHeight, false);
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0xf2f6f3, 0.011);
+      scene.fog = new THREE.FogExp2(0x062f24, 0.011);
 
       const camera = new THREE.PerspectiveCamera(46, canvas.offsetWidth / Math.max(canvas.offsetHeight, 1), 0.1, 150);
       camera.position.set(16, 13, 18);
       camera.lookAt(0, 0, 0);
 
-      const ambient = new THREE.AmbientLight(0xdcfce7, 1.8);
-      const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.2);
+      const ambient = new THREE.AmbientLight(0xd6ffe8, 1.6);
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.4);
       dirLight1.position.set(14, 22, 10);
-      const dirLight2 = new THREE.DirectionalLight(0x22ff66, 1.1);
+      const dirLight2 = new THREE.DirectionalLight(0x65d99b, 1.2);
       dirLight2.position.set(-14, 18, -10);
       scene.add(ambient, dirLight1, dirLight2);
 

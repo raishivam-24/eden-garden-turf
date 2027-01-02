@@ -17,12 +17,38 @@ import { ArenaPackagesSection } from '@/components/ArenaPackagesSection';
 import { GallerySection } from '@/components/GallerySection';
 import { LocationContactSection } from '@/components/LocationContactSection';
 import { SportsHero } from '@/components/SportsHero';
+
 const sports = [
-  ['01', 'Turf', '🏟️', 'One dedicated turf facility.'],
-  ['02', 'Ground', '🏃', 'Day and night sessions.'],
-  ['03', 'Pickleball', '🏓', 'Three dedicated courts.'],
-  ['04', 'Padelball', '🎾', 'A dedicated padelball court.'],
-  ['05', 'Cricket Bowling Machine', '🏏', 'Exclusive bowling machine practice.'],
+  {
+    number: '01',
+    name: 'Turf',
+    description: 'One dedicated turf facility.',
+    image: '/images/sports/turf.webp',
+  },
+  {
+    number: '02',
+    name: 'Ground',
+    description: 'Day and night sports sessions.',
+    image: '/images/sports/ground.webp',
+  },
+  {
+    number: '03',
+    name: 'Pickleball',
+    description: 'Three dedicated pickleball courts.',
+    image: '/images/sports/pickleball.webp',
+  },
+  {
+    number: '04',
+    name: 'Padelball',
+    description: 'A dedicated padelball court.',
+    image: '/images/sports/padelball.webp',
+  },
+  {
+    number: '05',
+    name: 'Cricket Bowling Machine',
+    description: 'Exclusive bowling machine practice.',
+    image: '/images/sports/bowling-machine.webp',
+  },
 ];
 
 const instagramUrl =
@@ -33,35 +59,6 @@ const mapUrl =
 
 export default function Home() {
   const root = useRef<HTMLElement>(null);
-  const sportsTrack = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const track = sportsTrack.current;
-    if (!track) return;
-
-    const timer = window.setInterval(() => {
-      const card = track.querySelector<HTMLElement>('.sport-card');
-      if (!card) return;
-
-      const gap =
-        Number.parseFloat(
-          getComputedStyle(track).columnGap ||
-            getComputedStyle(track).gap ||
-            '0'
-        ) || 0;
-
-      const step = card.getBoundingClientRect().width + gap;
-      const max = track.scrollWidth - track.clientWidth;
-
-      if (track.scrollLeft >= max - step * 0.5) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: step, behavior: 'smooth' });
-      }
-    }, 2000);
-
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     let ctx: { revert: () => void } | undefined;
@@ -97,6 +94,7 @@ export default function Home() {
   return (
     <main ref={root}>
       <SportsHero />
+
       <div
         className="eden-feature-strip"
         aria-label="Eden Garden Turf highlights"
@@ -128,40 +126,67 @@ export default function Home() {
         </div>
       </div>
 
-      <section id="sports" className="sports-section section-pad">
-        <div className="section-head reveal">
-          <div>
-            <div className="section-kicker">FIND YOUR GAME</div>
-            <h2>
-              ALL PLAY.
-              <br />
-              <em>NO LIMITS.</em>
-            </h2>
-          </div>
-          <p>
-            Explore our sports facilities, choose a time and book online.
-          </p>
-        </div>
+      
+<section id="sports" className="sports-section section-pad">
+  <div className="section-head reveal">
+    <div>
+      <div className="section-kicker">FIND YOUR GAME</div>
+      <h2>
+        ALL PLAY.
+        <br />
+        <em>NO LIMITS.</em>
+      </h2>
+    </div>
 
-        <div className="sports-grid" ref={sportsTrack}>
-          {sports.map(([n, name, emoji, tag]) => (
+    <p>
+      Explore our sports facilities, choose a time and book online.
+    </p>
+  </div>
+
+  <div className="sports-marquee">
+    <div className="sports-marquee-track">
+      {[0, 1].map((group) => (
+        <div
+          className="sports-marquee-group"
+          key={group}
+          aria-hidden={group === 1}
+        >
+          {sports.map((sport) => (
             <motion.article
-              whileHover={{ y: -8, scale: 1.015 }}
-              className="sport-card reveal"
-              data-number={n}
-              key={name}
+              key={`${group}-${sport.number}`}
+              className="sport-card"
+              whileHover={{ y: -6 }}
             >
-              <span className="sport-num">{n}</span>
-              <span className="sport-emoji">{emoji}</span>
-              <h3>{name}</h3>
-              <p>{tag}</p>
-              <Link href="/book" aria-label={`Book ${name}`}>
-                Book this sport <ArrowUpRight size={15} />
-              </Link>
+              <div className="sport-card-image">
+                <img
+                  src={sport.image}
+                  alt={
+                    group === 0
+                      ? `${sport.name} at Eden Garden Turf`
+                      : ''
+                  }
+                  loading="lazy"
+                />
+                <span className="sport-num">{sport.number}</span>
+              </div>
+
+              <div className="sport-card-content">
+                <h3>{sport.name}</h3>
+                <p>{sport.description}</p>
+
+                <Link href="/book">
+                  Book this sport
+                  <ArrowUpRight size={18} />
+                </Link>
+              </div>
             </motion.article>
           ))}
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       <Turf3DView />
 
@@ -170,22 +195,27 @@ export default function Home() {
           <div className="section-kicker">
             SPORTS FACILITIES · OPEN 24 HOURS
           </div>
+
           <h2>
             BOOK YOUR <em>FACILITY.</em>
           </h2>
+
           <p>
             Choose your facility, date and time. Pay securely online with
             Razorpay.
           </p>
+
           <div className="inline-booking-meta">
             <span>OPEN 24 HOURS · 7 DAYS</span>
             <a href="tel:+918889500007">Shubham · 8889500007</a>
           </div>
         </div>
+
         <ArenaBookingSection />
       </section>
 
       <ArenaPackagesSection />
+      <GallerySection/>
 
       <LocationContactSection />
 
@@ -194,13 +224,16 @@ export default function Home() {
           <span className="section-kicker">
             THE EDEN GARDENS · CELEBRATIONS
           </span>
+
           <h2>
             PLAN YOUR <em>SPECIAL DAY.</em>
           </h2>
+
           <p>
             Explore our wedding and event venue and send an enquiry to our
             events team.
           </p>
+
           <Link className="button button-lime" href="/events">
             Weddings & Events Enquiry <ArrowUpRight size={18} />
           </Link>
@@ -217,6 +250,7 @@ export default function Home() {
                 src="/images/eden-sports-logo.svg"
                 alt="The Eden Gardens Sports logo"
               />
+
               <span>
                 <b>THE EDEN GARDENS</b>
                 <small>SPORTS · WEDDINGS · EVENTS</small>
@@ -263,10 +297,11 @@ export default function Home() {
           {/* Sports and activities */}
           <div className="eden-footer-column">
             <h3>SPORTS &amp; ACTIVITIES</h3>
+
             <div className="eden-footer-sports">
-              {sports.map(([, name]) => (
-                <a href="#sports" key={name}>
-                  {name}
+              {sports.map((sport) => (
+                <a href="#sports" key={sport.name}>
+                  {sport.name}
                 </a>
               ))}
             </div>
@@ -275,12 +310,15 @@ export default function Home() {
           {/* Contact */}
           <div className="eden-footer-column">
             <h3>CONTACT</h3>
+
             <a href="tel:+918889500007">
               Shubham · 8889500007
             </a>
+
             <a href="tel:+918982270000">
               Sumit · 8982270000
             </a>
+
             <a
               href={instagramUrl}
               target="_blank"
@@ -293,10 +331,12 @@ export default function Home() {
           {/* Location */}
           <div className="eden-footer-column eden-footer-location">
             <h3>LOCATION</h3>
+
             <p>
               The Eden Gardens, Near Deorikurd Mod, Main Road Torwa,
               Bilaspur, Chhattisgarh.
             </p>
+
             <a
               className="eden-footer-map-link"
               href={mapUrl}
@@ -312,6 +352,7 @@ export default function Home() {
           <span>
             © {new Date().getFullYear()} THE EDEN GARDENS · BILASPUR
           </span>
+
           <span>THE MULTI SPORTS CLUB</span>
         </div>
       </footer>

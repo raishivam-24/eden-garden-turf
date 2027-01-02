@@ -3527,3 +3527,1914 @@ body {
     animation: none;
   }
 }
+/* Highlight Book This Sport buttons */
+.sports-section .sport-card-content a {
+  min-height: 54px !important;
+  min-width: 190px;
+  padding: 15px 23px !important;
+
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background: #C6FF35 !important;
+  color: #102B1D !important;
+
+  border: 2px solid #C6FF35 !important;
+  border-radius: 6px !important;
+
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: .3px;
+
+  box-shadow: 0 5px 18px rgba(198, 255, 53, .18);
+  transition: all .25s ease;
+}
+
+.sports-section .sport-card-content a:hover {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0B3D2E !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(198, 255, 53, .25);
+}
+
+@media (max-width: 600px) {
+  .sports-section .sport-card-content a {
+    width: 100%;
+    min-height: 52px;
+    font-size: 15px !important;
+  }
+}
+
+/* CONTINUOUS SPORTS CAROUSEL */
+
+.sports-section {
+  overflow: hidden !important;
+  background: #0B3D2E !important;
+  color: #fff !important;
+}
+
+.sports-section .section-head h2 {
+  color: #fff !important;
+}
+
+.sports-section .section-head h2 em,
+.sports-section .section-kicker {
+  color: #C6FF35 !important;
+}
+
+.sports-section .section-head > p {
+  color: #C5D6CB !important;
+}
+
+.sports-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 24px;
+}
+
+.sports-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: edenSportsScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.sports-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+.sports-marquee:hover .sports-marquee-track {
+  animation-play-state: paused;
+}
+
+.sports-section .sport-card {
+  flex: 0 0 390px;
+  width: 390px;
+  overflow: hidden;
+  padding: 0 !important;
+  background: #123F30 !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 10px !important;
+}
+
+.sport-card-image {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+}
+
+.sport-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.sport-card:hover .sport-card-image img {
+  transform: scale(1.05);
+}
+
+.sport-card-image .sport-num {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 8px 13px;
+  background: #C6FF35;
+  color: #102B1D;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.sport-card-content {
+  padding: 24px !important;
+}
+
+.sport-card-content h3 {
+  color: #fff !important;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.sport-card-content p {
+  color: #C5D6CB !important;
+  min-height: 42px;
+  line-height: 1.6;
+}
+
+.sports-section .sport-card-content a {
+  min-height: 54px;
+  min-width: 190px;
+  padding: 14px 22px !important;
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #C6FF35 !important;
+  color: #102B1D !important;
+  border: 2px solid #C6FF35 !important;
+  border-radius: 6px !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  text-decoration: none;
+  transition: all .25s ease;
+}
+
+.sports-section .sport-card-content a:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  transform: translateY(-3px);
+}
+
+@keyframes edenSportsScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .sports-marquee-track {
+    animation-duration: 42s;
+  }
+
+  .sports-marquee-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .sports-section .sport-card {
+    flex-basis: 82vw;
+    width: 82vw;
+  }
+
+  .sport-card-image {
+    height: 210px;
+  }
+
+  .sport-card-content {
+    padding: 19px !important;
+  }
+
+  .sports-section .sport-card-content a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sports-marquee-track {
+    animation: none;
+  }
+}
+
+/* =====================================
+   EDEN GARDENS - PREMIUM BOOKING DESIGN
+===================================== */
+
+.arena-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.85fr);
+  gap: 22px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px;
+  color: #f4f7f2;
+  background: #080f0b;
+  border: 1px solid #26372c;
+  border-radius: 8px;
+  align-items: start;
+}
+
+.arena-booking-main {
+  min-width: 0;
+  border: 1px solid #26372c;
+  background: #0c1510;
+  padding: 25px;
+}
+
+.arena-booking-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.arena-eyebrow,
+.arena-summary-top,
+.arena-summary-label {
+  color: #c6ff35;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.arena-booking-heading h2 {
+  margin: 9px 0;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.arena-booking-heading h2 em {
+  color: #c6ff35;
+  font-style: normal;
+}
+
+.arena-booking-heading p,
+.arena-step-title p {
+  color: #98a99c;
+  font-size: 13px;
+}
+
+.arena-live {
+  color: #c6ff35;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.arena-live i,
+.arena-summary-availability i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  background: #c6ff35;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #c6ff35;
+}
+
+.arena-step {
+  padding: 22px 0;
+  border-top: 1px solid #29392e;
+}
+
+.arena-step-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 19px;
+}
+
+.arena-step-title > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: #1c3022;
+  color: #c6ff35;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #42633e;
+}
+
+.arena-step-title h3 {
+  margin: 0;
+  color: #f7faf6;
+  font-size: 16px;
+}
+
+.arena-step-title p {
+  margin: 4px 0 0;
+}
+
+.arena-facility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.arena-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 11px 14px;
+  border: 1px solid #34463a;
+  border-radius: 3px;
+  background: #152019;
+  color: #e2e9e2;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.arena-choice:hover {
+  border-color: #c6ff35;
+}
+
+.arena-choice.active {
+  background: #c6ff35;
+  border-color: #c6ff35;
+  color: #10180e;
+}
+
+.arena-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.arena-note {
+  color: #92a397;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+.arena-date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.arena-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #b7c5b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.arena-field input,
+.arena-field select,
+.arena-input-wrap {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 1px solid #34463a;
+  border-radius: 3px;
+  outline: none;
+  background: #080f0b;
+  color: #f4f7f2;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.arena-field input:focus,
+.arena-field select:focus {
+  border-color: #c6ff35;
+}
+
+.arena-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.arena-input-wrap svg {
+  color: #c6ff35;
+  flex-shrink: 0;
+}
+
+.arena-input-wrap input {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.arena-slot-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0 13px;
+  color: #dfe9df;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.arena-slot-heading span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #91a294;
+  letter-spacing: 0;
+}
+
+.arena-slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-bottom: 13px;
+  color: #9aaa9c;
+  font-size: 10px;
+}
+
+.arena-slot-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arena-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.arena-dot.available { background: #4ca77a; }
+.arena-dot.selected { background: #c6ff35; }
+.arena-dot.booked { background: #a84b5b; }
+
+.arena-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.arena-time {
+  min-height: 41px;
+  border: 1px solid #34463a;
+  border-radius: 3px;
+  background: #152019;
+  color: #e4ebe4;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.arena-time:hover:not(:disabled) {
+  border-color: #c6ff35;
+}
+
+.arena-time.active {
+  background: #c6ff35;
+  color: #10180e;
+  border-color: #c6ff35;
+}
+
+.arena-time.booked,
+.arena-time:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.arena-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: #c6ff35;
+  font-size: 12px;
+}
+
+.arena-customer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.arena-email-field {
+  grid-column: 1 / -1;
+}
+
+.arena-summary {
+  position: sticky;
+  top: 105px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #354638;
+  background: #0d1710;
+}
+
+.arena-summary-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.arena-summary-card {
+  padding: 20px;
+  border: 1px solid #40543e;
+  background: #1b2a1e;
+}
+
+.arena-summary-label {
+  font-size: 9px;
+}
+
+.arena-summary-card h3 {
+  margin: 10px 0 22px;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.arena-summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 13px 0;
+  font-size: 12px;
+}
+
+.arena-summary-line span {
+  color: #9cad9f;
+}
+
+.arena-summary-line b {
+  color: #f5f8f3;
+  text-align: right;
+}
+
+.arena-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 19px;
+  margin-top: 18px;
+  border-top: 1px dashed #627260;
+}
+
+.arena-summary-total span {
+  color: #a5b6a5;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.arena-summary-total strong {
+  color: #c6ff35;
+  font-size: 27px;
+}
+
+.arena-summary-payment {
+  padding-top: 15px;
+  margin-top: 15px;
+  border-top: 1px solid #40543e;
+}
+
+.arena-summary-payment div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 11px;
+}
+
+.arena-summary-payment span {
+  color: #9cad9f;
+}
+
+.arena-summary-payment b {
+  color: #fff;
+}
+
+.arena-summary-availability {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 17px 0;
+  color: #c6ff35;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.arena-confirm-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 3px;
+  background: #c6ff35;
+  color: #10180e;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .7px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.arena-confirm-button:hover:not(:disabled) {
+  background: #d8ff70;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #c6ff352b;
+}
+
+.arena-confirm-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.arena-payment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0 0;
+  color: #9aaa9c;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.arena-payment-note svg {
+  flex-shrink: 0;
+  color: #c6ff35;
+}
+
+.arena-error {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #a84b5b;
+  background: #351b20;
+  color: #ffb9c2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Mobile and tablet */
+@media (max-width: 900px) {
+  .arena-booking-layout {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 15px;
+  }
+
+  /* Form first, booking summary and confirm button last */
+  .arena-booking-main {
+    order: 1;
+  }
+
+  .arena-summary {
+    position: static;
+    order: 2;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .arena-booking-layout {
+    padding: 9px;
+    border-radius: 5px;
+  }
+
+  .arena-booking-main {
+    padding: 13px;
+  }
+
+  .arena-booking-heading {
+    flex-direction: column;
+  }
+
+  .arena-booking-heading h2 {
+    font-size: 34px;
+  }
+
+  .arena-facility-grid,
+  .arena-date-grid,
+  .arena-customer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arena-email-field {
+    grid-column: auto;
+  }
+
+  .arena-slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arena-summary {
+    padding: 14px;
+  }
+
+  .arena-summary-card {
+    padding: 15px;
+  }
+
+  .arena-summary-card h3 {
+    font-size: 25px;
+  }
+
+  .arena-slot-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 520px) {
+  .sports-section .section-head h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: clamp(48px, 13vw, 68px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+  }
+
+  .sports-section .section-head h2 br {
+    display: none;
+  }
+
+  .sports-section .section-head h2 em {
+    display: block;
+    margin-top: 5px;
+  }
+
+  .sports-section {
+    overflow: hidden;
+  }
+}
+@media (max-width: 768px) {
+  .eden-events-section {
+    background-position: 58% center !important;
+    background-size: cover !important;
+  }
+}
+/* Homepage – Wedding & Events CTA */
+.eden-events-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 25, 16, 0.88),
+      rgba(3, 25, 16, 0.62)
+    ),
+    url('/images/events/wedding-lawn.webp') center 55% / cover no-repeat !important;
+  color: #ffffff;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.eden-events-cta .section-kicker {
+  color: #c6ff35;
+}
+
+.eden-events-cta h2 {
+  color: #ffffff;
+}
+
+.eden-events-cta h2 em {
+  color: #c6ff35;
+}
+
+.eden-events-cta p {
+  color: #f0f4ef;
+}
+
+.eden-events-cta .button {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .eden-events-cta {
+    min-height: 420px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+    background-position: center center !important;
+  }
+}
+/* ==========================================
+   EDEN GARDENS — DARK EMERALD THEME
+========================================== */
+
+:root {
+  --eden-bg: #062F24;
+  --eden-bg-deep: #041F18;
+  --eden-panel: #0B3D2E;
+  --eden-lime: #C6FF35;
+  --eden-text: #F7FAF5;
+  --eden-muted: #D0DDD4;
+  --eden-border: rgba(198, 255, 53, 0.22);
+}
+
+/* Main homepage background */
+html,
+body {
+  background: var(--eden-bg) !important;
+  color: var(--eden-text) !important;
+}
+
+/* Homepage sections */
+body:has(main:not(.events-page)) main {
+  background: var(--eden-bg);
+  color: var(--eden-text);
+}
+
+.sports-section,
+.inline-booking-section,
+.location-contact-section,
+.eden-site-footer {
+  background: var(--eden-bg) !important;
+  color: var(--eden-text) !important;
+}
+
+/* Cards and panels */
+.sport-card,
+.arena-booking-card {
+  background: var(--eden-panel) !important;
+  border-color: var(--eden-border) !important;
+  color: var(--eden-text) !important;
+}
+
+/* ==========================================
+   TEXT VISIBILITY AND SIZE
+========================================== */
+
+/* Normal paragraph text */
+main:not(.events-page) p {
+  color: var(--eden-muted) !important;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Main section headings */
+main:not(.events-page) h1 {
+  font-size: clamp(38px, 5.5vw, 76px);
+  line-height: 1.08;
+  color: var(--eden-text) !important;
+}
+
+main:not(.events-page) h2 {
+  font-size: clamp(34px, 4.5vw, 60px);
+  line-height: 1.12;
+  color: var(--eden-text) !important;
+}
+
+main:not(.events-page) h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  color: var(--eden-text) !important;
+}
+
+main:not(.events-page) h2 em,
+main:not(.events-page) h1 em {
+  color: var(--eden-lime) !important;
+}
+
+/* Kicker and small labels */
+main:not(.events-page) .section-kicker {
+  color: var(--eden-lime) !important;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Card descriptions */
+.sport-card-content p {
+  font-size: 16px !important;
+  color: var(--eden-muted) !important;
+}
+
+/* Footer text */
+.eden-site-footer,
+.eden-site-footer p,
+.eden-site-footer a,
+.eden-site-footer h3 {
+  color: var(--eden-text) !important;
+}
+
+.eden-site-footer h3 {
+  font-size: 15px !important;
+  letter-spacing: 1.5px;
+}
+
+.eden-site-footer a,
+.eden-site-footer p {
+  font-size: 16px !important;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   BOOKING AND EVENTS BUTTONS
+========================================== */
+
+.sport-card-content a,
+.inline-booking-section button,
+.inline-booking-section a.button,
+.eden-events-cta .button {
+  min-height: 56px;
+  padding: 16px 28px !important;
+  background: var(--eden-lime) !important;
+  color: #06251A !important;
+  border: 1px solid var(--eden-lime) !important;
+  border-radius: 9px;
+  font-size: 16px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 5px 20px rgba(198, 255, 53, 0.16);
+  transition: all 0.25s ease;
+}
+
+.sport-card-content a:hover,
+.inline-booking-section button:hover,
+.inline-booking-section a.button:hover,
+.eden-events-cta .button:hover {
+  background: #E0FF8B !important;
+  color: #06251A !important;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(198, 255, 53, 0.3);
+}
+
+/* Inputs remain readable */
+.inline-booking-section input,
+.inline-booking-section select,
+.inline-booking-section textarea {
+  background: #092D22 !important;
+  color: #FFFFFF !important;
+  border-color: var(--eden-border) !important;
+  font-size: 16px !important;
+}
+
+.inline-booking-section input::placeholder,
+.inline-booking-section textarea::placeholder {
+  color: #B8C9BE !important;
+}
+
+/* Mobile typography */
+@media (max-width: 768px) {
+  main:not(.events-page) p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  main:not(.events-page) h1 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  main:not(.events-page) h2 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+
+  main:not(.events-page) h3 {
+    font-size: 23px;
+  }
+
+  .sport-card-content a,
+  .inline-booking-section button,
+  .eden-events-cta .button {
+    width: 100%;
+    min-height: 56px;
+    font-size: 16px !important;
+    justify-content: center;
+  }
+}
+
+/* ==========================================
+   EDEN GARDENS — FINAL DARK EMERALD HOMEPAGE
+========================================== */
+
+:root {
+  --eden-bg: #062F24;
+  --eden-deep: #041F18;
+  --eden-panel: #0B3D2E;
+  --eden-panel-light: #104936;
+  --eden-lime: #C6FF35;
+  --eden-white: #F7FAF5;
+  --eden-muted: #D0DDD4;
+  --eden-border: rgba(255,255,255,.16);
+}
+
+/* Homepage only */
+body:has(main:not(.events-page)),
+body:has(main:not(.events-page)) main {
+  background: var(--eden-bg) !important;
+  color: var(--eden-white) !important;
+}
+
+/* Header */
+body:has(main:not(.events-page)) .site-nav {
+  background: rgba(4,31,24,.97) !important;
+  color: var(--eden-white) !important;
+  border-bottom: 1px solid var(--eden-border) !important;
+}
+
+body:has(main:not(.events-page)) .desktop-links,
+body:has(main:not(.events-page)) .brand-lockup small {
+  color: var(--eden-muted) !important;
+}
+
+body:has(main:not(.events-page)) .brand-lockup b {
+  color: var(--eden-white) !important;
+}
+
+/* All major homepage sections */
+body:has(main:not(.events-page)) .intro,
+body:has(main:not(.events-page)) .sports-section,
+body:has(main:not(.events-page)) .facilities-section,
+body:has(main:not(.events-page)) .gallery-section,
+body:has(main:not(.events-page)) .turf-3d-section,
+body:has(main:not(.events-page)) .inline-booking-section,
+body:has(main:not(.events-page)) .arena-packages,
+body:has(main:not(.events-page)) .location-section,
+body:has(main:not(.events-page)) .location-contact-section,
+body:has(main:not(.events-page)) .final-cta {
+  background: var(--eden-bg) !important;
+  color: var(--eden-white) !important;
+}
+
+/* Headings */
+body:has(main:not(.events-page)) main h1,
+body:has(main:not(.events-page)) main h2,
+body:has(main:not(.events-page)) main h3,
+body:has(main:not(.events-page)) main h4 {
+  color: var(--eden-white) !important;
+}
+
+body:has(main:not(.events-page)) main h1 em,
+body:has(main:not(.events-page)) main h2 em,
+body:has(main:not(.events-page)) main .section-kicker {
+  color: var(--eden-lime) !important;
+}
+
+/* Paragraphs and descriptions */
+body:has(main:not(.events-page)) main p,
+body:has(main:not(.events-page)) main small {
+  color: var(--eden-muted) !important;
+}
+
+body:has(main:not(.events-page)) main p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Cards and panels */
+body:has(main:not(.events-page)) .sport-card,
+body:has(main:not(.events-page)) .facility-card,
+body:has(main:not(.events-page)) .contact-panel,
+body:has(main:not(.events-page)) .booking-card,
+body:has(main:not(.events-page)) .arena-booking-layout,
+body:has(main:not(.events-page)) .arena-booking-main,
+body:has(main:not(.events-page)) .arena-summary,
+body:has(main:not(.events-page)) .arena-packages .package-card {
+  background: var(--eden-panel) !important;
+  color: var(--eden-white) !important;
+  border-color: var(--eden-border) !important;
+}
+
+/* Package cards */
+body:has(main:not(.events-page)) .arena-packages .section-heading h2,
+body:has(main:not(.events-page)) .arena-packages .section-heading h2 em {
+  color: var(--eden-white) !important;
+}
+
+body:has(main:not(.events-page)) .arena-packages .section-heading h2 em {
+  color: var(--eden-lime) !important;
+}
+
+/* Booking form */
+body:has(main:not(.events-page)) .inline-booking-section input,
+body:has(main:not(.events-page)) .inline-booking-section select,
+body:has(main:not(.events-page)) .inline-booking-section textarea,
+body:has(main:not(.events-page)) .arena-field input,
+body:has(main:not(.events-page)) .arena-field select {
+  background: var(--eden-deep) !important;
+  color: var(--eden-white) !important;
+  border-color: var(--eden-border) !important;
+  font-size: 16px !important;
+}
+
+body:has(main:not(.events-page)) input::placeholder,
+body:has(main:not(.events-page)) textarea::placeholder {
+  color: #B8C9BE !important;
+}
+
+/* Booking buttons and wedding/event CTA */
+body:has(main:not(.events-page)) .nav-cta,
+body:has(main:not(.events-page)) .button-lime,
+body:has(main:not(.events-page)) .full-button,
+body:has(main:not(.events-page)) .sport-card-content a,
+body:has(main:not(.events-page)) .arena-confirm-button,
+body:has(main:not(.events-page)) .inline-booking-section button,
+body:has(main:not(.events-page)) .eden-events-cta .button {
+  background: var(--eden-lime) !important;
+  color: #06251A !important;
+  border: 1px solid var(--eden-lime) !important;
+  font-size: 16px !important;
+  font-weight: 850 !important;
+  min-height: 54px;
+  transition: .25s ease;
+}
+
+body:has(main:not(.events-page)) .nav-cta:hover,
+body:has(main:not(.events-page)) .button-lime:hover,
+body:has(main:not(.events-page)) .full-button:hover,
+body:has(main:not(.events-page)) .sport-card-content a:hover,
+body:has(main:not(.events-page)) .arena-confirm-button:hover,
+body:has(main:not(.events-page)) .eden-events-cta .button:hover {
+  background: #E0FF8B !important;
+  color: #06251A !important;
+  transform: translateY(-3px);
+}
+
+/* Footer */
+body:has(main:not(.events-page)) .site-footer,
+body:has(main:not(.events-page)) .eden-site-footer {
+  background: var(--eden-deep) !important;
+  color: var(--eden-white) !important;
+  border-color: var(--eden-border) !important;
+}
+
+body:has(main:not(.events-page)) .site-footer *,
+body:has(main:not(.events-page)) .eden-site-footer * {
+  color: var(--eden-muted);
+}
+
+/* Desktop typography */
+@media (min-width: 769px) {
+  body:has(main:not(.events-page)) .section-kicker {
+    font-size: 14px !important;
+  }
+
+  body:has(main:not(.events-page)) .section-head h2,
+  body:has(main:not(.events-page)) .facilities-section > h2 {
+    font-size: clamp(58px, 7vw, 100px) !important;
+  }
+}
+
+/* Mobile typography and buttons */
+@media (max-width: 768px) {
+  body:has(main:not(.events-page)) main p {
+    font-size: 16px !important;
+  }
+
+  body:has(main:not(.events-page)) main h2 {
+    font-size: clamp(36px, 9vw, 58px) !important;
+  }
+
+  body:has(main:not(.events-page)) .nav-cta,
+  body:has(main:not(.events-page)) .button-lime,
+  body:has(main:not(.events-page)) .full-button,
+  body:has(main:not(.events-page)) .sport-card-content a,
+  body:has(main:not(.events-page)) .eden-events-cta .button {
+    width: 100%;
+    justify-content: center;
+    min-height: 54px;
+  }
+}
+
+/* ==========================================
+   MONTHLY PACKAGES — DARK THEME TEXT FIX
+========================================== */
+
+.arena-packages {
+  background: #062F24 !important;
+  color: #F7FAF5 !important;
+}
+
+.arena-packages .section-heading h2 {
+  color: #FFFFFF !important;
+}
+
+.arena-packages .section-heading h2 em {
+  color: #C6FF35 !important;
+}
+
+.arena-packages .section-heading p {
+  color: #D0DDD4 !important;
+}
+
+/* Package cards */
+.arena-packages .arena-package-card {
+  position: relative;
+  background: #0B3D2E !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.12);
+  transition: all .25s ease;
+}
+
+/* Package name */
+.arena-packages .arena-package-card > span {
+  color: #FFFFFF !important;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Package price */
+.arena-packages .arena-package-card strong {
+  color: #C6FF35 !important;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+/* Hours */
+.arena-packages .arena-package-card b {
+  color: #FFFFFF !important;
+  font-size: 16px;
+}
+
+/* Description and validity */
+.arena-packages .arena-package-card small {
+  color: #C5D6CB !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Selected package */
+.arena-packages .arena-package-card.active {
+  background: #104936 !important;
+  border: 2px solid #C6FF35 !important;
+}
+
+.arena-packages .arena-package-card > svg {
+  color: #C6FF35 !important;
+}
+
+/* Hover */
+.arena-packages .arena-package-card:hover {
+  border-color: #C6FF35 !important;
+  transform: translateY(-4px);
+}
+
+/* Checkout labels */
+.arena-packages .arena-package-checkout label {
+  color: #C6FF35 !important;
+  font-weight: 800;
+}
+
+/* Checkout inputs */
+.arena-packages .arena-package-checkout input {
+  background: #0B3D2E !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+}
+
+.arena-packages .arena-package-checkout input::placeholder {
+  color: #AFC1B4 !important;
+}
+
+/* Pay button */
+.arena-packages .arena-package-checkout .booking-submit {
+  background: #C6FF35 !important;
+  color: #06251A !important;
+  border: 1px solid #C6FF35 !important;
+  font-weight: 900 !important;
+}
+
+.arena-packages .arena-package-checkout .booking-submit:hover {
+  background: #E0FF8B !important;
+}
+
+/* Payment information and status */
+.arena-packages .booking-muted,
+.arena-packages .booking-error,
+.arena-packages .booking-success {
+  color: #D0DDD4 !important;
+}
+
+@media (max-width: 760px) {
+  .arena-packages .arena-package-card {
+    padding: 20px;
+  }
+
+  .arena-packages .arena-package-card strong {
+    font-size: 29px;
+  }
+}
+
+/* CONTACT SECTION — DARK GREEN + READABLE TEXT */
+
+.location-contact-section,
+.location-section {
+  background: #062F24 !important;
+  color: #F7FAF5 !important;
+}
+
+.location-contact-section h1,
+.location-contact-section h2,
+.location-contact-section h3,
+.location-section h1,
+.location-section h2,
+.location-section h3 {
+  color: #FFFFFF !important;
+}
+
+.location-contact-section p,
+.location-section p {
+  color: #D5E2D9 !important;
+}
+
+.location-contact-section .section-kicker,
+.location-section .section-kicker {
+  color: #C6FF35 !important;
+}
+
+.location-contact-section a,
+.location-section a {
+  color: #C6FF35 !important;
+}
+
+.location-contact-section .contact-card,
+.location-contact-section .location-card {
+  background: #0B3D2E !important;
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+.location-contact-section .contact-card *,
+.location-contact-section .location-card * {
+  color: #FFFFFF;
+}
+
+/* =========================================
+   EDEN CONTACT SECTION — DARK GREEN THEME
+========================================= */
+
+#contact.eden-contact-section {
+  background: #062F24 !important;
+  color: #F5F8F5 !important;
+  padding-top: 100px !important;
+  padding-bottom: 100px !important;
+}
+
+/* Main heading */
+#contact .eden-contact-heading .section-kicker {
+  color: #C6FF35 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+#contact .eden-contact-heading h2 {
+  color: #FFFFFF !important;
+  font-size: clamp(42px, 5vw, 68px) !important;
+  font-weight: 900 !important;
+}
+
+#contact .eden-contact-heading h2 em {
+  color: #C6FF35 !important;
+}
+
+#contact .eden-contact-heading p {
+  color: #D4E2D9 !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+
+/* Contact and map cards */
+#contact .eden-contact-card,
+#contact .eden-map-card {
+  background: #0B3D2E !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(198,255,53,.25) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,.18) !important;
+}
+
+/* Card headings */
+#contact .eden-contact-card-heading span,
+#contact .eden-map-top span {
+  color: #C6FF35 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+#contact .eden-contact-card-heading h3,
+#contact .eden-map-top h3 {
+  color: #FFFFFF !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+}
+
+#contact .eden-contact-card-heading p {
+  color: #D4E2D9 !important;
+  font-size: 16px !important;
+}
+
+/* Contact group titles */
+#contact .eden-contact-group-title {
+  color: #C6FF35 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
+/* Individual contacts */
+#contact .eden-contact-person {
+  background: #124936 !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 12px !important;
+}
+
+#contact .eden-contact-person strong {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+}
+
+#contact .eden-contact-person small {
+  color: #D4E2D9 !important;
+  font-size: 14px !important;
+}
+
+#contact .eden-contact-person-icon {
+  background: #C6FF35 !important;
+  color: #062F24 !important;
+}
+
+/* Address */
+#contact .eden-contact-address {
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+#contact .eden-contact-label {
+  color: #C6FF35 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+#contact .eden-contact-address p {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+#contact .eden-contact-address a {
+  color: #C6FF35 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+/* WhatsApp and call buttons */
+#contact .eden-contact-whatsapp,
+#contact .eden-contact-call {
+  min-height: 54px !important;
+  padding: 15px 24px !important;
+  border-radius: 10px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  transition: .25s ease !important;
+}
+
+#contact .eden-contact-whatsapp {
+  background: #C6FF35 !important;
+  color: #062F24 !important;
+  border: 1px solid #C6FF35 !important;
+}
+
+#contact .eden-contact-call {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: 1px solid #C6FF35 !important;
+}
+
+#contact .eden-contact-whatsapp:hover,
+#contact .eden-contact-call:hover {
+  background: #E0FF8B !important;
+  color: #062F24 !important;
+}
+
+/* Map heading and icon */
+#contact .eden-map-top > svg {
+  color: #C6FF35 !important;
+}
+
+/* Keep Google Maps original appearance */
+#contact .eden-map-card iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+/* Map bottom caption */
+#contact .eden-map-caption {
+  background: #0B3D2E !important;
+}
+
+#contact .eden-map-caption span {
+  color: #D4E2D9 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+#contact .eden-map-caption a {
+  color: #C6FF35 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #contact.eden-contact-section {
+    padding-top: 65px !important;
+    padding-bottom: 65px !important;
+  }
+
+  #contact .eden-contact-heading h2 {
+    font-size: 42px !important;
+  }
+
+  #contact .eden-contact-heading p {
+    font-size: 16px !important;
+  }
+
+  #contact .eden-contact-card-heading h3,
+  #contact .eden-map-top h3 {
+    font-size: 22px !important;
+  }
+
+  #contact .eden-contact-whatsapp,
+  #contact .eden-contact-call {
+    font-size: 14px !important;
+    padding: 13px 16px !important;
+  }
+}
+
+/* ==========================================
+   EDEN GARDENS - EVENTS PAGE
+   DARK EMERALD THEME
+========================================== */
+
+.events-page {
+  min-height: 100vh;
+  background: #062F24 !important;
+  color: #F7FAF5 !important;
+}
+
+.events-page .eden-events-section {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  padding: 65px 5.5% 75px;
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(25, 115, 72, 0.18),
+      transparent 38%
+    ),
+    #062F24 !important;
+  color: #F7FAF5 !important;
+}
+
+.events-page .eden-events-inner {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 75px;
+}
+
+/* LEFT CONTENT */
+
+.events-page .eden-events-copy {
+  color: #F7FAF5 !important;
+}
+
+.events-page .section-kicker,
+.events-page .eden-events-eyebrow {
+  display: block;
+  color: #C6FF35 !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.events-page .eden-events-copy h2 {
+  color: #F7FAF5 !important;
+  font-size: clamp(48px, 5.5vw, 82px);
+  font-weight: 950;
+  line-height: 0.98;
+  letter-spacing: -3px;
+  margin: 0 0 25px;
+}
+
+.events-page .eden-events-copy h2 em {
+  color: #C6FF35 !important;
+  font-style: normal;
+}
+
+.events-page .eden-events-copy > p {
+  color: #C5D8CD !important;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 570px;
+}
+
+.events-page .eden-events-copy a {
+  color: #C6FF35 !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.events-page .eden-event-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 27px 0 8px;
+}
+
+.events-page .eden-event-types span {
+  padding: 11px 16px;
+  background: #0B3D2E !important;
+  color: #EAF5ED !important;
+  border: 1px solid rgba(198, 255, 53, 0.24) !important;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* RIGHT FORM CARD */
+
+.events-page .eden-events-contact {
+  width: 100%;
+  padding: 38px;
+  background: #0B3D2E !important;
+  color: #F7FAF5 !important;
+  border: 1px solid rgba(198, 255, 53, 0.2) !important;
+  border-radius: 24px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.25);
+}
+
+.events-page .eden-events-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: rgba(198, 255, 53, 0.12) !important;
+  color: #C6FF35 !important;
+  border: 1px solid rgba(198, 255, 53, 0.2);
+}
+
+.events-page .eden-events-eyebrow {
+  margin-bottom: 23px;
+}
+
+/* FORM GRID */
+
+.events-page .eden-event-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 15px;
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+
+.events-page .eden-event-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #D5E7DB !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.events-page .eden-event-form input,
+.events-page .eden-event-form select,
+.events-page .eden-event-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 51px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(215, 232, 220, 0.22) !important;
+  background: #062F24 !important;
+  color: #FFFFFF !important;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  outline: none;
+  color-scheme: dark;
+}
+
+.events-page .eden-event-form input::placeholder,
+.events-page .eden-event-form textarea::placeholder {
+  color: #9CB8A7 !important;
+  opacity: 1;
+}
+
+.events-page .eden-event-form input:focus,
+.events-page .eden-event-form select:focus,
+.events-page .eden-event-form textarea:focus {
+  border-color: #C6FF35 !important;
+  box-shadow: 0 0 0 3px rgba(198, 255, 53, 0.12);
+}
+
+.events-page .eden-event-form select option {
+  background: #0B3D2E;
+  color: #FFFFFF;
+}
+
+.events-page .eden-event-form .eden-event-message {
+  grid-column: 1 / -1;
+}
+
+.events-page .eden-event-form textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.events-page .eden-event-form > p[role="alert"] {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #FFB4A9 !important;
+  font-size: 13px;
+}
+
+/* SUBMIT BUTTON */
+
+.events-page .eden-event-form button.eden-event-call {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  width: 100%;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #C6FF35 !important;
+  border-radius: 10px;
+  background: #C6FF35 !important;
+  color: #062F24 !important;
+  font-size: 14px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.events-page .eden-event-form button.eden-event-call:hover {
+  background: #D9FF78 !important;
+  transform: translateY(-2px);
+}
+
+.events-page .eden-event-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.events-page .eden-event-form small {
+  grid-column: 1 / -1;
+  color: #B7D0C0 !important;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* CALL & WHATSAPP */
+
+.events-page .eden-events-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.events-page .eden-events-actions a,
+.events-page .eden-events-contact > a.eden-event-call {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 750;
+  transition: 0.2s ease;
+}
+
+.events-page .eden-event-call {
+  background: #C6FF35 !important;
+  color: #062F24 !important;
+  border: 1px solid #C6FF35 !important;
+}
+
+.events-page .eden-event-whatsapp {
+  background: transparent !important;
+  color: #C6FF35 !important;
+  border: 1px solid rgba(198, 255, 53, 0.45) !important;
+}
+
+.events-page .eden-events-actions a:hover,
+.events-page .eden-events-contact > a:hover {
+  transform: translateY(-2px);
+}
+
+/* SUCCESS STATE */
+
+.events-page .eden-events-contact h3 {
+  color: #C6FF35 !important;
+  font-size: 24px;
+  font-weight: 850;
+  margin: 18px 0 12px;
+}
+
+.events-page .eden-events-contact > p {
+  color: #D0E1D5 !important;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .events-page .eden-events-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 680px;
+  }
+
+  .events-page .eden-events-section {
+    padding: 45px 5% 60px;
+  }
+
+  .events-page .eden-events-copy h2 {
+    font-size: clamp(48px, 10vw, 72px);
+  }
+}
+
+@media (max-width: 560px) {
+  .events-page .eden-events-contact {
+    padding: 23px 18px;
+    border-radius: 17px;
+  }
+
+  .events-page .eden-event-form {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .events-page .eden-event-form .eden-event-message,
+  .events-page .eden-event-form button.eden-event-call,
+  .events-page .eden-event-form > p[role="alert"],
+  .events-page .eden-event-form small {
+    grid-column: 1;
+  }
+
+  .events-page .eden-events-copy h2 {
+    font-size: 47px;
+    letter-spacing: -2px;
+  }
+
+  .events-page .eden-events-actions {
+    flex-direction: column;
+  }
+
+  .events-page .eden-events-actions a {
+    width: 100%;
+  }
+}
+
