@@ -6,32 +6,29 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   CalendarDays,
   CheckCircle2,
-  Clock3,
   LoaderCircle,
   ShieldCheck,
-  Wallet,
   ArrowRight,
-  MapPin,
 } from 'lucide-react';
 
 type Facility = {
   id: string;
   label: string;
-  description: string;
   sports: string[];
-  units: string;
 };
 
 type Slot = {
   startTime: string;
   endTime: string;
   available: boolean;
+  availableUnits: string[];
 };
 
 type BookingResult = {
   id: string;
   facility: string;
   sport: string;
+  resourceUnit: string;
   date: string;
   startTime: string;
   hours: number;
@@ -65,9 +62,7 @@ type RazorpayOptions = {
     email: string;
   };
   notes: Record<string, string>;
-  theme: {
-    color: string;
-  };
+  theme: { color: string };
   modal: {
     confirm_close: boolean;
     escape: boolean;
@@ -93,44 +88,32 @@ const facilities: Facility[] = [
   {
     id: 'turf',
     label: 'Turf',
-    description: 'Professional turf arena',
     sports: ['Cricket', 'Football'],
-    units: '1 Turf',
   },
   {
     id: 'ground-day',
     label: 'Ground – Day',
-    description: 'Ground 1 booking option',
     sports: ['Cricket', 'Football'],
-    units: 'Ground 1',
   },
   {
     id: 'ground-night',
     label: 'Ground – Night',
-    description: 'Ground 1 booking option',
     sports: ['Cricket', 'Football'],
-    units: 'Ground 1',
   },
   {
     id: 'pickleball',
     label: 'Pickleball',
-    description: 'Choose from 3 independent courts',
     sports: ['Pickleball'],
-    units: '3 Courts',
   },
   {
     id: 'padelball',
     label: 'Padelball',
-    description: 'Dedicated padel court',
     sports: ['Padelball'],
-    units: '1 Court',
   },
   {
     id: 'cricket-machine',
     label: 'Cricket Bowling Machine',
-    description: 'Cricket practice session',
     sports: ['Cricket Practice'],
-    units: '1 Machine',
   },
 ];
 
@@ -171,12 +154,31 @@ const dateLabel = (value: string) => {
   });
 };
 
+const estimatedRate = (facilityId: string, date: string): number => {
+  if (facilityId === 'turf') {
+    const day = new Date(`${date}T12:00:00+05:30`).getDay();
+    return day === 0 || day === 6 ? 1200 : 1000;
+  }
+
+  const rates: Record<string, number> = {
+    'ground-day': 1600,
+    'ground-night': 2000,
+    pickleball: 800,
+    padelball: 1000,
+    'cricket-machine': 1000,
+  };
+
+  return rates[facilityId] || 0;
+};
+
 export function ArenaBookingSection() {
   const [facility, setFacility] = useState('turf');
   const [sport, setSport] = useState('Cricket');
   const [date, setDate] = useState(today());
   const [hours, setHours] = useState(1);
   const [slot, setSlot] = useState('');
+  const [resourceUnit, setResourceUnit] = useState('');
+
   const [slots, setSlots] = useState<Slot[]>([]);
   const [rate, setRate] = useState(0);
   const [advancePercent, setAdvancePercent] = useState(15);
@@ -193,22 +195,29 @@ export function ArenaBookingSection() {
   const [done, setDone] = useState<BookingResult | null>(null);
 
   const selected = facilities.find((item) => item.id === facility)!;
-  const total = rate * hours;
-  const advance = Math.ceil((total * advancePercent) / 100);
 
   const available = useMemo(
     () => slots.filter((item) => item.available),
     [slots]
   );
 
-  useEffect(() => {
-    const nextFacility = facilities.find((item) => item.id === facility);
+  const selectedSlot = slots.find((item) => item.startTime === slot);
+  const availableUnits = selectedSlot?.availableUnits || [];
 
-    if (nextFacility) {
-      setSport(nextFacility.sports[0]);
-    }
+  const displayRate = estimatedRate(facility, date);
+  const total = displayRate * hours;
+  const advance = Math.ceil((total * advancePercent) / 100);
+  const remaining = Math.max(0, total - advance);
+
+  useEffect(() => {
+    const nextFacility = facilities.find(
+      (item) => item.id === facility
+    );
+
+    if (nextFacility) setSport(nextFacility.sports[0]);
 
     setSlot('');
+    setResourceUnit('');
   }, [facility]);
 
   useEffect(() => {
@@ -217,6 +226,9 @@ export function ArenaBookingSection() {
     setLoading(true);
     setError('');
     setSlot('');
+    setResourceUnit('');
+    setRate(0);
+    setSlots([]);
 
     fetch(
       `/api/arena/bookings?facility=${encodeURIComponent(
@@ -264,8 +276,8 @@ export function ArenaBookingSection() {
 
     if (paying) return;
 
-    if (!slot) {
-      setError('Please select an available time slot.');
+    if (!slot || !resourceUnit) {
+      setError('Please select an available time and court.');
       return;
     }
 
@@ -289,7 +301,6 @@ export function ArenaBookingSection() {
     }
 
     setPaying(true);
-
     let checkoutOpened = false;
 
     try {
@@ -301,6 +312,7 @@ export function ArenaBookingSection() {
         body: JSON.stringify({
           facility,
           sport,
+          resourceUnit,
           date,
           startTime: slot,
           hours,
@@ -344,17 +356,15 @@ export function ArenaBookingSection() {
           booking_id: order.bookingId,
           sport,
           facility,
+          resource_unit: resourceUnit,
         },
 
-        theme: {
-          color: '#096B2D',
-        },
+        theme: { color: '#096B2D' },
 
         modal: {
           confirm_close: true,
           escape: true,
           animation: true,
-
           ondismiss: () => {
             checkoutOpened = false;
             setPaying(false);
@@ -395,6 +405,7 @@ export function ArenaBookingSection() {
               id: order.bookingId,
               facility: selected.label,
               sport,
+              resourceUnit,
               date,
               startTime: slot,
               hours,
@@ -412,46 +423,39 @@ export function ArenaBookingSection() {
         },
       });
 
+      checkout.on('payment.failed', async (failure) => {
+        try {
+          await fetch('/api/arena/payments/fail', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              bookingId: order.bookingId,
+              razorpay_order_id: order.orderId,
+            }),
+          });
+        } catch (err) {
+          console.error('Could not release failed booking:', err);
+        }
 
-checkout.on('payment.failed', async (failure) => {
-  try {
-    await fetch('/api/arena/payments/fail', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        bookingId: order.bookingId,
-        razorpay_order_id: order.orderId,
-      }),
-    });
-  } catch (error) {
-    console.error('Could not release failed booking:', error);
-  }
+        setError(
+          failure.error?.description ||
+            'Payment failed. Please try another payment method.'
+        );
 
-  setError(
-    failure.error?.description ||
-      'Payment failed. Please try another payment method.'
-  );
-
-  checkoutOpened = false;
-  setPaying(false);
-});
-
+        checkoutOpened = false;
+        setPaying(false);
+      });
 
       checkoutOpened = true;
       checkout.open();
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : 'Unable to start payment.'
+        err instanceof Error ? err.message : 'Unable to start payment.'
       );
     } finally {
-      // Keep the button disabled while Razorpay checkout is open.
-      if (!checkoutOpened) {
-        setPaying(false);
-      }
+      if (!checkoutOpened) setPaying(false);
     }
   }
 
@@ -461,6 +465,7 @@ checkout.on('payment.failed', async (failure) => {
       `Booking ID: ${done.id}`,
       `Facility: ${done.facility}`,
       `Sport: ${done.sport}`,
+      `Court / Unit: ${done.resourceUnit}`,
       `Date: ${dateLabel(done.date)}`,
       `Time: ${timeLabel(done.startTime)}`,
       `Duration: ${done.hours} hour(s)`,
@@ -472,7 +477,6 @@ checkout.on('payment.failed', async (failure) => {
     return (
       <div className="booking-card booking-success">
         <CheckCircle2 size={42} />
-
         <span className="booking-eyebrow">PAYMENT VERIFIED</span>
 
         <h3>
@@ -481,43 +485,39 @@ checkout.on('payment.failed', async (failure) => {
           <em>CONFIRMED.</em>
         </h3>
 
-        <p>
-          Your advance payment has been verified by Razorpay.
-        </p>
+        <p>Your advance payment has been verified by Razorpay.</p>
 
         <div className="booking-ticket">
           <div>
             <small>REFERENCE</small>
             <b>{done.id.slice(0, 8).toUpperCase()}</b>
           </div>
-
           <div>
             <small>FACILITY</small>
             <b>{done.facility}</b>
           </div>
-
           <div>
             <small>SPORT</small>
             <b>{done.sport}</b>
           </div>
-
+          <div>
+            <small>COURT / UNIT</small>
+            <b>{done.resourceUnit}</b>
+          </div>
           <div>
             <small>DATE & TIME</small>
             <b>
               {dateLabel(done.date)} · {timeLabel(done.startTime)}
             </b>
           </div>
-
           <div>
             <small>DURATION</small>
             <b>{done.hours} hour(s)</b>
           </div>
-
           <div>
             <small>ADVANCE PAID</small>
             <b>{money(done.advance)}</b>
           </div>
-
           <div>
             <small>REMAINING BALANCE</small>
             <b>{money(done.total - done.advance)}</b>
@@ -526,9 +526,7 @@ checkout.on('payment.failed', async (failure) => {
 
         <a
           className="booking-submit"
-          href={`https://wa.me/918889500007?text=${encodeURIComponent(
-            message
-          )}`}
+          href={`https://wa.me/918889500007?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -544,6 +542,7 @@ checkout.on('payment.failed', async (failure) => {
             setPhone('');
             setEmail('');
             setSlot('');
+            setResourceUnit('');
             setError('');
           }}
         >
@@ -553,7 +552,6 @@ checkout.on('payment.failed', async (failure) => {
     );
   }
 
-  
   return (
     <form className="arena-booking-layout" onSubmit={submit}>
       <Script
@@ -571,7 +569,6 @@ checkout.on('payment.failed', async (failure) => {
           <div>
             <span className="arena-eyebrow">EDEN GARDENS · RESERVATIONS</span>
             <h2>Book your <em>game.</em></h2>
-            <p>Choose your facility, select a time and secure your session.</p>
           </div>
           <span className="arena-live">
             <i /> LIVE AVAILABILITY
@@ -579,71 +576,39 @@ checkout.on('payment.failed', async (failure) => {
         </div>
 
         <section className="arena-step">
-          <div className="arena-step-title">
-            <span>01</span>
-            <div>
-              <h3>Select facility</h3>
-              <p>Choose the facility you want to reserve.</p>
-            </div>
-          </div>
+          <label className="arena-field">
+            <span>FACILITY</span>
+            <select
+              value={facility}
+              onChange={(event) => setFacility(event.target.value)}
+              required
+            >
+              {facilities.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
 
-          <div className="arena-facility-grid">
-            {facilities.map((f) => (
-              <button
-                type="button"
-                key={f.id}
-                className={`arena-choice ${facility === f.id ? 'active' : ''}`}
-                onClick={() => setFacility(f.id)}
-              >
-                <span>{f.label}</span>
-                {facility === f.id && <CheckCircle2 size={17} />}
-              </button>
-            ))}
-          </div>
-
-          <p className="arena-note">
-            Pickleball has 3 independent courts. Ground Day and Ground Night
-            are separate booking options and share the same physical Ground 1.
-            All facilities operate 24 hours.
-          </p>
-        </section>
-
-        <section className="arena-step">
-          <div className="arena-step-title">
-            <span>02</span>
-            <div>
-              <h3>Select sport</h3>
-              <p>Available sports for {selected.label}.</p>
-            </div>
-          </div>
-
-          <div className="arena-choice-row">
-            {selected.sports.map((item) => (
-              <button
-                type="button"
-                key={item}
-                className={`arena-choice ${sport === item ? 'active' : ''}`}
-                onClick={() => setSport(item)}
-              >
-                {item}
-                {sport === item && <CheckCircle2 size={17} />}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="arena-step">
-          <div className="arena-step-title">
-            <span>03</span>
-            <div>
-              <h3>Date & time</h3>
-              <p>Check live availability across all 24 hours.</p>
-            </div>
-          </div>
+          <label className="arena-field">
+            <span>SPORT</span>
+            <select
+              value={sport}
+              onChange={(event) => setSport(event.target.value)}
+              required
+            >
+              {selected.sports.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
 
           <div className="arena-date-grid">
             <label className="arena-field">
-              <span>BOOKING DATE</span>
+              <span>DATE</span>
               <div className="arena-input-wrap">
                 <CalendarDays size={18} />
                 <input
@@ -656,7 +621,7 @@ checkout.on('payment.failed', async (failure) => {
               </div>
             </label>
 
-            <div className="arena-field">
+            <label className="arena-field">
               <span>DURATION</span>
               <select
                 value={hours}
@@ -668,40 +633,52 @@ checkout.on('payment.failed', async (failure) => {
                   </option>
                 ))}
               </select>
-            </div>
+            </label>
           </div>
 
-          <div className="arena-slot-heading">
-            <b>SELECT START TIME (IST)</b>
-            <span><Clock3 size={14} /> 24-hour operation</span>
+          <div className="arena-date-grid">
+            <label className="arena-field">
+              <span>AVAILABLE TIME</span>
+              <select
+                value={slot}
+                disabled={loading || !available.length}
+                onChange={(event) => {
+                  setSlot(event.target.value);
+                  setResourceUnit('');
+                }}
+                required
+              >
+                <option value="">Select time</option>
+                {available.map((item) => (
+                  <option key={item.startTime} value={item.startTime}>
+                    {timeLabel(item.startTime)} - {timeLabel(item.endTime)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="arena-field">
+              <span>COURT / UNIT</span>
+              <select
+                value={resourceUnit}
+                disabled={!slot || loading || !availableUnits.length}
+                onChange={(event) => setResourceUnit(event.target.value)}
+                required
+              >
+                <option value="">Select court</option>
+                {availableUnits.map((unit) => (
+                  <option key={unit} value={unit}>
+                    {unit}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
-          <div className="arena-slot-legend">
-            <span><i className="arena-dot available" /> Available</span>
-            <span><i className="arena-dot selected" /> Selected</span>
-            <span><i className="arena-dot booked" /> Unavailable</span>
-          </div>
-
-          {loading ? (
+          {loading && (
             <div className="arena-loading">
               <LoaderCircle className="spin" />
               Checking availability...
-            </div>
-          ) : (
-            <div className="arena-slot-grid">
-              {slots.map((item) => (
-                <button
-                  type="button"
-                  key={item.startTime}
-                  disabled={!item.available}
-                  className={`arena-time ${
-                    !item.available ? 'booked' : ''
-                  } ${slot === item.startTime ? 'active' : ''}`}
-                  onClick={() => setSlot(item.startTime)}
-                >
-                  {timeLabel(item.startTime)}
-                </button>
-              ))}
             </div>
           )}
 
@@ -713,14 +690,6 @@ checkout.on('payment.failed', async (failure) => {
         </section>
 
         <section className="arena-step">
-          <div className="arena-step-title">
-            <span>04</span>
-            <div>
-              <h3>Your details</h3>
-              <p>Enter your details for booking confirmation.</p>
-            </div>
-          </div>
-
           <div className="arena-customer-grid">
             <label className="arena-field">
               <span>FULL NAME</span>
@@ -765,12 +734,11 @@ checkout.on('payment.failed', async (failure) => {
 
       <aside className="arena-summary">
         <div className="arena-summary-top">
-          <span>YOUR MATCH PASS</span>
+          <span>YOUR BOOKING</span>
           <span>EDEN / 01</span>
         </div>
 
         <div className="arena-summary-card">
-          <span className="arena-summary-label">RESERVATION SUMMARY</span>
           <h3>{sport}</h3>
 
           <div className="arena-summary-line">
@@ -778,8 +746,8 @@ checkout.on('payment.failed', async (failure) => {
             <b>{selected.label}</b>
           </div>
           <div className="arena-summary-line">
-            <span>Unit</span>
-            <b>{selected.units}</b>
+            <span>Court</span>
+            <b>{resourceUnit || '—'}</b>
           </div>
           <div className="arena-summary-line">
             <span>Date</span>
@@ -787,7 +755,7 @@ checkout.on('payment.failed', async (failure) => {
           </div>
           <div className="arena-summary-line">
             <span>Time</span>
-            <b>{slot ? timeLabel(slot) : 'Select a time'}</b>
+            <b>{slot ? timeLabel(slot) : '—'}</b>
           </div>
           <div className="arena-summary-line">
             <span>Duration</span>
@@ -795,7 +763,7 @@ checkout.on('payment.failed', async (failure) => {
           </div>
 
           <div className="arena-summary-total">
-            <span>ESTIMATED TOTAL</span>
+            <span>TOTAL</span>
             <strong>{money(total)}</strong>
           </div>
 
@@ -805,15 +773,46 @@ checkout.on('payment.failed', async (failure) => {
               <b>{money(advance)}</b>
             </div>
             <div>
-              <span>Remaining balance</span>
-              <b>{money(Math.max(0, total - advance))}</b>
+              <span>Remaining</span>
+              <b>{money(remaining)}</b>
             </div>
           </div>
+
+          {loading && (
+            <p className="arena-note">Updating availability...</p>
+          )}
         </div>
 
-        <div className="arena-summary-availability">
-          <span><i /> {available.length} AVAILABLE SLOTS</span>
-          <span>{loading ? 'Checking...' : 'LIVE STATUS'}</span>
+        <div className="arena-booking-rules">
+          <div className="arena-rules-heading">
+            <ShieldCheck size={19} />
+            <strong>BOOKING RULES</strong>
+          </div>
+
+          <div className="arena-rule-item">
+            <span>01</span>
+            <p>
+              <strong>
+                ALL BOOKINGS SHOULD BE DONE THROUGH WEBSITE WITH ADVANCE
+                PAYMENT.
+              </strong>
+            </p>
+          </div>
+
+          <div className="arena-rule-item">
+            <span>02</span>
+            <p>
+              <strong>CANCELLATION:</strong> AFTER ADVANCE PAYMENT, NO
+              CANCELLATION WILL BE ALLOWED AND NO REFUNDS.
+            </p>
+          </div>
+
+          <div className="arena-rule-item">
+            <span>03</span>
+            <p>
+              BASIC SPORTS EQUIPMENTS WILL BE PROVIDED BY THE STAFF MEMBERS.
+            </p>
+          </div>
         </div>
 
         {error && <div className="arena-error">{error}</div>}
@@ -825,6 +824,7 @@ checkout.on('payment.failed', async (failure) => {
             paying ||
             loading ||
             !slot ||
+            !resourceUnit ||
             !scriptReady ||
             !rate
           }
@@ -846,11 +846,11 @@ checkout.on('payment.failed', async (failure) => {
           <ShieldCheck size={15} />
           Pay {money(advance)} advance securely with Razorpay.
         </p>
+
         <p className="arena-payment-note">
           Remaining balance is payable at the venue.
         </p>
       </aside>
     </form>
   );
-
 }

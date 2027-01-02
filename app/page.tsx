@@ -188,7 +188,7 @@ export default function Home() {
 </section>
 
 
-      <Turf3DView />
+      {/* <Turf3DView /> */}
 
       <section id="booking" className="inline-booking-section">
         <div className="inline-booking-heading">
@@ -228,11 +228,6 @@ export default function Home() {
           <h2>
             PLAN YOUR <em>SPECIAL DAY.</em>
           </h2>
-
-          <p>
-            Explore our wedding and event venue and send an enquiry to our
-            events team.
-          </p>
 
           <Link className="button button-lime" href="/events">
             Weddings & Events Enquiry <ArrowUpRight size={18} />

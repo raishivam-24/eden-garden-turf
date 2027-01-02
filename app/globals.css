@@ -3626,20 +3626,25 @@ body {
 
 .sport-card-image {
   position: relative;
-  height: 245px;
+  width: 100%;
+  height: auto;
   overflow: hidden;
+  background: #123F30;
 }
 
 .sport-card-image img {
-  width: 100%;
-  height: 100%;
   display: block;
-  object-fit: cover;
-  transition: transform .5s ease;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+  transition: none !important;
 }
 
 .sport-card:hover .sport-card-image img {
-  transform: scale(1.05);
+  transform: none !important;
 }
 
 .sport-card-image .sport-num {
@@ -3716,10 +3721,6 @@ body {
   .sports-section .sport-card {
     flex-basis: 82vw;
     width: 82vw;
-  }
-
-  .sport-card-image {
-    height: 210px;
   }
 
   .sport-card-content {
@@ -4308,30 +4309,46 @@ body {
     background-size: cover !important;
   }
 }
-/* Homepage – Wedding & Events CTA */
+
+
+
+
+/* =====================================
+   WEDDING & EVENTS - DESKTOP
+===================================== */
+
 .eden-events-cta {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(3, 25, 16, 0.88),
-      rgba(3, 25, 16, 0.62)
-    ),
-    url('/images/events/wedding-lawn.webp') center 55% / cover no-repeat !important;
-  color: #ffffff;
+  width: 100%;
   min-height: 480px;
+  margin: 0;
+  padding: 60px 0;
+
   display: flex;
   align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      rgba(3, 25, 16, 0.25),
+      rgba(3, 25, 16, 0.25)
+    ),
+    url('/images/events/wedding-lawn.webp')
+      center 55% / cover no-repeat;
 }
 
 .eden-events-cta .section-kicker {
   color: #c6ff35;
+  margin-bottom: 22px;
 }
 
 .eden-events-cta h2 {
   color: #ffffff;
+  margin: 0 0 26px;
 }
 
 .eden-events-cta h2 em {
@@ -4339,22 +4356,75 @@ body {
 }
 
 .eden-events-cta p {
-  color: #f0f4ef;
+  display: none !important;
 }
 
 .eden-events-cta .button {
   position: relative;
   z-index: 1;
+  margin: 0;
 }
 
+
+/* =====================================
+   WEDDING & EVENTS - MOBILE
+===================================== */
+
 @media (max-width: 768px) {
+
   .eden-events-cta {
-    min-height: 420px;
-    padding-top: 65px;
-    padding-bottom: 65px;
-    background-position: center center !important;
+    width: 100%;
+    min-height: 0 !important;
+    height: auto;
+
+    /* Preserve the portrait image ratio */
+    aspect-ratio: 2 / 3;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+      linear-gradient(
+        rgba(3, 25, 16, 0.12),
+        rgba(3, 25, 16, 0.12)
+      ),
+      url('/images/events/mobile-wedding-lawn.webp')
+        center center / 100% 100% no-repeat;
+
+    background-color: #032719;
+  }
+
+  .eden-events-cta > .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 20px 14px !important;
+  }
+
+  .eden-events-cta .section-kicker {
+    margin: 0 0 22px;
+  }
+
+  .eden-events-cta h2 {
+    margin: 0 0 28px;
+    line-height: 1.2;
+  }
+
+  .eden-events-cta p {
+    display: none !important;
+  }
+
+  .eden-events-cta .button {
+    margin: 0;
   }
 }
+
+
+
 /* ==========================================
    EDEN GARDENS — DARK EMERALD THEME
 ========================================== */
@@ -5608,4 +5678,48 @@ body:has(main:not(.events-page)) .eden-site-footer * {
   cursor: not-allowed !important;
   box-shadow: none !important;
   transform: none !important;
+}
+
+.arena-booking-rules {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.09);
+  color: inherit;
+}
+
+.arena-rules-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  color: #f59e0b;
+  font-size: 13px;
+  letter-spacing: 0.7px;
+}
+
+.arena-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(245, 158, 11, 0.2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.arena-rule-item > span {
+  flex-shrink: 0;
+  color: #f59e0b;
+  font-weight: 800;
+}
+
+.arena-rule-item p {
+  margin: 0;
+}
+
+.arena-rule-item strong {
+  font-weight: 800;
 }

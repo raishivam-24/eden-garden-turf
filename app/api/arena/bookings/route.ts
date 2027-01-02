@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
     const availability = slots.map((start) => {
       const end = bookingEnd(start, hours);
 
-      const freeUnit = facility.units.find(
+      const availableUnits = facility.units.filter(
         (unit) =>
           !rows.some(
             (row: {
@@ -111,7 +111,8 @@ export async function GET(req: NextRequest) {
       return {
         startTime: start,
         endTime: end,
-        available: Boolean(freeUnit),
+        available: availableUnits.length > 0,
+        availableUnits,
       };
     });
 
@@ -157,6 +158,7 @@ export async function POST(req: NextRequest) {
     const facilityId = String(body.facility || '');
     const date = String(body.date || '');
     const start = String(body.startTime || '');
+    const resourceUnit = String(body.resourceUnit || '');
     const hours = Number(body.hours || 1);
     const name = String(body.customerName || '').trim();
     const phone = String(body.phone || '')
@@ -170,6 +172,7 @@ export async function POST(req: NextRequest) {
 
     if (
       !facility ||
+!((facility?.units as readonly string[] | undefined)?.includes(resourceUnit)) ||
       !isValidDate(date) ||
       date < indiaToday() ||
       !/^([01]\d|2[0-3]):00$/.test(start) ||
@@ -183,7 +186,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            'Check facility, date, time, duration and customer details.',
+            'Check facility, court, date, time, duration and customer details.',
         },
         { status: 400 }
       );
@@ -248,23 +251,26 @@ export async function POST(req: NextRequest) {
       [date, start, end]
     );
 
-    const unit = facility.units.find(
-      (resourceUnit) =>
-        !rows.some(
-          (row: { resource_unit: string }) =>
-            row.resource_unit === resourceUnit
-        )
+    // Validate the exact unit selected by the customer.
+    const unitIsAvailable = !rows.some(
+      (row: { resource_unit: string }) =>
+        row.resource_unit === resourceUnit
     );
 
-    if (!unit) {
+    if (!unitIsAvailable) {
       await client.query('ROLLBACK');
       transactionStarted = false;
 
       return NextResponse.json(
-        { error: 'This slot was just taken. Please select another.' },
+        {
+          error:
+            'This court or unit was just booked. Please select another.',
+        },
         { status: 409 }
       );
     }
+
+    const unit = resourceUnit;
 
     const orderResponse = await fetch(
       'https://api.razorpay.com/v1/orders',
@@ -285,6 +291,7 @@ export async function POST(req: NextRequest) {
           notes: {
             booking_id: bookingId,
             facility: facility.label,
+            resource_unit: unit,
             booking_date: date,
             razorpay_mode: modeConfig.mode,
           },
@@ -359,6 +366,7 @@ export async function POST(req: NextRequest) {
       totalAmount: total,
       advanceAmount: advance,
       remainingAmount: total - advance,
+      resourceUnit: unit,
       customer: {
         name,
         phone,
