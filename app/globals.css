@@ -5438,3 +5438,117 @@ body:has(main:not(.events-page)) .eden-site-footer * {
   }
 }
 
+
+/* ==================================
+   MOBILE NAVIGATION - ICON VISIBILITY
+   ================================== */
+
+.site-nav .mobile-toggle {
+  display: grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  padding: 0 !important;
+  background: #0B3D2E !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 2px !important;
+  cursor: pointer;
+  position: relative;
+  z-index: 1002;
+}
+
+.site-nav .mobile-toggle svg {
+  display: block !important;
+  width: 29px !important;
+  height: 29px !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile dropdown */
+.site-nav .mobile-links {
+  background: #0B3D2E !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid rgba(255,255,255,.15) !important;
+  border-bottom: 1px solid rgba(255,255,255,.15) !important;
+  z-index: 1001 !important;
+}
+
+.site-nav .mobile-links a {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(255,255,255,.12) !important;
+}
+
+.site-nav .mobile-links a:hover {
+  color: #C6FF35 !important;
+}
+
+/* ==================================
+   FOOTER SOCIAL ICONS
+   ================================== */
+
+.eden-site-footer .eden-footer-socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.eden-site-footer .eden-footer-socials a {
+  display: grid !important;
+  place-items: center !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  border-radius: 14px !important;
+  background: #164E3B !important;
+  color: #C6FF35 !important;
+  border: 1px solid rgba(198,255,53,.25) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.eden-site-footer .eden-footer-socials a svg {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  stroke: #C6FF35 !important;
+  stroke-width: 2 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.eden-site-footer .eden-footer-socials a:hover {
+  background: #C6FF35 !important;
+  color: #0B3D2E !important;
+}
+
+.eden-site-footer .eden-footer-socials a:hover svg {
+  stroke: #0B3D2E !important;
+}
+
+/* Desktop navigation: hide hamburger */
+@media (min-width: 901px) {
+  .site-nav .mobile-toggle {
+    display: none !important;
+  }
+
+  .site-nav .mobile-links {
+    display: none !important;
+  }
+}
+
+/* Mobile and tablet navigation */
+@media (max-width: 900px) {
+  .site-nav .mobile-toggle {
+    display: grid !important;
+  }
+
+  .site-nav .desktop-links,
+  .site-nav .nav-cta {
+    display: none !important;
+  }
+}
