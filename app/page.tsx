@@ -16,7 +16,7 @@ import { ArenaBookingSection } from '@/components/ArenaBookingSection';
 import { ArenaPackagesSection } from '@/components/ArenaPackagesSection';
 import { GallerySection } from '@/components/GallerySection';
 import { LocationContactSection } from '@/components/LocationContactSection';
-
+import { SportsHero } from '@/components/SportsHero';
 const sports = [
   ['01', 'Turf', '🏟️', 'One dedicated turf facility.'],
   ['02', 'Ground', '🏃', 'Day and night sessions.'],
@@ -96,8 +96,7 @@ export default function Home() {
 
   return (
     <main ref={root}>
-      <GallerySection />
-
+      <SportsHero />
       <div
         className="eden-feature-strip"
         aria-label="Eden Garden Turf highlights"
