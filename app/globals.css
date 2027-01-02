@@ -5552,3 +5552,60 @@ body:has(main:not(.events-page)) .eden-site-footer * {
     display: none !important;
   }
 }
+
+/* =====================================
+   BOOKING TIME SLOTS - CLEAR SELECTION
+   ===================================== */
+
+/* Available time */
+.booking-card .time-slots .time-slot {
+  position: relative !important;
+  background: #164E3B !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  min-height: 62px;
+  transition: all .2s ease !important;
+}
+
+/* Hover */
+.booking-card .time-slots .time-slot:not(.chosen):not(.is-booked):hover {
+  background: #216B4D !important;
+  border-color: #C6FF35 !important;
+}
+
+/* Selected time */
+.booking-card .time-slots .time-slot.chosen {
+  background: #C6FF35 !important;
+  color: #082D22 !important;
+  border: 3px solid #FFFFFF !important;
+  font-weight: 900 !important;
+  box-shadow:
+    0 0 0 3px #C6FF35,
+    0 5px 18px rgba(198,255,53,.25) !important;
+  transform: translateY(-2px);
+}
+
+/* Selected indicator */
+.booking-card .time-slots .time-slot.chosen::after {
+  content: "✓ SELECTED";
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  margin-top: 5px;
+  color: #082D22;
+}
+
+/* Unavailable time */
+.booking-card .time-slots .time-slot.is-booked {
+  background: #26352D !important;
+  color: #849188 !important;
+  border: 1px solid #405047 !important;
+  text-decoration: line-through !important;
+  opacity: .7;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
